@@ -47,6 +47,7 @@ docker compose up --build
 | Product Backlog | [docs/product-backlog.md](docs/product-backlog.md) |
 | Combined Requirements | [REQUIREMENTS.md](REQUIREMENTS.md) |
 | RACI Matrix | [docs/RACI_Matrix.md](docs/RACI_Matrix.md) |
+| Individual Contributions | [CONTRIBUTIONS.md](CONTRIBUTIONS.md) |
 | API Contract | [openapi.yaml](openapi.yaml) |
 | API Integration Strategy | [docs/API_Integration_Strategy.md](docs/API_Integration_Strategy.md) |
 | QA & Test Strategy | [docs/QA_Strategy.md](docs/QA_Strategy.md) |

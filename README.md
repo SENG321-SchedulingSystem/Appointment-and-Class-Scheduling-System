@@ -19,6 +19,24 @@ graph TD
 
 In-scope and deferred features: [System Boundary](docs/system-boundary.md)
 
+## Running with Docker
+
+Launch the entire stack (Firestore Local Emulator, automatic demo seed, Backend API, and Frontend SPA) with a single command—no cloud credentials required:
+
+```bash
+docker compose up --build
+```
+
+- **Frontend:** `http://localhost:5173`
+- **Backend API:** `http://localhost:3000` (readiness check: `http://localhost:3000/health/ready`)
+- **Firestore Emulator UI:** `http://localhost:4000`
+- **Demo Accounts (auto-seeded on startup):**
+  - Admin: `admin@example.com` / `Admin12345`
+  - Instructor: `instructor@example.com` / `Instructor123`
+  - Student: `student@example.com` / `Student123`
+
+> **Note:** The local Firestore emulator runs without a persistent volume, so data is cleared on `docker compose down` and demo accounts are automatically re-seeded on the next startup.
+
 ## Documentation
 
 | Artifact | Link |

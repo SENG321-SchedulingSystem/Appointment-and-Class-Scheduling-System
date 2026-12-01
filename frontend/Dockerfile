@@ -21,7 +21,4 @@ COPY --from=builder /app/dist /usr/share/nginx/html
 
 EXPOSE 5173
 
-HEALTHCHECK --interval=30s --timeout=3s --start-period=5s \
-  CMD wget -qO- http://127.0.0.1:5173/healthz >/dev/null || exit 1
-
 CMD ["nginx", "-g", "daemon off;"]

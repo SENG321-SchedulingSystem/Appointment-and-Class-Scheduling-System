@@ -531,11 +531,11 @@ export default function InstructorPage() {
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="flex items-center justify-between border-b border-[#DCE4EF] bg-white px-8 py-3">
             <span className="font-semibold text-[#0B1F38]">My availability</span>
-            <div className="flex items-center gap-3 text-sm text-slate-700" title={user?.name || 'Instructor'}>
+            <div className="flex items-center gap-3 text-sm text-slate-700">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#EDF1F7] text-[#0F2A4A]">
                 <UserIcon />
               </span>
-              <span>Instructor</span>
+              <span>{user?.name || 'Instructor'}</span>
             </div>
           </header>
 
@@ -701,18 +701,20 @@ export default function InstructorPage() {
                                           {isBooked ? 'Booked' : 'Available'}
                                         </span>
 
-                                        {!isBooked && (
-                                          <button
-                                            type="button"
-                                            onClick={() => handleDeleteSlot(slot)}
-                                            disabled={isDeleting}
-                                            aria-label={`Delete slot ${formatTime(slot.startTime)} to ${formatTime(slot.endTime)}`}
-                                            title="Delete slot"
-                                            className="rounded p-0.5 text-slate-200 hover:bg-white/15 hover:text-white disabled:opacity-50"
-                                          >
-                                            <TrashIcon />
-                                          </button>
-                                        )}
+                                        <button
+                                          type="button"
+                                          onClick={() => handleDeleteSlot(slot)}
+                                          disabled={isDeleting}
+                                          aria-label={`Delete slot ${formatTime(slot.startTime)} to ${formatTime(slot.endTime)}`}
+                                          title="Delete slot"
+                                          className={`rounded p-0.5 disabled:opacity-50 ${
+                                            isBooked
+                                              ? 'text-slate-400 hover:bg-slate-200/70 hover:text-slate-600'
+                                              : 'text-slate-200 hover:bg-white/15 hover:text-white'
+                                          }`}
+                                        >
+                                          <TrashIcon />
+                                        </button>
                                       </div>
                                     </div>
                                   )
@@ -764,7 +766,8 @@ export default function InstructorPage() {
               Selected date
             </label>
             <div className="relative mt-2 flex w-full items-center justify-between rounded-xl border border-[#DCE4EF] bg-white px-4 py-3 text-sm font-medium text-[#0B1F38] focus-within:ring-2 focus-within:ring-[#0F2A4A]/20">
-              <span>{selectedDate}</span>
+              <span>{formatDisplayDate(selectedDate)}</span>
+              <CalendarIcon className="h-4 w-4 shrink-0 text-slate-500" />
               <input
                 id="mobile-selected-date"
                 type="date"

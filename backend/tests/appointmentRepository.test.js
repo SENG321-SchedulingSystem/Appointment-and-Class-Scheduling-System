@@ -51,6 +51,9 @@ function fakeFirestore() {
   };
 }
 
+const hoursFromNow = (h) => new Date(Date.now() + h * 3600 * 1000).toISOString();
+const hoursAgo = (h) => new Date(Date.now() - h * 3600 * 1000).toISOString();
+
 describe('Firestore appointmentRepository', () => {
   let db;
   let repo;
@@ -64,8 +67,8 @@ describe('Firestore appointmentRepository', () => {
     db.store.set('availabilities/avail_1', {
       id: 'avail_1',
       instructorId: 'inst_A',
-      startTime: '2026-12-01T10:00:00Z',
-      endTime: '2026-12-01T11:00:00Z',
+      startTime: hoursFromNow(24),
+      endTime: hoursFromNow(25),
       status: 'AVAILABLE',
     });
   });
@@ -100,8 +103,8 @@ describe('Firestore appointmentRepository', () => {
     db.store.set('availabilities/avail_past', {
       id: 'avail_past',
       instructorId: 'inst_A',
-      startTime: '2026-11-01T10:00:00Z',
-      endTime: '2026-11-01T11:00:00Z',
+      startTime: hoursAgo(24),
+      endTime: hoursAgo(23),
       status: 'AVAILABLE',
     });
 
@@ -117,6 +120,8 @@ describe('Firestore appointmentRepository', () => {
     db.store.set('availabilities/avail_other', {
       id: 'avail_other',
       instructorId: 'inst_OTHER',
+      startTime: hoursFromNow(24),
+      endTime: hoursFromNow(25),
       status: 'AVAILABLE',
     });
 

@@ -42,6 +42,12 @@ function fakeFirestore() {
   };
 }
 
+const baseDate = new Date(Date.now() + 24 * 60 * 60 * 1000);
+const futureIso = (dayOffset, hour, minute = 0) =>
+  new Date(
+    Date.UTC(baseDate.getUTCFullYear(), baseDate.getUTCMonth(), baseDate.getUTCDate() + dayOffset, hour, minute, 0),
+  ).toISOString();
+
 describe('Firestore availabilityRepository', () => {
   test('create and findById', async () => {
     const db = fakeFirestore();
@@ -49,8 +55,8 @@ describe('Firestore availabilityRepository', () => {
 
     const created = await repo.create({
       instructorId: 'inst_1',
-      startTime: '2026-12-01T10:00:00Z',
-      endTime: '2026-12-01T11:00:00Z',
+      startTime: futureIso(0, 10),
+      endTime: futureIso(0, 11),
       status: 'AVAILABLE',
     });
 
@@ -71,8 +77,8 @@ describe('Firestore availabilityRepository', () => {
     const created = await repo.create({
       id: 'custom_avail_id',
       instructorId: 'inst_1',
-      startTime: '2026-12-01T10:00:00Z',
-      endTime: '2026-12-01T11:00:00Z',
+      startTime: futureIso(0, 10),
+      endTime: futureIso(0, 11),
     });
 
     expect(created.id).toBe('custom_avail_id');
@@ -86,29 +92,29 @@ describe('Firestore availabilityRepository', () => {
 
     await repo.create({
       instructorId: 'inst_1',
-      startTime: '2026-12-03T10:00:00Z',
-      endTime: '2026-12-03T11:00:00Z',
+      startTime: futureIso(2, 10),
+      endTime: futureIso(2, 11),
       status: 'AVAILABLE',
     });
     await repo.create({
       instructorId: 'inst_1',
-      startTime: '2026-12-01T10:00:00Z',
-      endTime: '2026-12-01T11:00:00Z',
+      startTime: futureIso(0, 10),
+      endTime: futureIso(0, 11),
       status: 'AVAILABLE',
     });
     await repo.create({
       instructorId: 'inst_1',
-      startTime: '2026-12-02T10:00:00Z',
-      endTime: '2026-12-02T11:00:00Z',
+      startTime: futureIso(1, 10),
+      endTime: futureIso(1, 11),
       status: 'BOOKED',
     });
 
     // Check sorting
     const allSlots = await repo.findByInstructorId('inst_1');
     expect(allSlots).toHaveLength(3);
-    expect(allSlots[0].startTime).toBe('2026-12-01T10:00:00Z');
-    expect(allSlots[1].startTime).toBe('2026-12-02T10:00:00Z');
-    expect(allSlots[2].startTime).toBe('2026-12-03T10:00:00Z');
+    expect(allSlots[0].startTime).toBe(futureIso(0, 10));
+    expect(allSlots[1].startTime).toBe(futureIso(1, 10));
+    expect(allSlots[2].startTime).toBe(futureIso(2, 10));
 
     // Status filter
     const bookedOnly = await repo.findByInstructorId('inst_1', { status: 'BOOKED' });
@@ -117,11 +123,11 @@ describe('Firestore availabilityRepository', () => {
 
     // Date range filter
     const inRange = await repo.findByInstructorId('inst_1', {
-      from: '2026-12-02T00:00:00Z',
-      to: '2026-12-02T23:59:59Z',
+      from: futureIso(1, 0),
+      to: futureIso(1, 23, 59),
     });
     expect(inRange).toHaveLength(1);
-    expect(inRange[0].startTime).toBe('2026-12-02T10:00:00Z');
+    expect(inRange[0].startTime).toBe(futureIso(1, 10));
   });
 
   test('findOverlapping intervals for instructor', async () => {
@@ -130,27 +136,27 @@ describe('Firestore availabilityRepository', () => {
 
     await repo.create({
       instructorId: 'inst_1',
-      startTime: '2026-12-01T10:00:00Z',
-      endTime: '2026-12-01T12:00:00Z',
+      startTime: futureIso(0, 10),
+      endTime: futureIso(0, 12),
     });
 
     // Completely before: 08:00 - 10:00 (no overlap)
-    expect(await repo.findOverlapping('inst_1', '2026-12-01T08:00:00Z', '2026-12-01T10:00:00Z')).toHaveLength(0);
+    expect(await repo.findOverlapping('inst_1', futureIso(0, 8), futureIso(0, 10))).toHaveLength(0);
 
     // Completely after: 12:00 - 14:00 (no overlap)
-    expect(await repo.findOverlapping('inst_1', '2026-12-01T12:00:00Z', '2026-12-01T14:00:00Z')).toHaveLength(0);
+    expect(await repo.findOverlapping('inst_1', futureIso(0, 12), futureIso(0, 14))).toHaveLength(0);
 
     // Overlapping start: 09:00 - 11:00
-    expect(await repo.findOverlapping('inst_1', '2026-12-01T09:00:00Z', '2026-12-01T11:00:00Z')).toHaveLength(1);
+    expect(await repo.findOverlapping('inst_1', futureIso(0, 9), futureIso(0, 11))).toHaveLength(1);
 
     // Overlapping end: 11:00 - 13:00
-    expect(await repo.findOverlapping('inst_1', '2026-12-01T11:00:00Z', '2026-12-01T13:00:00Z')).toHaveLength(1);
+    expect(await repo.findOverlapping('inst_1', futureIso(0, 11), futureIso(0, 13))).toHaveLength(1);
 
     // Completely inside: 10:30 - 11:30
-    expect(await repo.findOverlapping('inst_1', '2026-12-01T10:30:00Z', '2026-12-01T11:30:00Z')).toHaveLength(1);
+    expect(await repo.findOverlapping('inst_1', futureIso(0, 10, 30), futureIso(0, 11, 30))).toHaveLength(1);
 
     // Different instructor (inst_2) has no overlap
-    expect(await repo.findOverlapping('inst_2', '2026-12-01T10:00:00Z', '2026-12-01T12:00:00Z')).toHaveLength(0);
+    expect(await repo.findOverlapping('inst_2', futureIso(0, 10), futureIso(0, 12))).toHaveLength(0);
   });
 
   test('deleteById removes document', async () => {
@@ -159,8 +165,8 @@ describe('Firestore availabilityRepository', () => {
 
     const slot = await repo.create({
       instructorId: 'inst_1',
-      startTime: '2026-12-01T10:00:00Z',
-      endTime: '2026-12-01T11:00:00Z',
+      startTime: futureIso(0, 10),
+      endTime: futureIso(0, 11),
     });
 
     await repo.deleteById(slot.id);

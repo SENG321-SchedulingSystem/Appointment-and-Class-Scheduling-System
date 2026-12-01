@@ -161,7 +161,7 @@ describe('POST /availability (US-03: Add availability)', () => {
     const resInvalidDate = await request(app)
       .post('/availability')
       .set('Authorization', INSTRUCTOR_1)
-      .send({ startTime: 'not-a-date', endTime: '2026-12-01T10:00:00Z' });
+      .send({ startTime: 'not-a-date', endTime: hoursFromNow(2) });
     expectProblem(resInvalidDate, 400, 'VALIDATION_ERROR');
   });
 
@@ -223,23 +223,23 @@ describe('GET /availability (US-03: Instructor view)', () => {
   test('200 filters slots by from and to query parameters', async () => {
     await availabilityRepo.create({
       instructorId: 'inst_1',
-      startTime: '2026-12-01T10:00:00Z',
-      endTime: '2026-12-01T11:00:00Z',
+      startTime: hoursFromNow(24),
+      endTime: hoursFromNow(25),
     });
     const middleSlot = await availabilityRepo.create({
       instructorId: 'inst_1',
-      startTime: '2026-12-05T10:00:00Z',
-      endTime: '2026-12-05T11:00:00Z',
+      startTime: hoursFromNow(120),
+      endTime: hoursFromNow(121),
     });
     await availabilityRepo.create({
       instructorId: 'inst_1',
-      startTime: '2026-12-10T10:00:00Z',
-      endTime: '2026-12-10T11:00:00Z',
+      startTime: hoursFromNow(240),
+      endTime: hoursFromNow(241),
     });
 
     const res = await request(app)
       .get('/availability')
-      .query({ from: '2026-12-04T00:00:00Z', to: '2026-12-06T23:59:59Z' })
+      .query({ from: hoursFromNow(96), to: hoursFromNow(144) })
       .set('Authorization', INSTRUCTOR_1);
 
     expect(res.status).toBe(200);

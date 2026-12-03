@@ -165,10 +165,10 @@ The API returns errors in RFC 7807 format with a `code` field. The UI maps them 
 | 401 | 1c | "Invalid email or password" |
 | 401 on other pages | any | Session expired, redirect to 1a |
 | 403 FORBIDDEN | any | "You don't have permission for this action" |
-| 403 INSTRUCTOR_NOT_ASSIGNED | 4a | "No instructor assigned yet. Please contact the admin." |
+| 403 INSTRUCTOR_NOT_ASSIGNED | 4a | "You have not been assigned to an instructor yet. Please contact the administrator." |
 | 404 SLOT_NOT_FOUND | 4a, 3a | Slot no longer exists, list refreshed |
 | 409 EMAIL_ALREADY_EXISTS | 2c | "This email is already in use" |
-| 409 SLOT_UNAVAILABLE | 4c | "This slot was just booked. Please choose another one." |
+| 409 SLOT_UNAVAILABLE | 4c | "This slot has just been taken by another student. The calendar has been refreshed." |
 | 409 SLOT_ALREADY_BOOKED | 3a | "Booked slots cannot be deleted" |
 
 ---

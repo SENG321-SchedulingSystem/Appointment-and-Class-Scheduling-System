@@ -57,6 +57,39 @@ This document serves as the formal individual contributions record for **Team 4*
   - [PR #101](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/101): `feat(backend): student view of assigned instructor availability (#22)` (Merged)
 - **Peer Review Activity (Sprint 3):** Formally reviewed and approved PR #95 and PR #102 (US-05: Appointment booking). For PR #102, verified the booking transaction against the Firestore emulator: 10 concurrent bookings of the same slot over 3 rounds, exactly one `201` and nine `409` each round.
 
+### 3. Ayşe Nida Yalçınkaya
+- **Student ID:** 230204063
+- **GitHub Username:** [@anykaya06-cloud](https://github.com/anykaya06-cloud)
+- **Assigned Role (Sprint 3):** Scrum Master & Frontend Developer (Frontend Skeleton, Screens 1–2)
+- **Primary Responsibilities:**
+  - Ran Sprint 3 planning and tracking: created the Sprint 3 board, milestone and planning issue ([Issue #86](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/86)), and posted the async stand-ups (Stand-up #1, #2 and #3) as comments on #86.
+  - Authored the Sprint 3 RACI Matrix in [`docs/RACI_Matrix.md`](docs/RACI_Matrix.md), assigning R/A roles for all 15 Sprint 3 deliverables.
+  - Built the frontend skeleton ([`frontend/`](frontend/)): React 19, Vite, Tailwind CSS v4, React Router v7 and ESLint, with a `PageLayout` and role-based `ProtectedRoute`.
+  - Implemented **Screen 1 – Login** (Figma 1a/1b/1c): `POST /auth/login` through the shared API client, role-based redirect (`ADMIN` → `/admin`, `INSTRUCTOR` → `/instructor`, `STUDENT` → `/student`), session kept in `sessionStorage` across refresh, and error states for `400`, `401` and network failure.
+  - Implemented **Screen 2 – Admin** (Figma 2a/2b/2c): create user (`POST /users`, with `409` duplicate email shown on the field) and assign a student to an instructor (`GET /users?role=` dropdowns, `POST /assignments`, with `404` and `400 ROLE_MISMATCH` messages).
+  - Added `callApi` to the auth provider, so any `401` (expired or invalid token) logs the user out and returns them to the login page. Screens 3 and 4 reuse it.
+  - Aligned the UI/UX Specification (§6) error messages for `403 INSTRUCTOR_NOT_ASSIGNED` and `409 SLOT_UNAVAILABLE` with Figma and the implemented Screen 4.
+  - Fixed the missing pointer cursor on buttons across all four screens (Tailwind CSS v4 no longer sets it by default) with one base rule in `frontend/src/index.css`.
+  - Added the link to `CONTRIBUTIONS.md` in the project [`README.md`](README.md).
+- **Assigned & Authored Issues (Sprint 3):**
+  - [Issue #86](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/86): `[Scrum] Sprint 3 Planning Meeting` (Author & Assignee)
+  - [Issue #87](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/87): `[Scrum] Update RACI Matrix for Sprint 3` (Author & Assignee)
+  - [Issue #89](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/89): `[Task]: Frontend skeleton (React + Vite + Tailwind)` (Author & Assignee)
+  - [Issue #100](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/100): `[Task]: Screen 1 – Login (1a/1b/1c) connected to POST /auth/login` (Author & Assignee)
+  - [Issue #105](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/105): `[Task]: Screen 2 – Admin: create user (2a/2c) and assign student (2b)` (Author & Assignee)
+  - [Issue #114](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/114): `[Task]: Add CONTRIBUTIONS.md link to README` (Author & Assignee)
+  - [Issue #119](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/119): `[Task]: Align UI/UX Specification error messages with Figma and Screen 4` (Author & Assignee)
+  - [Issue #123](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/123): `[Task]: Show pointer cursor on clickable buttons across all screens` (Author & Assignee)
+- **Pull Requests (Sprint 3):**
+  - [PR #88](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/88): `docs(raci): Add Sprint 3 responsibility matrix` (Merged)
+  - [PR #90](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/90): `feat(frontend): Add React + Vite + Tailwind skeleton` (Merged)
+  - [PR #104](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/104): `feat(frontend): Screen 1 – Login with role-based routing (#100)` (Merged)
+  - [PR #106](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/106): `feat(frontend): Screen 2 – Admin: create user and assign student (#105)` (Merged)
+  - [PR #115](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/115): `docs(readme): add link to CONTRIBUTIONS.md (#114)` (Merged)
+  - [PR #120](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/120): `docs(ui-spec): align error messages with Figma and Screen 4 (#119)` (Merged)
+  - [PR #124](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/124): `fix(frontend): show pointer cursor on clickable buttons (#123)` (Merged)
+- **Peer Review Activity (Sprint 3):** Formally reviewed and approved PR #92 (Jest coverage threshold), PR #96 (CI pipeline), PR #98 (US-03: Instructor availability) and PR #121 (README live deployment URLs).
+
 ---
 
 # Part 1: Sprint 2 Individual Contributions (Requirements & Architecture)

@@ -2,6 +2,13 @@
 
 SENG 321 Term Project: A centralized appointment and class scheduling system with role-based access for administrators, instructors, and students.
 
+## Live Deployment
+
+- **Frontend (Web App):** https://seng321-scheduling.vercel.app
+- **Backend (API Base URL):** https://appointment-and-class-scheduling-system.onrender.com
+
+> **Note:** The backend runs on Render's free tier and spins down after 15 minutes of inactivity. The first request after an idle period may take up to 50 seconds to wake the service up. Visiting the API base URL directly returns a standard JSON `404` (`ROUTE_NOT_FOUND`), as only defined API endpoints are served.
+
 ## System Vision
 To provide a scalable and reliable scheduling infrastructure that eliminates loss of time and operational communication overhead, centralizes private lesson scheduling processes by offering secure role management (Admin, Instructor, Student) and a seamless calendar experience in its initial release.
 

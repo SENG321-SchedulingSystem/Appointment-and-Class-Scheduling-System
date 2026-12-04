@@ -93,6 +93,29 @@ This document serves as the formal individual contributions record for **Team 4*
   - [PR #124](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/124): `fix(frontend): show pointer cursor on clickable buttons (#123)` (Merged)
 - **Peer Review Activity (Sprint 3):** Formally reviewed and approved PR #92 (Jest coverage threshold), PR #96 (CI pipeline), PR #98 (US-03: Instructor availability) and PR #121 (README live deployment URLs).
 
+### 4. Şükrü Kağan Demir
+- **Student ID:** 230201027
+- **GitHub Username:** [@kagandemir03](https://github.com/kagandemir03)
+- **Assigned Role (Sprint 3):** DevOps & CI/CD Infrastructure Engineer
+- **Primary Responsibilities:**
+  - Configured the Sprint 3 CI automation pipeline (**Issue #99 / PR #96**), enforcing backend Jest test coverage gates and automated frontend Vite production build validation on pull requests.
+  - Implemented one-command containerized local orchestration (**Issue #110 / PR #111**) by adding `docker-compose.yml` and `frontend/Dockerfile` (with Nginx SPA fallback routing), enabling zero-configuration full-stack startup.
+  - Provisioned and connected the full-stack live production environment across **Vercel** (`https://seng321-scheduling.vercel.app`), **Render** (`https://appointment-and-class-scheduling-system.onrender.com`), and **Cloud Firestore**, linked to `develop` for continuous deployment.
+  - Executed production security hardening: locked backend `CORS_ORIGINS` strictly to the production Vercel origin, seeded the live Firestore admin account via Firebase Admin SDK, permanently purged local service account `.json` credentials post-deployment, and enabled TOTP 2FA on both Vercel and Render accounts.
+  - Resolved production `404: NOT_FOUND` errors on nested React Router reloads (`F5`) (**Issue #117 / PR #116**) by implementing catch-all SPA fallback rewrites in `frontend/vercel.json`.
+  - Documented live production URLs, Render free-tier cold-start behavior (~50s wake-up delay after 15 minutes of inactivity), and expected API root `404` (`ROUTE_NOT_FOUND`) runtime behavior in `README.md` (**Issue #122 / PR #121**).
+- **Assigned & Authored Issues (Sprint 3):**
+  - [Issue #99](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/99): `CI: Add Backend Test Coverage and Frontend Build Pipeline` (Author & Assignee)
+  - [Issue #110](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/110): `DevOps: Add docker-compose.yml and Frontend Dockerfile for One-Command Startup` (Author & Assignee)
+  - [Issue #117](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/117): `[Task]: Fix 404 NOT_FOUND on nested route reload in Vercel production deployment` (Author & Assignee)
+  - [Issue #122](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/122): `Document live production deployment URLs and runtime notes in README.md` (Author & Assignee)
+- **Pull Requests (Sprint 3):**
+  - [PR #96](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/96): `CI: Add Backend Test Coverage and Frontend Build Pipeline` (Merged)
+  - [PR #111](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/111): `DevOps: Add docker-compose.yml and Frontend Dockerfile for One-Command Startup` (Merged)
+  - [PR #116](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/116): `chore(frontend): add vercel.json for SPA fallback routing` (Merged)
+  - [PR #121](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/121): `docs(readme): add live production deployment URLs and runtime notes` (Merged)
+- **Peer Review Activity (Sprint 3):** Formally reviewed and approved PR #118 (Screen 4: StudentPage booking).
+
 ---
 
 # Part 1: Sprint 2 Individual Contributions (Requirements & Architecture)
@@ -218,13 +241,14 @@ This document serves as the formal individual contributions record for **Team 4*
 - **Assigned Role (Sprint 2):** DevOps & CI/CD Infrastructure Engineer
 - **Primary Responsibilities:**
   - Authored C4 Level 4 Deployment Architecture ([`docs/Deployment_Architecture.md`](docs/Deployment_Architecture.md)) including Mermaid deployment topology diagram and Environment Isolation Matrix (Local Development, Staging/QA, Production).
-  - Configured automated documentation and YAML validation Continuous Integration workflow ([`.github/workflows/docs-validation.yml`](.github/workflows/docs-validation.yml)) and markdownlint rules ([`.markdownlint.json`](.markdownlint.json)).
-  - Authored Git Workflow governance specification ([`docs/Git_Workflow.md`](docs/Git_Workflow.md)) and Sprint 2 Release Notes ([`docs/Sprint_2_Release_Notes.md`](docs/Sprint_2_Release_Notes.md)).
+  - Configured automated documentation, Node.js 22, and YAML validation Continuous Integration workflow ([`.github/workflows/docs-validation.yml`](.github/workflows/docs-validation.yml)) and markdownlint rules ([`.markdownlint.json`](.markdownlint.json)).
+  - Authored Git Workflow governance specification ([`docs/Git_Workflow.md`](docs/Git_Workflow.md)), prepared Sprint 2 Release Notes ([`docs/Sprint_2_Release_Notes.md`](docs/Sprint_2_Release_Notes.md)), and executed the `develop → main` Sprint 2 Delivery Release (`v0.3.0 / sprint-2`).
   - Managed environment configurations and secret management isolation strategies.
 - **Assigned & Authored Issues (Sprint 2):**
   - [Issue #56](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/56): `[DevOps]: Deployment Architecture and CI Validation` (Author & Assignee)
 - **Pull Requests (Authored & Merged in Sprint 2):**
-  - [PR #70](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/70): `DevOps: Align C4 Deployment Architecture with local Docker environment`
+  - [PR #70](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/70): `DevOps: Align C4 Deployment Architecture, Node.js 22 CI Validation, and Git-Flow Docs`
+  - [PR #85](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/85): `Release: Sprint 2 Delivery (v0.3.0 / sprint-2)`
 - **Pull Requests (Authored, Closed without Merge in Sprint 2):**
   - [PR #57](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/57): `Docs & CI: Add C4 deployment architecture and automated docs validation` *(Superseded by PR #70)*
 - **Peer Review Activity (Sprint 2):** Formally reviewed and approved PR #61, #71, #73.
@@ -240,7 +264,7 @@ This document serves as the formal individual contributions record for **Team 4*
 | **Furkan Çelebi** | 230204301 | Implementation & Integration | #67 | #66 | `docs/UML_Diagrams.md`, `backend/` (Express 5 + Firebase Admin, Node 22, 32 Tests, Dockerfile) |
 | **Ayşe Nida Yalçınkaya** | 230204063 | Scrum Master & UI/UX | #54, #71, #73, #76 | #50, #53, #55, #72, #74 | `docs/RACI_Matrix.md`, `docs/UI_UX_Specification.md`, 13 Figma Assets (`docs/ui/`), `sprint-2-retrospective.md`, `README.md` Map |
 | **Merve Öksüz** | 230204051 | QA & Test Automation | #65, #78, #80 | #64, #77, #79 | `docs/NFR_Quality_Measures.md`, `docs/QA_Strategy.md` (v0.3.0 Traceability Matrix) |
-| **Şükrü Kağan Demir** | 230201027 | DevOps & CI/CD | #70<br/>*(Superseded: #57)* | #56 | `docs/Deployment_Architecture.md` (C4 L4), `.github/workflows/docs-validation.yml`, `docs/Git_Workflow.md` |
+| **Şükrü Kağan Demir** | 230201027 | DevOps & CI/CD | #70, #85<br/>*(Superseded: #57)* | #56 | `docs/Deployment_Architecture.md` (C4 L4), `.github/workflows/docs-validation.yml`, `docs/Git_Workflow.md`, `docs/Sprint_2_Release_Notes.md`, Release `sprint-2` |
 
 ---
 
@@ -293,7 +317,7 @@ This document serves as the formal individual contributions record for **Team 4*
 - **GitHub Username:** [@kagandemir03](https://github.com/kagandemir03)
 - **Assigned Role (Sprint 1):** DevOps & CI/CD Infrastructure Engineer
 - **Assigned & Authored Issues:** [Issue #38](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/38)
-- **Pull Requests (Authored & Merged):** [PR #1](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/1), [PR #15](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/15), [PR #16](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/16), [PR #39](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/39), [PR #41](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/41), [PR #42](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/42), [PR #43](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/43), [PR #47](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/47)
+- **Pull Requests (Authored & Merged):** [PR #1](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/1), [PR #15](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/15), [PR #16](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/16), [PR #39](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/39), [PR #41](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/41), [PR #42](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/42), [PR #43](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/43), [PR #47](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/47), [PR #49](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/49)
 - **Peer Review Activity:** Reviewed and approved PR #5, #6, #14, #45, #46.
 
 ---
@@ -307,4 +331,4 @@ This document serves as the formal individual contributions record for **Team 4*
 | **Furkan Çelebi** | 230204301 | Integration Eng. | 9 | #9, #14, #37 | #8, #13, US-01, US-02, US-04 | `API_Integration_Strategy.md`, Prism Validation (31 Tests) |
 | **Ayşe Nida Yalçınkaya** | 230204063 | Scrum Master | 6 | #6, #7, #29, #34 | #24, #32 | `RACI_Matrix.md`, `sprint-1-retrospective.md`, Project Board |
 | **Merve Öksüz** | 230204051 | QA Engineer | 5 | #28, #36 | #27, #35 | `QA_Strategy.md`, Traceability Matrix, RFC 7807 Cases |
-| **Şükrü Kağan Demir** | 230201027 | DevOps Engineer | 17 | #1, #15, #16, #39, #41, #42, #43, #47 | #38 | CI Workflow, Branch Protection, Issue/PR Forms, Release `sprint-1` |
+| **Şükrü Kağan Demir** | 230201027 | DevOps Engineer | 17 | #1, #15, #16, #39, #41, #42, #43, #47, #49 | #38 | CI Workflow, Branch Protection, Issue/PR Forms, Release `sprint-1` |

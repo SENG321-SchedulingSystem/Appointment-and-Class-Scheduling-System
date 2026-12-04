@@ -17,21 +17,24 @@ This document serves as the formal individual contributions record for **Team 4*
 ### 1. Eren Okat
 - **Student ID:** 230204008
 - **GitHub Username:** [@erenokt3](https://github.com/erenokt3)
-- **Assigned Role (Sprint 3):** Tech Lead & Core Engine Developer (Backend: Randevu Motoru)
+- **Assigned Role (Sprint 3):** Tech Lead & Core Engine Developer (Backend: Appointment Engine)
 - **Primary Responsibilities:**
   - Implemented **US-03 (#21)**: Instructor calendar availability management (`POST /availability`, `GET /availability` instructor view, and `DELETE /availability/{id}`).
-  - Implemented **US-05 (#23)**: Student appointment booking with concurrency prevention (`POST /appointments`, Firestore transactional check-and-set, atomic slot locking, and `409 Conflict: SLOT_UNAVAILABLE`).
+  - Implemented **US-05 (#23)**: Student appointment booking with concurrency prevention (`POST /appointments`, Firestore transactional check-and-set, atomic slot locking, past-slot rejection `400 PAST_START_TIME`, and `409 Conflict: SLOT_UNAVAILABLE`).
   - Developed in-memory repository stand-ins (`memoryAvailabilityRepository.js`, `memoryAppointmentRepository.js`) enabling decoupled, sub-second test execution without emulator lock overhead.
   - Implemented high-concurrency race condition and stress tests (2-way and 5-way concurrent booking) verifying deterministic mutual exclusion (exactly one `201 Created` and all competing requests receiving `409 Conflict`).
+  - Resolved a time-dependent CI failure (**Issue #112 / PR #113**) by migrating all hardcoded test timestamps across `appointmentRepository.test.js`, `availability.test.js`, and `availabilityRepository.test.js` to dynamic relative dates.
   - Added frontend API client method `bookAppointment` in `frontend/src/api/client.js`.
-  - Acted as primary technical reviewer for backend PRs, formally reviewing and approving PR #93, PR #97, and PR #101.
+  - Acted as primary technical reviewer across backend, frontend, and documentation PRs in Sprint 3, enforcing Git-Flow targeting, CI green gates, and code quality standards.
 - **Assigned & Authored Issues (Sprint 3):**
   - [Issue #21](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/21): `US-03: Instructor calendar availability management` (Assignee)
   - [Issue #23](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/23): `US-05: Student appointment booking with concurrency prevention` (Assignee)
+  - [Issue #112](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/112): `[Bug]: Hardcoded test timestamps cause backend CI failures (PAST_START_TIME)` (Author & Assignee)
 - **Pull Requests (Sprint 3):**
   - [PR #98](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/98): `feat(backend): implement instructor availability management (#21)` (Merged)
-  - [PR #102](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/102): `feat(backend): student appointment booking with concurrency prevention (#23)`
-- **Peer Review Activity (Sprint 3):** Formally reviewed and approved PR #93 (US-01: Auth & Users), PR #97 (CORS & API Client), and PR #101 (US-04: Student Availability).
+  - [PR #102](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/102): `feat(backend): student appointment booking with concurrency prevention (#23)` (Merged)
+  - [PR #113](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/113): `fix(backend): replace hardcoded test timestamps with dynamic dates (#112)` (Merged)
+- **Peer Review Activity (Sprint 3):** Formally reviewed and approved PR #93 (US-01: Auth & Users), PR #97 (CORS & API Client), PR #101 (US-04: Student Availability), PR #103 (Furkan's Sprint 3 contributions), PR #104 (Screen 1: Login), PR #106 (Screen 2: Admin), PR #115 (README `CONTRIBUTIONS.md` link), and PR #126 (Nida's Sprint 3 contributions). Also assisted with PR #95 re-targeting to `develop` for US-02.
 
 ### 2. Furkan Çelebi
 - **Student ID:** 230204301

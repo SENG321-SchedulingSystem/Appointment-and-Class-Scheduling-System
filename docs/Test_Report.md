@@ -190,8 +190,8 @@ The workflow `.github/workflows/ci.yml` ("Sprint 3 CI - Backend Tests & Frontend
 | NFR-S4 | Password protection | Verified | `users.test.js`: a bcrypt hash is stored, and the user list has no password hashes |
 | NFR-R1 | `problem+json` error format | Verified | Content type and fields are checked in the app, user, availability and appointment tests |
 | NFR-R3 | Valid time slots | Verified | `400 PAST_START_TIME` and `400 INVALID_TIME_RANGE` tests |
-| NFR-U1 / QM-07 | Accessibility (Lighthouse 90 or higher) | Partly verified | Lighthouse (Chrome DevTools) accessibility score of 100 on the live login page `https://seng321-scheduling.vercel.app/login`, measured on 2026-12-05. The other screens (admin, instructor, student) and the manual checks listed by Lighthouse, such as keyboard use, were not measured |
-| NFR-U2 | Responsive design at 360, 768 and 1280 px | Partly verified | On the login page only (Chrome DevTools device mode, live site): `document.documentElement.scrollWidth` equals `innerWidth` at 360, 768 and 1280 px, so there is no horizontal overflow. Logged-in screens were not checked |
+| NFR-U1 / QM-07 | Accessibility (Lighthouse 90 or higher) | Partly verified | Lighthouse (Chrome DevTools) on the live system `https://seng321-scheduling.vercel.app`, measured on 2026-12-05: accessibility score of 100 on the login page (`/login`); in Snapshot mode, logged in as the admin, 20 of 20 audits passed on `/admin/users` and 17 of 17 on `/admin/pairings`. The student and instructor screens were not measured: the live system has no student user yet, and creating test users would change live data. The 10 manual items that Lighthouse lists for `/admin/users` were handled as follows. Checked by hand with the Tab key (screen recording): keyboard focus, logical tab order, visual order and no focus trap. The focus moves through Users, Pairings, Logout, Full name, Email, Password, Role and the Create user button, then back to the browser, and every element shows a visible focus outline. Checked by reading the source code (`AdminLayout.jsx`, `FormControls.jsx`, `CreateUserPage.jsx`, `Icons.jsx`): HTML5 landmarks (`aside`, `nav`, `header`, `main`), a `label` for every field, `aria-invalid` on invalid fields, decorative icons hidden with `aria-hidden`, error and success messages with `role="alert"` and `role="status"`, and no custom controls (only native `input`, `select` and `button`). Screen reader (Windows Narrator, Chrome): moving through the form with the Tab key, Narrator announced the field names (Full name, Email, Password); the remaining elements were not recorded. Not exercised: the focus handling after a form submission, because submitting would create live data |
+| NFR-U2 | Responsive design at 360, 768 and 1280 px | Partly verified | Chrome DevTools device mode on the live site: on the login page (`/login`) at 360, 768 and 1280 px, and on the admin screen `/admin/pairings` at 768 and 1280 px, `document.documentElement.scrollWidth` equals `innerWidth`, so there is no horizontal overflow. At 360 px the admin layout (fixed 256 px side menu) needs about 520 px, so the browser shrinks the page; the NFR requires 360 px only for the student and instructor screens. The student and instructor screens were not checked |
 | NFR-M2 / QM-05 | Coverage of at least 50% | Verified | 93.83% statements, enforced in CI |
 | NFR-R2 | No `500` for expected failures | Verified | Test audit: every endpoint (`/auth/login`, `GET` and `POST /users`, `/assignments`, `GET`, `POST` and `DELETE /availability`, `/appointments`) has tests for its expected `4xx` responses (400, 401, 403, 404, 409), and no test expects a `500`. The only `500` in the code is the fallback `INTERNAL_ERROR` for unexpected errors (`errorHandler.js`) |
 | NFR-M1 / QM-04 | `openapi.yaml` passes Redocly lint with 0 errors | Verified | Workflow "OpenAPI Lint Check" succeeded in runs #106 (PR #128, merged into `develop`) and #107 (PR #130) on 2026-12-05 |
@@ -199,10 +199,11 @@ The workflow `.github/workflows/ci.yml` ("Sprint 3 CI - Backend Tests & Frontend
 
 NFR-U3 (conflict message in the user interface) is not assessed in this report.
 
-### 9.1 Process Quality Measures (GitHub)
+### 9.1 Process Quality Measures
 
 | ID | Measure | Target | Result (2026-12-05) |
 |---|---|---|---|
+| QM-06 | Status codes of `openapi.yaml` with a test scenario | 100% | 100%. All 38 status codes of the 8 operations in `openapi.yaml` v0.3.0 have a scenario in the `QA_Strategy.md` traceability table (checked against the contract). 37 of the 38 also have a passing test; the exception is `404` of `GET /availability` (section 3.1, issue #133) |
 | QM-08 | Merged PRs with red CI | 0 | 0. The GitHub search `is:pr is:merged status:failure` returns no pull request |
 | QM-09 | Open critical defects | 0 | 0. At the time of measurement, the GitHub search `is:issue is:open label:bug` returned no open issue (1 closed: #112). Afterwards, [#133](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/133) was opened as a low-severity finding of this report; it is not a critical defect |
 
@@ -211,7 +212,7 @@ NFR-U3 (conflict message in the user interface) is not assessed in this report.
 ## 10. Known Limitations and Next Steps
 
 - The performance and usability measures (QM-01, QM-02) are not measured. These are open items.
-- Accessibility (QM-07) and responsive design (NFR-U2) are measured only for the login page; the other screens are open items.
+- Accessibility (QM-07) is measured for the login page and the two admin screens, and responsive design (NFR-U2) for the login page and `/admin/pairings`. The student and instructor screens are open items; they need test users on the live system.
 - The conflict message on the booking screen (NFR-U3) was not checked in the user interface.
 - The concurrency target of 10 requests repeated 100 times is not run.
 - `src/config/firebase.js` has low coverage because it connects to the real database.

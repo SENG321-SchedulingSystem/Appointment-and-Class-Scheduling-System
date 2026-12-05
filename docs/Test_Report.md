@@ -80,7 +80,7 @@ Each of the 47 scenarios in the traceability table of [`QA_Strategy.md`](QA_Stra
 | US-05 | 8 | 8 |
 | **Total** | **47** | **46** |
 
-The scenario without a passing test is US-04, "Nonexistent instructor" on `GET /availability`. The contract (`openapi.yaml` v0.3.0) and `QA_Strategy.md` expect `404 RESOURCE_NOT_FOUND`, because test scenarios are derived from the contract. The implementation returns `403 INSTRUCTOR_NOT_ASSIGNED` instead: the service rejects every instructor id that differs from the assigned instructor in the same way. The existing test "403 INSTRUCTOR_NOT_ASSIGNED when asking for another instructor" in `studentAvailability.test.js` documents this behavior, but no test checks the expected `404`. This deviation is recorded as an open finding in section 7.
+The scenario without a passing test is US-04, "Nonexistent instructor" on `GET /availability`. The contract (`openapi.yaml` v0.3.0) documents `404 RESOURCE_NOT_FOUND` ("The requested user or ID does not exist in the system.") for this endpoint, and `QA_Strategy.md` expects `404` for this scenario. The contract also documents `403 INSTRUCTOR_NOT_ASSIGNED` for the same endpoint and does not state which code applies when the instructor does not exist. The implementation returns `403 INSTRUCTOR_NOT_ASSIGNED` instead: the service rejects every instructor id that differs from the assigned instructor in the same way. The existing test "403 INSTRUCTOR_NOT_ASSIGNED when asking for another instructor" in `studentAvailability.test.js` documents this behavior, but no test checks the expected `404`. This deviation is recorded as an open finding in section 7 and reported as [issue #133](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/133).
 
 ---
 
@@ -155,7 +155,7 @@ The Jest tests use in-memory repositories, so they verify the service logic and 
 
 | Finding | Detail | Status |
 |---|---|---|
-| `GET /availability` for a nonexistent instructor | `openapi.yaml` (v0.3.0) and `QA_Strategy.md` expect `404 RESOURCE_NOT_FOUND`, but the implementation returns `403 INSTRUCTOR_NOT_ASSIGNED` for students and `403` for other roles | Open. The team has to decide whether to change the implementation to `404` or the contract and the QA scenario to `403` |
+| [#133](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/133): `GET /availability` for a nonexistent instructor | `QA_Strategy.md` expects `404 RESOURCE_NOT_FOUND` and `openapi.yaml` (v0.3.0) documents `404` for this endpoint, but the implementation returns `403 INSTRUCTOR_NOT_ASSIGNED` for students | Open (low severity). The team has to decide whether to change the implementation to `404`, or to clarify the contract and change the QA scenario to `403` |
 
 The test run documented in this report produced no failing tests.
 
@@ -204,7 +204,7 @@ NFR-U3 (conflict message in the user interface) is not assessed in this report.
 | ID | Measure | Target | Result (2026-12-05) |
 |---|---|---|---|
 | QM-08 | Merged PRs with red CI | 0 | 0. The GitHub search `is:pr is:merged status:failure` returns no pull request |
-| QM-09 | Open critical defects | 0 | 0. The GitHub search `is:issue is:open label:bug` returns no open issue (1 closed: #112) |
+| QM-09 | Open critical defects | 0 | 0. At the time of measurement, the GitHub search `is:issue is:open label:bug` returned no open issue (1 closed: #112). Afterwards, [#133](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/133) was opened as a low-severity finding of this report; it is not a critical defect |
 
 ---
 
@@ -215,6 +215,6 @@ NFR-U3 (conflict message in the user interface) is not assessed in this report.
 - The conflict message on the booking screen (NFR-U3) was not checked in the user interface.
 - The concurrency target of 10 requests repeated 100 times is not run.
 - `src/config/firebase.js` has low coverage because it connects to the real database.
-- The open finding in section 7 (`GET /availability` for a nonexistent instructor) needs a team decision on the contract and the implementation.
+- The open finding in section 7 ([#133](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/133), `GET /availability` for a nonexistent instructor) needs a team decision on the contract and the implementation.
 - The frontend has no unit tests; it is checked only by lint and build.
 - Acceptance of US-01 to US-05 on the live system is outside this report.

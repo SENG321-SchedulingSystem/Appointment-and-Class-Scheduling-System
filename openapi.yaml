@@ -111,7 +111,7 @@ paths:
   /availability:
     get:
       summary: Retrieves availabilities within a specific date range (US-04)
-      description: Instructors can query their own availability slots without assignment restrictions; students can only view available slots of their assigned instructor.
+      description: Instructors can query their own availability slots without assignment restrictions; students can only view available slots of their assigned instructor. Querying any instructorId other than the caller's own (for instructors) or assigned instructor (for students)—including nonexistent IDs—returns 403 to prevent user enumeration.
       operationId: listAvailability
       parameters:
         - in: query
@@ -138,7 +138,7 @@ paths:
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403':
-          description: Student is not assigned to this instructor or lacks permission
+          description: Student is not assigned to this instructor (including nonexistent instructor IDs to prevent enumeration), or caller lacks permission
           content:
             application/problem+json:
               schema: { $ref: '#/components/schemas/Problem' }
@@ -147,7 +147,6 @@ paths:
                 status: 403
                 code: "INSTRUCTOR_NOT_ASSIGNED"
                 detail: "You are not authorized to view the availability of an instructor who is not assigned to you."
-        '404': { $ref: '#/components/responses/NotFound' }
     post:
       summary: Instructor adds new availability
       operationId: addAvailability

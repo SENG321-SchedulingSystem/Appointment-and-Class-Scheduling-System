@@ -753,180 +753,184 @@ export default function InstructorPage() {
             </span>
           </header>
 
-          {(bannerSuccess || bannerError || listError) && (
-            <div className="space-y-2.5">
-              {bannerSuccess && <SuccessBox>{bannerSuccess}</SuccessBox>}
-              {bannerError && <ErrorBox>{bannerError}</ErrorBox>}
-              {listError && <ErrorBox>{listError}</ErrorBox>}
-            </div>
-          )}
+          <main className="space-y-5">
+            <h1 className="text-xl font-semibold text-[#0B1F38]">My availability</h1>
 
-          <div>
-            <label htmlFor="mobile-selected-date" className="block text-sm font-medium text-slate-800">
-              Selected date
-            </label>
-            <div className="relative mt-2 flex w-full items-center justify-between rounded-xl border border-[#DCE4EF] bg-white px-4 py-3 text-sm font-medium text-[#0B1F38] focus-within:ring-2 focus-within:ring-[#0F2A4A]/20">
-              <span>{formatDisplayDate(selectedDate)}</span>
-              <CalendarIcon className="h-4 w-4 shrink-0 text-slate-500" />
-              <input
-                id="mobile-selected-date"
-                type="date"
-                value={selectedDate}
-                onChange={(e) => handleSelectMobileDate(e.target.value)}
-                onClick={(e) => openNativePicker(e.currentTarget)}
-                className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
-              />
-            </div>
-          </div>
-
-          <section className="rounded-2xl border border-[#DCE4EF] bg-white p-4">
-            <div className="flex items-center justify-between">
-              <button
-                type="button"
-                aria-label="Previous month"
-                onClick={() =>
-                  setCalendarMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1))
-                }
-                className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#EDF1F7] text-[#0B1F38] hover:bg-[#DCE4EF]"
-              >
-                <ChevronLeftIcon />
-              </button>
-              <span className="text-sm font-semibold text-[#0B1F38]">
-                {formatMonthYear(calendarMonth)}
-              </span>
-              <button
-                type="button"
-                aria-label="Next month"
-                onClick={() =>
-                  setCalendarMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1))
-                }
-                className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#EDF1F7] text-[#0B1F38] hover:bg-[#DCE4EF]"
-              >
-                <ChevronRightIcon />
-              </button>
-            </div>
-
-            <div className="mt-4 grid grid-cols-7 text-center text-xs font-medium text-slate-500">
-              {WEEKDAY_LABELS.map((dayLabel) => (
-                <div key={dayLabel} className="py-1">
-                  {dayLabel}
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-2 grid grid-cols-7 gap-y-1 text-center">
-              {monthCells.map((cellDate, idx) => {
-                if (!cellDate) {
-                  return <div key={`blank-${idx}`} className="h-10" />
-                }
-
-                const key = toLocalDateKey(cellDate)
-                const isSelected = key === selectedDate
-                const isToday = key === todayKey
-                const hasSlots = (slotsByDate.get(key)?.length || 0) > 0
-
-                return (
-                  <div key={key} className="flex flex-col items-center justify-center">
-                    <button
-                      type="button"
-                      onClick={() => handleSelectMobileDate(key)}
-                      className={`flex h-9 w-9 items-center justify-center rounded-full text-sm transition-colors ${
-                        isSelected
-                          ? 'bg-[#0F2A4A] font-semibold text-white'
-                          : isToday
-                            ? 'border-2 border-[#0F2A4A] font-semibold text-[#0B1F38]'
-                            : 'text-slate-700 hover:bg-slate-100'
-                      }`}
-                    >
-                      {cellDate.getDate()}
-                    </button>
-                    <span
-                      className={`mt-0.5 h-1 w-1 rounded-full ${
-                        hasSlots ? 'bg-[#0F2A4A]' : 'bg-transparent'
-                      }`}
-                    />
-                  </div>
-                )
-              })}
-            </div>
-          </section>
-
-          <button
-            type="button"
-            onClick={() => {
-              setDate(selectedDate)
-              setFormError('')
-              setFieldErrors({})
-              setMobileAddOpen((prev) => !prev)
-            }}
-            className="w-full rounded-xl bg-[#0F2A4A] py-3.5 text-sm font-medium text-white hover:bg-[#0B1F38]"
-          >
-            {mobileAddOpen ? 'Close form' : '+ Add slot'}
-          </button>
-
-          {mobileAddOpen && (
-            <section className="rounded-2xl border border-[#DCE4EF] bg-white p-5">
-              <h2 className="text-base font-semibold text-[#0B1F38]">Add availability</h2>
-              {renderAddForm('mobile')}
-            </section>
-          )}
-
-          <section className="space-y-3">
-            <h2 className="text-base font-semibold text-[#0B1F38]">Slots for selected day</h2>
-
-            {loading && <p className="text-sm text-slate-500">Loading slots...</p>}
-
-            {!loading && selectedDaySlots.length === 0 && (
-              <p className="rounded-2xl border border-[#DCE4EF] bg-white px-5 py-4 text-sm text-slate-500">
-                No availability slots for this day.
-              </p>
+            {(bannerSuccess || bannerError || listError) && (
+              <div className="space-y-2.5">
+                {bannerSuccess && <SuccessBox>{bannerSuccess}</SuccessBox>}
+                {bannerError && <ErrorBox>{bannerError}</ErrorBox>}
+                {listError && <ErrorBox>{listError}</ErrorBox>}
+              </div>
             )}
 
-            {!loading &&
-              selectedDaySlots.map((slot) => {
-                const isBooked = slot.status === 'BOOKED'
-                const isDeleting = deletingId === slot.id
+            <div>
+              <label htmlFor="mobile-selected-date" className="block text-sm font-medium text-slate-800">
+                Selected date
+              </label>
+              <div className="relative mt-2 flex w-full items-center justify-between rounded-xl border border-[#DCE4EF] bg-white px-4 py-3 text-sm font-medium text-[#0B1F38] focus-within:ring-2 focus-within:ring-[#0F2A4A]/20">
+                <span>{formatDisplayDate(selectedDate)}</span>
+                <CalendarIcon className="h-4 w-4 shrink-0 text-slate-500" />
+                <input
+                  id="mobile-selected-date"
+                  type="date"
+                  value={selectedDate}
+                  onChange={(e) => handleSelectMobileDate(e.target.value)}
+                  onClick={(e) => openNativePicker(e.currentTarget)}
+                  className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                />
+              </div>
+            </div>
 
-                return (
-                  <div
-                    key={slot.id}
-                    className="flex items-center justify-between rounded-2xl border border-[#DCE4EF] bg-white px-5 py-4"
-                  >
-                    <div>
-                      <p className="text-base font-semibold text-[#0B1F38]">
-                        {formatTime(slot.startTime)}–{formatTime(slot.endTime)}
-                      </p>
-                      <p
-                        className={`mt-0.5 text-xs font-medium ${
-                          isBooked ? 'text-slate-400' : 'text-[#047857]'
-                        }`}
-                      >
-                        {isBooked ? 'Booked' : 'Available'}
-                      </p>
-                    </div>
+            <section className="rounded-2xl border border-[#DCE4EF] bg-white p-4">
+              <div className="flex items-center justify-between">
+                <button
+                  type="button"
+                  aria-label="Previous month"
+                  onClick={() =>
+                    setCalendarMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1))
+                  }
+                  className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#EDF1F7] text-[#0B1F38] hover:bg-[#DCE4EF]"
+                >
+                  <ChevronLeftIcon />
+                </button>
+                <span className="text-sm font-semibold text-[#0B1F38]">
+                  {formatMonthYear(calendarMonth)}
+                </span>
+                <button
+                  type="button"
+                  aria-label="Next month"
+                  onClick={() =>
+                    setCalendarMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1))
+                  }
+                  className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#EDF1F7] text-[#0B1F38] hover:bg-[#DCE4EF]"
+                >
+                  <ChevronRightIcon />
+                </button>
+              </div>
 
-                    {!isBooked && (
+              <div className="mt-4 grid grid-cols-7 text-center text-xs font-medium text-slate-500">
+                {WEEKDAY_LABELS.map((dayLabel) => (
+                  <div key={dayLabel} className="py-1">
+                    {dayLabel}
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-2 grid grid-cols-7 gap-y-1 text-center">
+                {monthCells.map((cellDate, idx) => {
+                  if (!cellDate) {
+                    return <div key={`blank-${idx}`} className="h-10" />
+                  }
+
+                  const key = toLocalDateKey(cellDate)
+                  const isSelected = key === selectedDate
+                  const isToday = key === todayKey
+                  const hasSlots = (slotsByDate.get(key)?.length || 0) > 0
+
+                  return (
+                    <div key={key} className="flex flex-col items-center justify-center">
                       <button
                         type="button"
-                        onClick={() => handleDeleteSlot(slot)}
-                        disabled={isDeleting}
-                        className="rounded-lg bg-[#DC2626] px-4 py-2 text-xs font-medium text-white hover:bg-[#B91C1C] disabled:opacity-60"
+                        onClick={() => handleSelectMobileDate(key)}
+                        className={`flex h-9 w-9 items-center justify-center rounded-full text-sm transition-colors ${
+                          isSelected
+                            ? 'bg-[#0F2A4A] font-semibold text-white'
+                            : isToday
+                              ? 'border-2 border-[#0F2A4A] font-semibold text-[#0B1F38]'
+                              : 'text-slate-700 hover:bg-slate-100'
+                        }`}
                       >
-                        {isDeleting ? 'Deleting...' : 'Delete'}
+                        {cellDate.getDate()}
                       </button>
-                    )}
-                  </div>
-                )
-              })}
-          </section>
+                      <span
+                        className={`mt-0.5 h-1 w-1 rounded-full ${
+                          hasSlots ? 'bg-[#0F2A4A]' : 'bg-transparent'
+                        }`}
+                      />
+                    </div>
+                  )
+                })}
+              </div>
+            </section>
 
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="w-full rounded-xl bg-[#E2E8F0] py-3.5 text-sm font-medium text-[#0B1F38] hover:bg-[#CBD5E1]"
-          >
-            Logout
-          </button>
+            <button
+              type="button"
+              onClick={() => {
+                setDate(selectedDate)
+                setFormError('')
+                setFieldErrors({})
+                setMobileAddOpen((prev) => !prev)
+              }}
+              className="w-full rounded-xl bg-[#0F2A4A] py-3.5 text-sm font-medium text-white hover:bg-[#0B1F38]"
+            >
+              {mobileAddOpen ? 'Close form' : '+ Add slot'}
+            </button>
+
+            {mobileAddOpen && (
+              <section className="rounded-2xl border border-[#DCE4EF] bg-white p-5">
+                <h2 className="text-base font-semibold text-[#0B1F38]">Add availability</h2>
+                {renderAddForm('mobile')}
+              </section>
+            )}
+
+            <section className="space-y-3">
+              <h2 className="text-base font-semibold text-[#0B1F38]">Slots for selected day</h2>
+
+              {loading && <p className="text-sm text-slate-500">Loading slots...</p>}
+
+              {!loading && selectedDaySlots.length === 0 && (
+                <p className="rounded-2xl border border-[#DCE4EF] bg-white px-5 py-4 text-sm text-slate-500">
+                  No availability slots for this day.
+                </p>
+              )}
+
+              {!loading &&
+                selectedDaySlots.map((slot) => {
+                  const isBooked = slot.status === 'BOOKED'
+                  const isDeleting = deletingId === slot.id
+
+                  return (
+                    <div
+                      key={slot.id}
+                      className="flex items-center justify-between rounded-2xl border border-[#DCE4EF] bg-white px-5 py-4"
+                    >
+                      <div>
+                        <p className="text-base font-semibold text-[#0B1F38]">
+                          {formatTime(slot.startTime)}–{formatTime(slot.endTime)}
+                        </p>
+                        <p
+                          className={`mt-0.5 text-xs font-medium ${
+                            isBooked ? 'text-slate-400' : 'text-[#047857]'
+                          }`}
+                        >
+                          {isBooked ? 'Booked' : 'Available'}
+                        </p>
+                      </div>
+
+                      {!isBooked && (
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteSlot(slot)}
+                          disabled={isDeleting}
+                          className="rounded-lg bg-[#DC2626] px-4 py-2 text-xs font-medium text-white hover:bg-[#B91C1C] disabled:opacity-60"
+                        >
+                          {isDeleting ? 'Deleting...' : 'Delete'}
+                        </button>
+                      )}
+                    </div>
+                  )
+                })}
+            </section>
+
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="w-full rounded-xl bg-[#E2E8F0] py-3.5 text-sm font-medium text-[#0B1F38] hover:bg-[#CBD5E1]"
+            >
+              Logout
+            </button>
+          </main>
         </div>
       </div>
     </>

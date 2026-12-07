@@ -874,167 +874,173 @@ export default function StudentPage() {
             </span>
           </header>
 
-          {/* 2. Assigned Instructor Card */}
-          <section className="flex items-center gap-3 rounded-2xl border border-[#DCE4EF] bg-white px-5 py-3.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EDF1F7] text-[#0F2A4A]">
-              <UserIcon className="h-4 w-4" />
-            </div>
-            <p className="text-sm font-semibold text-[#0B1F38]">
-              Your assigned instructor
-            </p>
-          </section>
+          <main className="space-y-3.5">
+            <h1 className="text-xl font-semibold text-[#0B1F38]">
+              Book appointment
+            </h1>
 
-          {/* Mobile Messages */}
-          {successMessage && (
-            <SuccessBox message={successMessage}>{successMessage}</SuccessBox>
-          )}
-          {errorMessage && (
-            <ErrorBox message={errorMessage}>{errorMessage}</ErrorBox>
-          )}
-
-          {isLoading ? (
-            <section className="rounded-2xl border border-[#DCE4EF] bg-white p-5">
-              <p className="text-sm text-slate-500">
-                Loading available slots...
+            {/* 2. Assigned Instructor Card */}
+            <section className="flex items-center gap-3 rounded-2xl border border-[#DCE4EF] bg-white px-5 py-3.5">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EDF1F7] text-[#0F2A4A]">
+                <UserIcon className="h-4 w-4" />
+              </div>
+              <p className="text-sm font-semibold text-[#0B1F38]">
+                Your assigned instructor
               </p>
             </section>
-          ) : notAssigned ? (
-            notAssignedBox
-          ) : (
-            <>
-              {/* 3. Selected Date Box */}
-              <section className="space-y-1.5">
-                <p className="text-sm font-medium text-[#0B1F38]">
-                  Selected date
+
+            {/* Mobile Messages */}
+            {successMessage && (
+              <SuccessBox message={successMessage}>{successMessage}</SuccessBox>
+            )}
+            {errorMessage && (
+              <ErrorBox message={errorMessage}>{errorMessage}</ErrorBox>
+            )}
+
+            {isLoading ? (
+              <section className="rounded-2xl border border-[#DCE4EF] bg-white p-5">
+                <p className="text-sm text-slate-500">
+                  Loading available slots...
                 </p>
-                <div className="rounded-2xl border border-[#DCE4EF] bg-white px-4 py-2.5 text-sm font-medium text-[#0B1F38]">
-                  {formatReadableDate(mobileSelectedDate)}
-                </div>
               </section>
-
-              {/* 4. Month Calendar */}
-              <section className="rounded-2xl border border-[#DCE4EF] bg-white p-4">
-                <div className="flex items-center justify-between">
-                  <button
-                    type="button"
-                    onClick={handlePrevMonth}
-                    aria-label="Previous month"
-                    className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#EDF1F7] text-[#0B1F38] transition-colors hover:bg-[#DCE4EF]"
-                  >
-                    <ChevronLeftIcon className="h-4 w-4" />
-                  </button>
-
-                  <h2 className="text-sm font-semibold text-[#0B1F38]">
-                    {formatMonthTitle(calendarMonth)}
-                  </h2>
-
-                  <button
-                    type="button"
-                    onClick={handleNextMonth}
-                    aria-label="Next month"
-                    className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#EDF1F7] text-[#0B1F38] transition-colors hover:bg-[#DCE4EF]"
-                  >
-                    <ChevronRightIcon className="h-4 w-4" />
-                  </button>
-                </div>
-
-                <div className="mt-3 grid grid-cols-7 gap-1 text-center text-xs font-medium text-slate-500">
-                  {MOBILE_WEEKDAYS.map((dayName) => (
-                    <div key={dayName} className="py-1">
-                      {dayName}
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-1 grid grid-cols-7 gap-1">
-                  {monthCells.map((cellDate, idx) => {
-                    if (!cellDate) {
-                      return <div key={`empty-${idx}`} className="h-8" />;
-                    }
-
-                    const key = toDateKey(cellDate);
-                    const isSelected = key === selectedDateKey;
-                    const hasSlots = slotsByDateKey.has(key);
-
-                    return (
-                      <button
-                        key={key}
-                        type="button"
-                        onClick={() => setSelectedDateKey(key)}
-                        aria-label={formatReadableDate(cellDate)}
-                        aria-pressed={isSelected}
-                        className={`mx-auto flex h-8 w-8 items-center justify-center rounded-full text-sm transition-colors ${
-                          isSelected
-                            ? 'bg-[#0F2A4A] font-semibold text-white'
-                            : hasSlots
-                              ? 'border-2 border-[#0F2A4A] font-medium text-[#0B1F38] hover:bg-[#EDF1F7]'
-                              : 'text-[#0B1F38] hover:bg-[#EDF1F7]'
-                        }`}
-                      >
-                        {cellDate.getDate()}
-                      </button>
-                    );
-                  })}
-                </div>
-              </section>
-
-              {/* 5. Available Slots List */}
-              <section className="space-y-2.5">
-                <h2 className="text-sm font-semibold text-[#0B1F38]">
-                  Available slots
-                </h2>
-
-                {slots.length === 0 ? (
-                  <div className="rounded-2xl border border-[#DCE4EF] bg-white p-4 text-sm text-slate-500">
-                    Your instructor has no available slots yet. Please check
-                    back later.
+            ) : notAssigned ? (
+              notAssignedBox
+            ) : (
+              <>
+                {/* 3. Selected Date Box */}
+                <section className="space-y-1.5">
+                  <p className="text-sm font-medium text-[#0B1F38]">
+                    Selected date
+                  </p>
+                  <div className="rounded-2xl border border-[#DCE4EF] bg-white px-4 py-2.5 text-sm font-medium text-[#0B1F38]">
+                    {formatReadableDate(mobileSelectedDate)}
                   </div>
-                ) : mobileSelectedDaySlots.length === 0 ? (
-                  <div className="rounded-2xl border border-[#DCE4EF] bg-white p-4 text-sm text-slate-500">
-                    No available slots for this date.
+                </section>
+
+                {/* 4. Month Calendar */}
+                <section className="rounded-2xl border border-[#DCE4EF] bg-white p-4">
+                  <div className="flex items-center justify-between">
+                    <button
+                      type="button"
+                      onClick={handlePrevMonth}
+                      aria-label="Previous month"
+                      className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#EDF1F7] text-[#0B1F38] transition-colors hover:bg-[#DCE4EF]"
+                    >
+                      <ChevronLeftIcon className="h-4 w-4" />
+                    </button>
+
+                    <h2 className="text-sm font-semibold text-[#0B1F38]">
+                      {formatMonthTitle(calendarMonth)}
+                    </h2>
+
+                    <button
+                      type="button"
+                      onClick={handleNextMonth}
+                      aria-label="Next month"
+                      className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#EDF1F7] text-[#0B1F38] transition-colors hover:bg-[#DCE4EF]"
+                    >
+                      <ChevronRightIcon className="h-4 w-4" />
+                    </button>
                   </div>
-                ) : (
-                  <div className="space-y-2.5">
-                    {mobileSelectedDaySlots.map((slot) => {
-                      const start = new Date(slot.startTime);
-                      const end = new Date(slot.endTime);
-                      const isThisSlotBooking = bookingSlotId === slot.id;
+
+                  <div className="mt-3 grid grid-cols-7 gap-1 text-center text-xs font-medium text-slate-500">
+                    {MOBILE_WEEKDAYS.map((dayName) => (
+                      <div key={dayName} className="py-1">
+                        {dayName}
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-1 grid grid-cols-7 gap-1">
+                    {monthCells.map((cellDate, idx) => {
+                      if (!cellDate) {
+                        return <div key={`empty-${idx}`} className="h-8" />;
+                      }
+
+                      const key = toDateKey(cellDate);
+                      const isSelected = key === selectedDateKey;
+                      const hasSlots = slotsByDateKey.has(key);
 
                       return (
-                        <div
-                          key={slot.id}
-                          className="flex items-center justify-between gap-3 rounded-2xl border border-[#DCE4EF] bg-white px-5 py-3.5"
+                        <button
+                          key={key}
+                          type="button"
+                          onClick={() => setSelectedDateKey(key)}
+                          aria-label={formatReadableDate(cellDate)}
+                          aria-pressed={isSelected}
+                          className={`mx-auto flex h-8 w-8 items-center justify-center rounded-full text-sm transition-colors ${
+                            isSelected
+                              ? 'bg-[#0F2A4A] font-semibold text-white'
+                              : hasSlots
+                                ? 'border-2 border-[#0F2A4A] font-medium text-[#0B1F38] hover:bg-[#EDF1F7]'
+                                : 'text-[#0B1F38] hover:bg-[#EDF1F7]'
+                          }`}
                         >
-                          <span className="text-sm font-semibold text-[#0B1F38]">
-                            {formatTimeRange(start, end)}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => handleBookSlot(slot)}
-                            disabled={isBooking}
-                            className="shrink-0 rounded-xl bg-[#0F2A4A] px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#163A63] disabled:cursor-not-allowed disabled:opacity-50"
-                          >
-                            {isThisSlotBooking ? 'Booking...' : 'Book'}
-                          </button>
-                        </div>
+                          {cellDate.getDate()}
+                        </button>
                       );
                     })}
                   </div>
-                )}
-              </section>
-            </>
-          )}
+                </section>
 
-          {/* 6. Mobile Logout Button */}
-          <div className="pt-1">
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="w-full rounded-xl bg-[#E2E8F0] py-3 text-sm font-semibold text-[#0B1F38] transition-colors hover:bg-[#CBD5E1]"
-            >
-              Logout
-            </button>
-          </div>
+                {/* 5. Available Slots List */}
+                <section className="space-y-2.5">
+                  <h2 className="text-sm font-semibold text-[#0B1F38]">
+                    Available slots
+                  </h2>
+
+                  {slots.length === 0 ? (
+                    <div className="rounded-2xl border border-[#DCE4EF] bg-white p-4 text-sm text-slate-500">
+                      Your instructor has no available slots yet. Please check
+                      back later.
+                    </div>
+                  ) : mobileSelectedDaySlots.length === 0 ? (
+                    <div className="rounded-2xl border border-[#DCE4EF] bg-white p-4 text-sm text-slate-500">
+                      No available slots for this date.
+                    </div>
+                  ) : (
+                    <div className="space-y-2.5">
+                      {mobileSelectedDaySlots.map((slot) => {
+                        const start = new Date(slot.startTime);
+                        const end = new Date(slot.endTime);
+                        const isThisSlotBooking = bookingSlotId === slot.id;
+
+                        return (
+                          <div
+                            key={slot.id}
+                            className="flex items-center justify-between gap-3 rounded-2xl border border-[#DCE4EF] bg-white px-5 py-3.5"
+                          >
+                            <span className="text-sm font-semibold text-[#0B1F38]">
+                              {formatTimeRange(start, end)}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => handleBookSlot(slot)}
+                              disabled={isBooking}
+                              className="shrink-0 rounded-xl bg-[#0F2A4A] px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#163A63] disabled:cursor-not-allowed disabled:opacity-50"
+                            >
+                              {isThisSlotBooking ? 'Booking...' : 'Book'}
+                            </button>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </section>
+              </>
+            )}
+
+            {/* 6. Mobile Logout Button */}
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="w-full rounded-xl bg-[#E2E8F0] py-3 text-sm font-semibold text-[#0B1F38] transition-colors hover:bg-[#CBD5E1]"
+              >
+                Logout
+              </button>
+            </div>
+          </main>
         </div>
       </div>
     </div>

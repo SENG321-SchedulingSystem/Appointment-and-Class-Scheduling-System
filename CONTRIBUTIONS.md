@@ -139,6 +139,38 @@ This document serves as the formal individual contributions record for **Team 4*
   - [PR #140](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/140): `fix: add <main> and <h1> to mobile views (#134)`
 - **Peer Review Activity (Sprint 3):** Formally reviewed and approved PR #88 (`docs(raci): Add Sprint 3 responsibility matrix`) and PR #116 (`chore(frontend): add vercel.json for SPA fallback routing`). Also conducted live production UAT verification and formal Product Owner sign-off across all Sprint 3 user stories (#19–#23) in Issue #139.
 
+### 6. Merve Öksüz
+- **Student ID:** 230204051
+- **GitHub Username:** [@MRVMerve](https://github.com/MRVMerve)
+- **Assigned Role (Sprint 3):** QA & Test Automation Engineer
+- **Primary Responsibilities:**
+  - **Coverage gate:** added a 50% Jest coverage threshold for the backend (**Issue #91 / PR #92**), enforced in CI through the Sprint 3 pipeline (`src/server.js` is excluded from coverage).
+  - **Test report:** authored the final Sprint 3 Test Report ([`docs/Test_Report.md`](docs/Test_Report.md), **Issue #131 / PR #132**) with 13 backend Jest suites and 157 passing tests, and coverage of 93.83% statements / 88.44% branches / 92.52% functions / 94.18% lines.
+  - **Traceability:** checked the user-story test scenarios against [`docs/QA_Strategy.md`](docs/QA_Strategy.md): 47 of 47 scenarios verified (46 automated and 1 manual).
+  - **CI/CD results:** recorded the CI result of the tested commit and the release-readiness gate (QM-08 merged PRs with red CI = 0, QM-09 open Critical defects = 0, both measured on 2026-12-07).
+  - **Performance and concurrency:** measured p95 response time of 63.9 ms over 450 requests (QM-01) and 100 of 100 concurrent requests handled correctly (QM-03) on the local system.
+  - **Booking time:** timed the booking flow with three testers (QM-02) and documented how the measurement was done and its limits.
+  - **Accessibility:** checked the five main screens with axe DevTools (0 issues on all five) and Lighthouse (accessibility scores of 98 to 100 at 1280 px), and documented the limits of each measurement.
+  - **Dependency audit:** analyzed the `npm audit` results (only development-time dependencies affected) and counted status-code traceability (37 status codes, 100%, QM-06).
+  - **Evidence:** collected the raw evidence in [`docs/test-evidence/`](docs/test-evidence/) (**Issue #137 / PR #138**): the measurement script, the nonexistent-instructor check script, the results file and the screenshots, so every number in the report can be reproduced.
+  - **Defect 1:** found that `GET /availability` returns `403` instead of the documented `404` for a nonexistent instructor (**Issue #133**). It was resolved by recording the `403` anti-enumeration decision in `openapi.yaml` (PR #135) and aligning the US-04 row of `docs/QA_Strategy.md` (**PR #136**).
+  - **Defect 2:** found the missing `<main>` landmark in the narrow layout of the Instructor and Student screens (**Issue #134**), fixed in PR #140 and re-verified with axe DevTools on `develop`.
+  - **Defect register:** recorded all three Sprint 3 defects in the report with severity from the scale in [`docs/NFR_Quality_Measures.md`](docs/NFR_Quality_Measures.md): Issue #112 (Major, fixed in PR #113), Issue #133 (Minor) and Issue #134 (Minor).
+  - **Frontend checks:** documented that the frontend has no unit tests in Sprint 3 and is checked in CI by ESLint and a production build.
+  - **Known limitations:** listed what was not measured (the deployed system, a Lighthouse score at 360 px) as "Not measured" instead of reporting results that were not verified.
+- **Assigned & Authored Issues (Sprint 3):**
+  - [Issue #91](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/91): `[QA]: Add Jest coverage threshold (>=50%)` (Author & Assignee)
+  - [Issue #131](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/131): `[QA]: Write Sprint 3 Test Report (docs/Test_Report.md)` (Author & Assignee)
+  - [Issue #133](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/133): `[Bug]: GET /availability returns 403 instead of 404 for a nonexistent instructor` (Author & Assignee)
+  - [Issue #134](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/134): `[Bug]: Missing <main> landmark in the narrow (< 1024 px) layout of the Instructor and Student screens` (Author & Assignee)
+  - [Issue #137](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/137): `[Task]: docs(qa): add Sprint 3 test evidence folder (docs/test-evidence)` (Author & Assignee)
+- **Pull Requests (Sprint 3):**
+  - [PR #92](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/92): `test(backend): add 50% Jest coverage threshold (#91)` (Merged)
+  - [PR #132](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/132): `docs(qa): add Sprint 3 test report (#131)` (Merged)
+  - [PR #136](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/136): `docs(qa): align US-04 nonexistent instructor row with 403 decision (#133)` (Merged)
+  - [PR #138](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/138): `docs(qa): add Sprint 3 test evidence folder (#137)` (Merged)
+- **Peer Review Activity (Sprint 3):** Formally reviewed and approved PR #90 (`feat(frontend): Add React + Vite + Tailwind skeleton`), PR #130 (`docs(contributions): add Sprint 3 DevOps profile and reconcile Sprint 1-2 PR records`), PR #135 (`docs(openapi): clarify 403 anti-enumeration behavior on GET /availability (#133)`), PR #140 (`fix: add <main> and <h1> to mobile views (#134)`) and PR #141 (`docs: add Sprint 3 contribution profile for Miraç Burak Esentürk`).
+
 ---
 
 # Part 1: Sprint 2 Individual Contributions (Requirements & Architecture)

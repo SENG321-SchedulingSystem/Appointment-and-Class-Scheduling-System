@@ -8,6 +8,7 @@ This folder holds the raw evidence behind the measurements in [`docs/Test_Report
 | :--- | :--- | :--- |
 | [`qa_measure.mjs`](qa_measure.mjs) | The script that measured QM-01, QM-03 and NFR-C2 | NFR-P1, NFR-C1, NFR-C2 |
 | [`qa_results.md`](qa_results.md) | Output of one complete run of the script (run `mxb39i8l`, 2026-12-06 00:13 UTC) | NFR-P1, NFR-C1, NFR-C2 |
+| [`check_nonexistent_instructor.mjs`](check_nonexistent_instructor.mjs) | Manual check for issue #133: `GET /availability` with a nonexistent instructor id returns 403 for students and instructors (output: `screenshots/check-nonexistent-instructor-output.png`) | Section 3.1 |
 | [`screenshots/`](screenshots/) | axe DevTools scans and Lighthouse runs (see below) | NFR-U1 / QM-07 |
 
 ## How the script was run
@@ -59,15 +60,57 @@ The 360 px finding is tracked in [#134](https://github.com/SENG321-SchedulingSys
 
 ## Lighthouse runs (NFR-U1 / QM-07)
 
-Tool: Lighthouse in Chrome DevTools, Snapshot mode, Accessibility category only, local site at `http://localhost:5173`.
+### Scores (Navigation mode)
+
+Run on 2026-12-06 with Lighthouse in Chrome DevTools: Navigation mode, Desktop, Accessibility category only, "Clear storage" off (so the login is kept), local site at `http://localhost:5173`, window at 1280 px.
+
+| Screenshot | Page | Accessibility score |
+| :--- | :--- | :--- |
+| `lighthouse-login-score.png` | `/login` | 100 |
+| `lighthouse-student-1280px-score.png` | `/student` | 98 |
+| `lighthouse-instructor-1280px-score.png` | `/instructor` | 98 |
+| `lighthouse-admin-users-score.png` | `/admin/users` | 100 |
+| `lighthouse-admin-pairings-score.png` | `/admin/pairings` | 100 |
+
+The Student and Instructor pages also list "Document does not have a main landmark" under Best Practices; it is not part of the accessibility score. At 1280 px the page does contain a rendered `<main>` element (checked in the console), so the reason for this message at desktop width is not known.
+
+![Lighthouse accessibility score 100 for the login page](screenshots/lighthouse-login-score.png)
+
+![Lighthouse accessibility score 98 for the student page](screenshots/lighthouse-student-1280px-score.png)
+
+![Lighthouse accessibility score 98 for the instructor page](screenshots/lighthouse-instructor-1280px-score.png)
+
+![Lighthouse accessibility score 100 for the admin users page](screenshots/lighthouse-admin-users-score.png)
+
+![Lighthouse accessibility score 100 for the admin pairings page](screenshots/lighthouse-admin-pairings-score.png)
+
+### Earlier Snapshot runs
+
+Snapshot mode reports the number of passed audits instead of a score. These runs were made before the Navigation runs above.
 
 | Screenshot | Page | Result |
 | :--- | :--- | :--- |
 | `lighthouse-login.png` | `/login` | 18/18 audits passed |
-| `lighthouse-student-1280px.png` | `/student`, device toolbar at 1280 px | 15/16 audits passed; failed audit "Document does not have a main landmark" |
+| `lighthouse-student-1280px.png` | `/student` at 1280 px | 15/16 audits passed; failed audit "Document does not have a main landmark" |
 
-At 1280 px the page does contain a rendered `<main>` element (checked in the console), so the reason for this failed audit at desktop width is not known. This is noted in [#134](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/134). The results for the Instructor and Student pages at 360 px are recorded in the same issue and in the Test Report.
+The results for the Instructor and Student pages at 360 px (Snapshot) are recorded in [#134](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/134) and in the Test Report.
 
-![Lighthouse accessibility result for the login page: 18 of 18 audits passed](screenshots/lighthouse-login.png)
+![Lighthouse Snapshot result for the login page: 18 of 18 audits passed](screenshots/lighthouse-login.png)
 
-![Lighthouse accessibility result for the student page at 1280 px: 15 of 16 audits passed](screenshots/lighthouse-student-1280px.png)
+![Lighthouse Snapshot result for the student page at 1280 px: 15 of 16 audits passed](screenshots/lighthouse-student-1280px.png)
+
+## Check of the fix for issue #134
+
+Run on 2026-12-07 on the branch of PR #140 (`fix/134-mobile-semantics`), local site, Student page in the narrow (mobile) layout, axe DevTools with Best Practices on and WCAG 2.1 AA: 0 issues. The same page had 7 Moderate issues before the fix (`axe-student-360px-best-practices-on.png`). The 403 messages in the browser console come from the demo student that has no assigned instructor, which is the expected behavior.
+
+![axe DevTools on the student page in the mobile layout after the fix: 0 issues](screenshots/axe-student-mobile-after-fix-pr140.png)
+
+After the merge of PR #140 the same check was repeated on `develop` at commit `96bc374` (2026-12-07): 0 issues.
+
+![axe DevTools on the student page in the mobile layout on develop after the merge: 0 issues](screenshots/axe-student-mobile-develop-after-merge.png)
+
+## Check for issue #133 (nonexistent instructor id)
+
+Run on 2026-12-06 against the local backend with the script above. Both checks passed: the student request returned `403 INSTRUCTOR_NOT_ASSIGNED` and the instructor request returned `403 FORBIDDEN`.
+
+![Terminal output of check_nonexistent_instructor.mjs: both checks passed with HTTP 403](screenshots/check-nonexistent-instructor-output.png)

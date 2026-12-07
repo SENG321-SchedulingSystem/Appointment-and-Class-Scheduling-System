@@ -68,7 +68,7 @@ Stories refer to the backlog issues (US-01 = #19 ... US-05 = #23). Endpoints and
 | US-04 (#22) | List availability without a token | GET /availability | 401 (code: UNAUTHORIZED) |
 | US-04 (#22) | Student requests an instructor not assigned to them, or has no assigned instructor | GET /availability | 403 (code: INSTRUCTOR_NOT_ASSIGNED) |
 | US-04 (#22) | Admin, or an instructor asking for another instructor's slots | GET /availability | 403 |
-| US-04 (#22) | Nonexistent instructor | GET /availability | 404 (code: RESOURCE_NOT_FOUND) |
+| US-04 (#22) | Nonexistent instructor | GET /availability | 403 (code: INSTRUCTOR_NOT_ASSIGNED) |
 | US-05 (#23) | Book a free slot (slot becomes BOOKED, appointment is SCHEDULED) | POST /appointments | 201 |
 | US-05 (#23) | studentId sent in the request body is ignored, token user is stored | POST /appointments | 201, studentId equals the token user |
 | US-05 (#23) | Book an occupied slot | POST /appointments | 409 (code: SLOT_UNAVAILABLE) |

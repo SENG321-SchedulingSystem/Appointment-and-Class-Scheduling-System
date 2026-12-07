@@ -116,6 +116,29 @@ This document serves as the formal individual contributions record for **Team 4*
   - [PR #121](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/121): `docs(readme): add live production deployment URLs and runtime notes` (Merged)
 - **Peer Review Activity (Sprint 3):** Formally reviewed and approved PR #118 (Screen 4: StudentPage booking).
 
+
+### 5. Miraç Burak Esentürk
+- **Student ID:** 230205001
+- **GitHub Username:** [@mburakesenturk](https://github.com/mburakesenturk)
+- **Assigned Role (Sprint 3):** Product Owner & Frontend Developer (Screens 3–4 & User Acceptance Testing)
+- **Primary Responsibilities:**
+  - Implemented **Screen 3 – Instructor Availability Management** (`frontend/src/pages/InstructorPage.jsx`, Issue #107 / PR #109) covering FR-05 (add slot), FR-06 (delete unbooked slot), and FR-07 (view availability): connected `GET /availability`, `POST /availability`, and `DELETE /availability/{id}` through the shared `callApi` auth client; built the desktop weekly time-grid calendar (Mon–Fri default, automatically expanding to Mon–Sun when weekend slots exist, with dynamic hour bounds and `Available` vs. `Booked` states), the mobile monthly calendar view with daily slot cards and collapsible add form, client-side date/time validation, `BOOKED` slot deletion protection, and full API error handling (`400`, `403`, `404`, `409`, and network errors).
+  - Implemented **Screen 4 – Student Appointment Booking** (`frontend/src/pages/StudentPage.jsx`, Issue #108 / PR #118) covering US-04 and US-05: connected `GET /availability` and `POST /appointments` via `callApi`; built the desktop weekly availability grid with interactive slot selection (`aria-pressed`), selected-slot confirmation bar, and automatic week/date focus on the first available slot; built the mobile monthly calendar with highlighted available dates and direct slot booking; and handled unassigned students (`403 INSTRUCTOR_NOT_ASSIGNED`), empty availability states, concurrent booking conflicts (`409 SLOT_UNAVAILABLE` with automatic calendar refresh), `400 PAST_START_TIME`, and `404` responses.
+  - Resolved mobile accessibility and semantic landmark gaps (**Issue #134 / PR #140**) by adding `<main>` and `<h1>` elements to the mobile (`lg:hidden`) layouts in `frontend/src/pages/InstructorPage.jsx` and `frontend/src/pages/StudentPage.jsx`.
+  - Refined **US-03 (#21)** acceptance criteria by aligning its Gherkin scenarios with the implemented instructor availability lifecycle (`AVAILABLE` slot creation, unbooked deletion, past/overlap rejection, and `BOOKED` deletion lock).
+  - Executed end-to-end **User Acceptance Testing (UAT)** for all Sprint 3 User Stories (**US-01 (#19)** through **US-05 (#23)**) on the live production deployment (`https://seng321-scheduling.vercel.app`), validating JWT login, Admin user creation and duplicate email rejection (`409`), 1-to-1 student-instructor pairing, instructor slot creation/deletion and `BOOKED` protection, unassigned student blocking (`403`), atomic booking, two-student concurrent booking conflict resolution (`409 Conflict` across parallel sessions), role-based route protection (`/admin`), and nested-route SPA reloads (`F5`).
+  - Documented full UAT results with 8 live-environment evidence screenshots and issued formal Product Owner sign-off in [Issue #139](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/139).
+- **Assigned & Authored Issues (Sprint 3):**
+  - [Issue #107](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/107): Implement Screen 3 – Instructor availability management (`InstructorPage.jsx`) (Author & Assignee)
+  - [Issue #108](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/108): Implement Screen 4 – Student appointment booking (`StudentPage.jsx`) (Author & Assignee)
+  - [Issue #134](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/134): Add semantic `<main>` and `<h1>` landmarks to mobile views in `InstructorPage.jsx` and `StudentPage.jsx` (Assignee)
+  - [Issue #139](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/139): `Sprint 3: User Story Acceptance Testing (US-01..US-05)` (Author & Assignee)
+- **Pull Requests (Sprint 3):**
+  - [PR #109](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/109): Implement Screen 3 – Instructor availability screen (`#107`) (Merged)
+  - [PR #118](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/118): Implement Screen 4 – Student appointment booking screen (`#108`) (Merged)
+  - [PR #140](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/140): `fix: add <main> and <h1> to mobile views (#134)`
+- **Peer Review Activity (Sprint 3):** Formally reviewed and approved PR #88 (`docs(raci): Add Sprint 3 responsibility matrix`) and PR #116 (`chore(frontend): add vercel.json for SPA fallback routing`). Also conducted live production UAT verification and formal Product Owner sign-off across all Sprint 3 user stories (#19–#23) in Issue #139.
+
 ---
 
 # Part 1: Sprint 2 Individual Contributions (Requirements & Architecture)

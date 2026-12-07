@@ -302,7 +302,7 @@ The release rule in `NFR_Quality_Measures.md` section 4 says that a Critical def
 
 **Release gate: passed** (2026-12-07).
 
-Items that are open at the time of this report. None of them is a Critical defect, but they are listed so that the release decision is made with the full picture:
+Notes for the release decision. Some items below are closed or completed and some are limits of the measurements; none of them is a Critical defect, and they are listed so that the release decision is made with the full picture:
 
 - [#134](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/134) (Minor): no `<main>` landmark below 1024 px on the Student and Instructor pages. Fixed in PR #140 and closed; the fix is not part of the tested commit `bd02c3d`.
 - NFR-P2 / QM-02 (booking time): verified with 3 testers on the local system (section 9.2); not measured on the deployed system.

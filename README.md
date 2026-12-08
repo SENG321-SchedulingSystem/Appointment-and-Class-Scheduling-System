@@ -58,6 +58,8 @@ docker compose up --build
 | API Contract | [openapi.yaml](openapi.yaml) |
 | API Integration Strategy | [docs/API_Integration_Strategy.md](docs/API_Integration_Strategy.md) |
 | QA & Test Strategy | [docs/QA_Strategy.md](docs/QA_Strategy.md) |
+| Sprint 3 Test Report | [docs/Test_Report.md](docs/Test_Report.md) |
+| Sprint 3 Test Evidence | [docs/test-evidence/README.md](docs/test-evidence/README.md) |
 | UML Sequence & Domain Diagrams | [docs/UML_Diagrams.md](docs/UML_Diagrams.md) |
 | Backend API (setup & run) | [backend/README.md](backend/README.md) |
 | Software Requirements Specification | [docs/SRS.md](docs/SRS.md) |
@@ -67,8 +69,10 @@ docker compose up --build
 | Deployment Architecture | [docs/Deployment_Architecture.md](docs/Deployment_Architecture.md) |
 | Git Workflow & Release Process | [docs/Git_Workflow.md](docs/Git_Workflow.md) |
 | Sprint 2 Release Notes | [docs/Sprint_2_Release_Notes.md](docs/Sprint_2_Release_Notes.md) |
+| Sprint 3 Release Notes | [docs/Sprint_3_Release_Notes.md](docs/Sprint_3_Release_Notes.md) |
 | Sprint 1 Retrospective | [docs/sprint-1-retrospective.md](docs/sprint-1-retrospective.md) |
 | Sprint 2 Retrospective | [docs/sprint-2-retrospective.md](docs/sprint-2-retrospective.md) |
+| Sprint 3 Retrospective | [docs/sprint-3-retrospective.md](docs/sprint-3-retrospective.md) |
 
 ## Team Roles
 For the detailed responsibility distribution, see the [RACI Matrix](docs/RACI_Matrix.md).
@@ -104,4 +108,13 @@ This project is licensed under the [MIT License](LICENSE). The rationale is give
 * **Release Tag:** [sprint-2](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-2)
 * **Release Notes:** [Sprint 2 Release Notes](docs/Sprint_2_Release_Notes.md)
 * **Retrospective:** [Sprint 2 Retrospective](docs/sprint-2-retrospective.md)
+* **Project Board (Issues):** [SENG 321 Project Board](https://github.com/orgs/SENG321-SchedulingSystem/projects/2)
+
+## Sprint 3 Submission
+* **Release Tag:** [sprint-3](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-3)
+* **Release Notes:** [Sprint 3 Release Notes](docs/Sprint_3_Release_Notes.md)
+* **Retrospective:** [Sprint 3 Retrospective](docs/sprint-3-retrospective.md)
+* **Test Report:** [Sprint 3 Test Report](docs/Test_Report.md)
+* **Live Deployment:** [Web App](https://seng321-scheduling.vercel.app) and [Backend API](https://appointment-and-class-scheduling-system.onrender.com)
+* **CI Pipeline:** [GitHub Actions](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/actions)
 * **Project Board (Issues):** [SENG 321 Project Board](https://github.com/orgs/SENG321-SchedulingSystem/projects/2)

@@ -24,17 +24,22 @@ This document serves as the formal individual contributions record for **Team 4*
   - Developed in-memory repository stand-ins (`memoryAvailabilityRepository.js`, `memoryAppointmentRepository.js`) enabling decoupled, sub-second test execution without emulator lock overhead.
   - Implemented high-concurrency race condition and stress tests (2-way and 5-way concurrent booking) verifying deterministic mutual exclusion (exactly one `201 Created` and all competing requests receiving `409 Conflict`).
   - Resolved a time-dependent CI failure (**Issue #112 / PR #113**) by migrating all hardcoded test timestamps across `appointmentRepository.test.js`, `availability.test.js`, and `availabilityRepository.test.js` to dynamic relative dates.
+  - Made the architectural decision on **Issue #133** (Option B: retain `403 INSTRUCTOR_NOT_ASSIGNED` for unassigned and nonexistent instructor IDs to prevent user enumeration) and clarified the `GET /availability` contract in `openapi.yaml` (**PR #135**).
   - Added frontend API client method `bookAppointment` in `frontend/src/api/client.js`.
-  - Acted as primary technical reviewer across backend, frontend, and documentation PRs in Sprint 3, enforcing Git-Flow targeting, CI green gates, and code quality standards.
+  - Acted as primary technical reviewer across backend, frontend, QA, and documentation PRs in Sprint 3, enforcing Git-Flow targeting, CI green gates, and code quality standards.
 - **Assigned & Authored Issues (Sprint 3):**
   - [Issue #21](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/21): `US-03: Instructor calendar availability management` (Assignee)
   - [Issue #23](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/23): `US-05: Student appointment booking with concurrency prevention` (Assignee)
   - [Issue #112](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/112): `[Bug]: Hardcoded test timestamps cause backend CI failures (PAST_START_TIME)` (Author & Assignee)
+  - [Issue #127](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/127): `[Task]: Update Eren Okat Sprint 3 profile in CONTRIBUTIONS.md` (Author & Assignee)
+  - [Issue #148](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/148): `[Task]: Final Sprint 3 contributions update for Eren Okat` (Author & Assignee)
 - **Pull Requests (Sprint 3):**
   - [PR #98](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/98): `feat(backend): implement instructor availability management (#21)` (Merged)
   - [PR #102](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/102): `feat(backend): student appointment booking with concurrency prevention (#23)` (Merged)
   - [PR #113](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/113): `fix(backend): replace hardcoded test timestamps with dynamic dates (#112)` (Merged)
-- **Peer Review Activity (Sprint 3):** Formally reviewed and approved PR #93 (US-01: Auth & Users), PR #97 (CORS & API Client), PR #101 (US-04: Student Availability), PR #103 (Furkan's Sprint 3 contributions), PR #104 (Screen 1: Login), PR #106 (Screen 2: Admin), PR #115 (README `CONTRIBUTIONS.md` link), and PR #126 (Nida's Sprint 3 contributions). Also assisted with PR #95 re-targeting to `develop` for US-02.
+  - [PR #128](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/128): `docs(contributions): update Eren Okat Sprint 3 profile (#127)` (Merged)
+  - [PR #135](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/135): `docs(openapi): clarify 403 anti-enumeration behavior on GET /availability (#133)` (Merged)
+- **Peer Review Activity (Sprint 3):** Formally reviewed and approved 13 pull requests across backend, frontend, QA, and documentation: PR #93 (US-01: Auth & Users), PR #97 (CORS & API Client), PR #101 (US-04: Student Availability), PR #103 (Furkan's Sprint 3 contributions), PR #104 (Screen 1: Login), PR #106 (Screen 2: Admin), PR #115 (README `CONTRIBUTIONS.md` link), PR #126 (Nida's Sprint 3 contributions), PR #132 (Sprint 3 test report), PR #136 (`QA_Strategy.md` 403 alignment), PR #138 (Sprint 3 test evidence folder), PR #146 (Nida's final Sprint 3 contributions update), and PR #147 (Sprint 3 retrospective). Also assisted with PR #95 re-targeting to `develop` for US-02.
 
 ### 2. Furkan Çelebi
 - **Student ID:** 230204301

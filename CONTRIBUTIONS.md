@@ -70,7 +70,8 @@ This document serves as the formal individual contributions record for **Team 4*
 - **GitHub Username:** [@anykaya06-cloud](https://github.com/anykaya06-cloud)
 - **Assigned Role (Sprint 3):** Scrum Master & Frontend Developer (Frontend Skeleton, Screens 1–2)
 - **Primary Responsibilities:**
-  - Ran Sprint 3 planning and tracking: created the Sprint 3 board, milestone and planning issue ([Issue #86](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/86)), and posted the async stand-ups (Stand-up #1, #2 and #3) as comments on #86.
+  - Ran Sprint 3 planning and tracking: created the Sprint 3 board, milestone and planning issue ([Issue #86](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/86)), and posted the async stand-ups (Stand-up #1 to #4) as comments on #86.
+  - Facilitated the Sprint 3 retrospective ([`docs/sprint-3-retrospective.md`](docs/sprint-3-retrospective.md)): Sprint 3 deliverables, sprint metrics, successes, areas for improvement, status of the Sprint 2 action items and action items for the next sprint.
   - Authored the Sprint 3 RACI Matrix in [`docs/RACI_Matrix.md`](docs/RACI_Matrix.md), assigning R/A roles for all 15 Sprint 3 deliverables.
   - Built the frontend skeleton ([`frontend/`](frontend/)): React 19, Vite, Tailwind CSS v4, React Router v7 and ESLint, with a `PageLayout` and role-based `ProtectedRoute`.
   - Implemented **Screen 1 – Login** (Figma 1a/1b/1c): `POST /auth/login` through the shared API client, role-based redirect (`ADMIN` → `/admin`, `INSTRUCTOR` → `/instructor`, `STUDENT` → `/student`), session kept in `sessionStorage` across refresh, and error states for `400`, `401` and network failure.
@@ -88,6 +89,9 @@ This document serves as the formal individual contributions record for **Team 4*
   - [Issue #114](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/114): `[Task]: Add CONTRIBUTIONS.md link to README` (Author & Assignee)
   - [Issue #119](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/119): `[Task]: Align UI/UX Specification error messages with Figma and Screen 4` (Author & Assignee)
   - [Issue #123](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/123): `[Task]: Show pointer cursor on clickable buttons across all screens` (Author & Assignee)
+  - [Issue #125](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/125): `[Task]: Add Sprint 3 contributions for Ayşe Nida Yalçınkaya to CONTRIBUTIONS.md` (Author & Assignee)
+  - [Issue #144](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/144): `[Task]: Final Sprint 3 contributions update for Ayşe Nida Yalçınkaya` (Author & Assignee)
+  - [Issue #145](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/145): `[Scrum] Sprint 3 Retrospective` (Author & Assignee)
 - **Pull Requests (Sprint 3):**
   - [PR #88](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/88): `docs(raci): Add Sprint 3 responsibility matrix` (Merged)
   - [PR #90](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/90): `feat(frontend): Add React + Vite + Tailwind skeleton` (Merged)
@@ -96,7 +100,8 @@ This document serves as the formal individual contributions record for **Team 4*
   - [PR #115](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/115): `docs(readme): add link to CONTRIBUTIONS.md (#114)` (Merged)
   - [PR #120](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/120): `docs(ui-spec): align error messages with Figma and Screen 4 (#119)` (Merged)
   - [PR #124](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/124): `fix(frontend): show pointer cursor on clickable buttons (#123)` (Merged)
-- **Peer Review Activity (Sprint 3):** Formally reviewed and approved PR #92 (Jest coverage threshold), PR #96 (CI pipeline), PR #98 (US-03: Instructor availability) and PR #121 (README live deployment URLs).
+  - [PR #126](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/126): `docs(contributions): add Sprint 3 profile for Ayşe Nida Yalçınkaya (#125)` (Merged)
+- **Peer Review Activity (Sprint 3):** Formally reviewed and approved PR #92 (Jest coverage threshold), PR #96 (CI pipeline), PR #98 (US-03: Instructor availability), PR #121 (README live deployment URLs), PR #128 (Eren's Sprint 3 contributions update) and PR #132 (Sprint 3 test report).
 
 ### 4. Şükrü Kağan Demir
 - **Student ID:** 230201027

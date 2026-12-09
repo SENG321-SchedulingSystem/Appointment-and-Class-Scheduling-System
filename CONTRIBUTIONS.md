@@ -4,7 +4,7 @@
 **Project Name:** Appointment and Class Scheduling System  
 **Academic Semester:** Fall 2026  
 **Institution:** Ankara Science University — Department of Computer Engineering  
-**Releases:** [`sprint-1`](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-1) | [`sprint-2`](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-2) | `sprint-3` (in progress)  
+**Releases:** [`sprint-1`](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-1) | [`sprint-2`](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-2) | [`sprint-3`](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-3)  
 
 This document serves as the formal individual contributions record for **Team 4**, documenting each member's student information, assigned engineering roles, completed deliverables, and verifiable audit trails across GitHub Issues, Pull Requests, Commits, and Peer Reviews across **Sprint 1**, **Sprint 2**, and **Sprint 3**.
 

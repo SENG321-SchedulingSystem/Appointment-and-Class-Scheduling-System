@@ -4,9 +4,184 @@
 **Project Name:** Appointment and Class Scheduling System  
 **Academic Semester:** Fall 2026  
 **Institution:** Ankara Science University — Department of Computer Engineering  
-**Releases:** [`sprint-1`](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-1) | `sprint-2`  
+**Releases:** [`sprint-1`](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-1) | [`sprint-2`](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-2) | [`sprint-3`](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-3)  
 
-This document serves as the formal individual contributions record for **Team 4**, documenting each member's student information, assigned engineering roles, completed deliverables, and verifiable audit trails across GitHub Issues, Pull Requests, Commits, and Peer Reviews across **Sprint 1** and **Sprint 2**.
+This document serves as the formal individual contributions record for **Team 4**, documenting each member's student information, assigned engineering roles, completed deliverables, and verifiable audit trails across GitHub Issues, Pull Requests, Commits, and Peer Reviews across **Sprint 1**, **Sprint 2**, and **Sprint 3**.
+
+---
+
+# Part 0: Sprint 3 Individual Contributions (MVP, CI/CD & Test Automation)
+
+## Sprint 3 Member Contribution Profiles
+
+### 1. Eren Okat
+- **Student ID:** 230204008
+- **GitHub Username:** [@erenokt3](https://github.com/erenokt3)
+- **Assigned Role (Sprint 3):** Tech Lead & Core Engine Developer (Backend: Appointment Engine)
+- **Primary Responsibilities:**
+  - Implemented **US-03 (#21)**: Instructor calendar availability management (`POST /availability`, `GET /availability` instructor view, and `DELETE /availability/{id}`).
+  - Implemented **US-05 (#23)**: Student appointment booking with concurrency prevention (`POST /appointments`, Firestore transactional check-and-set, atomic slot locking, past-slot rejection `400 PAST_START_TIME`, and `409 Conflict: SLOT_UNAVAILABLE`).
+  - Developed in-memory repository stand-ins (`memoryAvailabilityRepository.js`, `memoryAppointmentRepository.js`) enabling decoupled, sub-second test execution without emulator lock overhead.
+  - Implemented high-concurrency race condition and stress tests (2-way and 5-way concurrent booking) verifying deterministic mutual exclusion (exactly one `201 Created` and all competing requests receiving `409 Conflict`).
+  - Resolved a time-dependent CI failure (**Issue #112 / PR #113**) by migrating all hardcoded test timestamps across `appointmentRepository.test.js`, `availability.test.js`, and `availabilityRepository.test.js` to dynamic relative dates.
+  - Made the architectural decision on **Issue #133** (Option B: retain `403 INSTRUCTOR_NOT_ASSIGNED` for unassigned and nonexistent instructor IDs to prevent user enumeration) and clarified the `GET /availability` contract in `openapi.yaml` (**PR #135**).
+  - Added frontend API client method `bookAppointment` in `frontend/src/api/client.js`.
+  - Acted as primary technical reviewer across backend, frontend, QA, and documentation PRs in Sprint 3, enforcing Git-Flow targeting, CI green gates, and code quality standards.
+- **Assigned & Authored Issues (Sprint 3):**
+  - [Issue #21](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/21): `US-03: Instructor calendar availability management` (Assignee)
+  - [Issue #23](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/23): `US-05: Student appointment booking with concurrency prevention` (Assignee)
+  - [Issue #112](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/112): `[Bug]: Hardcoded test timestamps cause backend CI failures (PAST_START_TIME)` (Author & Assignee)
+  - [Issue #127](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/127): `[Task]: Update Eren Okat Sprint 3 profile in CONTRIBUTIONS.md` (Author & Assignee)
+  - [Issue #148](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/148): `[Task]: Final Sprint 3 contributions update for Eren Okat` (Author & Assignee)
+- **Pull Requests (Sprint 3):**
+  - [PR #98](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/98): `feat(backend): implement instructor availability management (#21)` (Merged)
+  - [PR #102](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/102): `feat(backend): student appointment booking with concurrency prevention (#23)` (Merged)
+  - [PR #113](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/113): `fix(backend): replace hardcoded test timestamps with dynamic dates (#112)` (Merged)
+  - [PR #128](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/128): `docs(contributions): update Eren Okat Sprint 3 profile (#127)` (Merged)
+  - [PR #135](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/135): `docs(openapi): clarify 403 anti-enumeration behavior on GET /availability (#133)` (Merged)
+- **Peer Review Activity (Sprint 3):** Formally reviewed and approved 13 pull requests across backend, frontend, QA, and documentation: PR #93 (US-01: Auth & Users), PR #97 (CORS & API Client), PR #101 (US-04: Student Availability), PR #103 (Furkan's Sprint 3 contributions), PR #104 (Screen 1: Login), PR #106 (Screen 2: Admin), PR #115 (README `CONTRIBUTIONS.md` link), PR #126 (Nida's Sprint 3 contributions), PR #132 (Sprint 3 test report), PR #136 (`QA_Strategy.md` 403 alignment), PR #138 (Sprint 3 test evidence folder), PR #146 (Nida's final Sprint 3 contributions update), and PR #147 (Sprint 3 retrospective). Also assisted with PR #95 re-targeting to `develop` for US-02.
+
+### 2. Furkan Çelebi
+- **Student ID:** 230204301
+- **GitHub Username:** [@furkancelebi06](https://github.com/furkancelebi06)
+- **Assigned Role (Sprint 3):** Implementation & Integration Engineer (Backend Core: Auth, Users, Assignments & Seed Script)
+- **Primary Responsibilities:**
+  - Implemented **US-01 (#19)**: `POST /auth/login` (bcrypt password verification, signed JWT with `token`, `userId`, `name`, `role`) and admin user management (`POST /users`, `GET /users?role=`), with mandatory password validation, case-insensitive unique emails (`409 EMAIL_ALREADY_EXISTS`), and password hashes never returned (NFR-S4).
+  - Designed the race-safe email uniqueness index (`userEmails/{sha256(email)}`, written with the user in one batch `create()`) after the Firestore emulator showed that a query inside a transaction caused lock timeouts. Verified with 10 concurrent duplicate requests (one `201`, nine `409`) and updated `docs/UML_Diagrams.md` §5.2.
+  - Implemented **US-02 (#20)**: `POST /assignments`, with one active instructor per student (`assignments/{studentId}`), `404 RESOURCE_NOT_FOUND` for unknown users, `400 ROLE_MISMATCH`, and `assignedBy` taken from the JWT (ADR-04).
+  - Implemented **US-04 (#22)**: student view of `GET /availability`. The assigned instructor is resolved from the JWT, only future `AVAILABLE` slots are returned (with `from`/`to` filters), and `403 INSTRUCTOR_NOT_ASSIGNED` is returned when no instructor is assigned.
+  - Added the service and repository layers (`validation/`, `services/`, `repositories/`) and dependency injection through `createApp({ ... })`, so the whole suite runs without Firebase. Added in-memory stand-ins (`memoryUserRepository.js`, `memoryAssignmentRepository.js`).
+  - Built the `npm run seed` script (first admin plus demo instructor and student, idempotent, required admin credentials in production) and added `scripts/` to the backend Docker image.
+  - Integration: added CORS (`CORS_ORIGINS`) to the backend and the frontend API client `frontend/src/api/client.js` (`VITE_API_BASE_URL`, Bearer token, `ApiError` with `status`/`code`). Updated `docs/API_Integration_Strategy.md` (environments; Prism mock on port 4010).
+  - Wrote 80 automated tests across `users`, `assignments`, `studentAvailability`, `cors`, `seed`, `userRepository` and `assignmentRepository` test files, and ran manual end-to-end checks against the Firestore emulator for each feature.
+- **Assigned & Authored Issues (Sprint 3):**
+  - [Issue #19](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/19): `US-01: Admin user management (Add Instructors and Students)` (Assignee)
+  - [Issue #20](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/20): `US-02: Admin student-instructor pairing and authorization` (Assignee)
+  - [Issue #22](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/22): `US-04: Student viewing assigned instructor availability` (Assignee)
+  - [Issue #150](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/150): `[Task]: Final Sprint 3 contributions update for Furkan Çelebi` (Author & Assignee)
+- **Pull Requests (Sprint 3):**
+  - [PR #93](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/93): `feat(backend): implement login and admin user management (#19)` (Merged)
+  - [PR #95](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/95): `feat(backend): implement student-instructor assignment (#20)` (Merged; re-opened by Eren against `develop` after the stacked [PR #94](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/94) was auto-closed)
+  - [PR #97](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/97): `feat: connect frontend to the backend (CORS + API client)` (Merged)
+  - [PR #101](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/101): `feat(backend): student view of assigned instructor availability (#22)` (Merged)
+  - [PR #103](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/103): `docs(contributions): add Furkan's Sprint 3 contributions` (Merged)
+- **Peer Review Activity (Sprint 3):** Formally reviewed and approved 8 pull requests across backend, frontend, DevOps, and documentation: PR #95 (US-02: Assignments, re-opened by Eren against `develop`), PR #102 (US-05: Appointment booking), PR #109 (Screen 3: Instructor availability), PR #111 (docker-compose and frontend Dockerfile), PR #113 (dynamic test timestamps), PR #120 (UI/UX Specification error messages), PR #124 (pointer cursor on clickable buttons), and PR #135 (`openapi.yaml` 403 clarification for #133). For PR #102, verified the booking transaction against the Firestore emulator: 10 concurrent bookings of the same slot over 3 rounds, exactly one `201` and nine `409` each round. For PR #135, confirmed against `availabilityService.js` and `api.routes.js` that `GET /availability` never returns `404` (students get `403 INSTRUCTOR_NOT_ASSIGNED` for any instructor ID other than their assigned one, including nonexistent IDs), so the Option B decision needed no backend change.
+
+### 3. Ayşe Nida Yalçınkaya
+- **Student ID:** 230204063
+- **GitHub Username:** [@anykaya06-cloud](https://github.com/anykaya06-cloud)
+- **Assigned Role (Sprint 3):** Scrum Master & Frontend Developer (Frontend Skeleton, Screens 1–2)
+- **Primary Responsibilities:**
+  - Ran Sprint 3 planning and tracking: created the Sprint 3 board, milestone and planning issue ([Issue #86](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/86)), and posted the async stand-ups (Stand-up #1 to #4) as comments on #86.
+  - Facilitated the Sprint 3 retrospective ([`docs/sprint-3-retrospective.md`](docs/sprint-3-retrospective.md)): Sprint 3 deliverables, sprint metrics, successes, areas for improvement, status of the Sprint 2 action items and action items for the next sprint.
+  - Authored the Sprint 3 RACI Matrix in [`docs/RACI_Matrix.md`](docs/RACI_Matrix.md), assigning R/A roles for all 15 Sprint 3 deliverables.
+  - Built the frontend skeleton ([`frontend/`](frontend/)): React 19, Vite, Tailwind CSS v4, React Router v7 and ESLint, with a `PageLayout` and role-based `ProtectedRoute`.
+  - Implemented **Screen 1 – Login** (Figma 1a/1b/1c): `POST /auth/login` through the shared API client, role-based redirect (`ADMIN` → `/admin`, `INSTRUCTOR` → `/instructor`, `STUDENT` → `/student`), session kept in `sessionStorage` across refresh, and error states for `400`, `401` and network failure.
+  - Implemented **Screen 2 – Admin** (Figma 2a/2b/2c): create user (`POST /users`, with `409` duplicate email shown on the field) and assign a student to an instructor (`GET /users?role=` dropdowns, `POST /assignments`, with `404` and `400 ROLE_MISMATCH` messages).
+  - Added `callApi` to the auth provider, so any `401` (expired or invalid token) logs the user out and returns them to the login page. Screens 3 and 4 reuse it.
+  - Aligned the UI/UX Specification (§6) error messages for `403 INSTRUCTOR_NOT_ASSIGNED` and `409 SLOT_UNAVAILABLE` with Figma and the implemented Screen 4.
+  - Fixed the missing pointer cursor on buttons across all four screens (Tailwind CSS v4 no longer sets it by default) with one base rule in `frontend/src/index.css`.
+  - Added the link to `CONTRIBUTIONS.md` in the project [`README.md`](README.md).
+- **Assigned & Authored Issues (Sprint 3):**
+  - [Issue #86](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/86): `[Scrum] Sprint 3 Planning Meeting` (Author & Assignee)
+  - [Issue #87](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/87): `[Scrum] Update RACI Matrix for Sprint 3` (Author & Assignee)
+  - [Issue #89](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/89): `[Task]: Frontend skeleton (React + Vite + Tailwind)` (Author & Assignee)
+  - [Issue #100](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/100): `[Task]: Screen 1 – Login (1a/1b/1c) connected to POST /auth/login` (Author & Assignee)
+  - [Issue #105](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/105): `[Task]: Screen 2 – Admin: create user (2a/2c) and assign student (2b)` (Author & Assignee)
+  - [Issue #114](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/114): `[Task]: Add CONTRIBUTIONS.md link to README` (Author & Assignee)
+  - [Issue #119](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/119): `[Task]: Align UI/UX Specification error messages with Figma and Screen 4` (Author & Assignee)
+  - [Issue #123](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/123): `[Task]: Show pointer cursor on clickable buttons across all screens` (Author & Assignee)
+  - [Issue #125](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/125): `[Task]: Add Sprint 3 contributions for Ayşe Nida Yalçınkaya to CONTRIBUTIONS.md` (Author & Assignee)
+  - [Issue #144](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/144): `[Task]: Final Sprint 3 contributions update for Ayşe Nida Yalçınkaya` (Author & Assignee)
+  - [Issue #145](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/145): `[Scrum] Sprint 3 Retrospective` (Author & Assignee)
+- **Pull Requests (Sprint 3):**
+  - [PR #88](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/88): `docs(raci): Add Sprint 3 responsibility matrix` (Merged)
+  - [PR #90](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/90): `feat(frontend): Add React + Vite + Tailwind skeleton` (Merged)
+  - [PR #104](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/104): `feat(frontend): Screen 1 – Login with role-based routing (#100)` (Merged)
+  - [PR #106](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/106): `feat(frontend): Screen 2 – Admin: create user and assign student (#105)` (Merged)
+  - [PR #115](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/115): `docs(readme): add link to CONTRIBUTIONS.md (#114)` (Merged)
+  - [PR #120](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/120): `docs(ui-spec): align error messages with Figma and Screen 4 (#119)` (Merged)
+  - [PR #124](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/124): `fix(frontend): show pointer cursor on clickable buttons (#123)` (Merged)
+  - [PR #126](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/126): `docs(contributions): add Sprint 3 profile for Ayşe Nida Yalçınkaya (#125)` (Merged)
+- **Peer Review Activity (Sprint 3):** Formally reviewed and approved PR #92 (Jest coverage threshold), PR #96 (CI pipeline), PR #98 (US-03: Instructor availability), PR #121 (README live deployment URLs), PR #128 (Eren's Sprint 3 contributions update) and PR #132 (Sprint 3 test report).
+
+### 4. Şükrü Kağan Demir
+- **Student ID:** 230201027
+- **GitHub Username:** [@kagandemir03](https://github.com/kagandemir03)
+- **Assigned Role (Sprint 3):** DevOps & CI/CD Infrastructure Engineer
+- **Primary Responsibilities:**
+  - Configured the Sprint 3 CI automation pipeline (**Issue #99 / PR #96**), enforcing backend Jest test coverage gates and automated frontend Vite production build validation on pull requests.
+  - Implemented one-command containerized local orchestration (**Issue #110 / PR #111**) by adding `docker-compose.yml` and `frontend/Dockerfile` (with Nginx SPA fallback routing), enabling zero-configuration full-stack startup.
+  - Provisioned and connected the full-stack live production environment across **Vercel** (`https://seng321-scheduling.vercel.app`), **Render** (`https://appointment-and-class-scheduling-system.onrender.com`), and **Cloud Firestore**, linked to `develop` for continuous deployment.
+  - Executed production security hardening: locked backend `CORS_ORIGINS` strictly to the production Vercel origin, seeded the live Firestore admin account via Firebase Admin SDK, permanently purged local service account `.json` credentials post-deployment, and enabled TOTP 2FA on both Vercel and Render accounts.
+  - Resolved production `404: NOT_FOUND` errors on nested React Router reloads (`F5`) (**Issue #117 / PR #116**) by implementing catch-all SPA fallback rewrites in `frontend/vercel.json`.
+  - Documented live production URLs, Render free-tier cold-start behavior (~50s wake-up delay after 15 minutes of inactivity), and expected API root `404` (`ROUTE_NOT_FOUND`) runtime behavior in `README.md` (**Issue #122 / PR #121**).
+- **Assigned & Authored Issues (Sprint 3):**
+  - [Issue #99](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/99): `CI: Add Backend Test Coverage and Frontend Build Pipeline` (Author & Assignee)
+  - [Issue #110](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/110): `DevOps: Add docker-compose.yml and Frontend Dockerfile for One-Command Startup` (Author & Assignee)
+  - [Issue #117](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/117): `[Task]: Fix 404 NOT_FOUND on nested route reload in Vercel production deployment` (Author & Assignee)
+  - [Issue #122](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/122): `Document live production deployment URLs and runtime notes in README.md` (Author & Assignee)
+- **Pull Requests (Sprint 3):**
+  - [PR #96](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/96): `CI: Add Backend Test Coverage and Frontend Build Pipeline` (Merged)
+  - [PR #111](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/111): `DevOps: Add docker-compose.yml and Frontend Dockerfile for One-Command Startup` (Merged)
+  - [PR #116](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/116): `chore(frontend): add vercel.json for SPA fallback routing` (Merged)
+  - [PR #121](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/121): `docs(readme): add live production deployment URLs and runtime notes` (Merged)
+- **Peer Review Activity (Sprint 3):** Formally reviewed and approved PR #118 (Screen 4: StudentPage booking).
+
+
+### 5. Miraç Burak Esentürk
+- **Student ID:** 230205001
+- **GitHub Username:** [@mburakesenturk](https://github.com/mburakesenturk)
+- **Assigned Role (Sprint 3):** Product Owner & Frontend Developer (Screens 3–4 & User Acceptance Testing)
+- **Primary Responsibilities:**
+  - Implemented **Screen 3 – Instructor Availability Management** (`frontend/src/pages/InstructorPage.jsx`, Issue #107 / PR #109) covering FR-05 (add slot), FR-06 (delete unbooked slot), and FR-07 (view availability): connected `GET /availability`, `POST /availability`, and `DELETE /availability/{id}` through the shared `callApi` auth client; built the desktop weekly time-grid calendar (Mon–Fri default, automatically expanding to Mon–Sun when weekend slots exist, with dynamic hour bounds and `Available` vs. `Booked` states), the mobile monthly calendar view with daily slot cards and collapsible add form, client-side date/time validation, `BOOKED` slot deletion protection, and full API error handling (`400`, `403`, `404`, `409`, and network errors).
+  - Implemented **Screen 4 – Student Appointment Booking** (`frontend/src/pages/StudentPage.jsx`, Issue #108 / PR #118) covering US-04 and US-05: connected `GET /availability` and `POST /appointments` via `callApi`; built the desktop weekly availability grid with interactive slot selection (`aria-pressed`), selected-slot confirmation bar, and automatic week/date focus on the first available slot; built the mobile monthly calendar with highlighted available dates and direct slot booking; and handled unassigned students (`403 INSTRUCTOR_NOT_ASSIGNED`), empty availability states, concurrent booking conflicts (`409 SLOT_UNAVAILABLE` with automatic calendar refresh), `400 PAST_START_TIME`, and `404` responses.
+  - Resolved mobile accessibility and semantic landmark gaps (**Issue #134 / PR #140**) by adding `<main>` and `<h1>` elements to the mobile (`lg:hidden`) layouts in `frontend/src/pages/InstructorPage.jsx` and `frontend/src/pages/StudentPage.jsx`.
+  - Refined **US-03 (#21)** acceptance criteria by aligning its Gherkin scenarios with the implemented instructor availability lifecycle (`AVAILABLE` slot creation, unbooked deletion, past/overlap rejection, and `BOOKED` deletion lock).
+  - Executed end-to-end **User Acceptance Testing (UAT)** for all Sprint 3 User Stories (**US-01 (#19)** through **US-05 (#23)**) on the live production deployment (`https://seng321-scheduling.vercel.app`), validating JWT login, Admin user creation and duplicate email rejection (`409`), 1-to-1 student-instructor pairing, instructor slot creation/deletion and `BOOKED` protection, unassigned student blocking (`403`), atomic booking, two-student concurrent booking conflict resolution (`409 Conflict` across parallel sessions), role-based route protection (`/admin`), and nested-route SPA reloads (`F5`).
+  - Documented full UAT results with 8 live-environment evidence screenshots and issued formal Product Owner sign-off in [Issue #139](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/139).
+- **Assigned & Authored Issues (Sprint 3):**
+  - [Issue #107](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/107): Implement Screen 3 – Instructor availability management (`InstructorPage.jsx`) (Author & Assignee)
+  - [Issue #108](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/108): Implement Screen 4 – Student appointment booking (`StudentPage.jsx`) (Author & Assignee)
+  - [Issue #134](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/134): Add semantic `<main>` and `<h1>` landmarks to mobile views in `InstructorPage.jsx` and `StudentPage.jsx` (Assignee)
+  - [Issue #139](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/139): `Sprint 3: User Story Acceptance Testing (US-01..US-05)` (Author & Assignee)
+- **Pull Requests (Sprint 3):**
+  - [PR #109](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/109): Implement Screen 3 – Instructor availability screen (`#107`) (Merged)
+  - [PR #118](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/118): Implement Screen 4 – Student appointment booking screen (`#108`) (Merged)
+  - [PR #140](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/140): `fix: add <main> and <h1> to mobile views (#134)`
+- **Peer Review Activity (Sprint 3):** Formally reviewed and approved PR #88 (`docs(raci): Add Sprint 3 responsibility matrix`) and PR #116 (`chore(frontend): add vercel.json for SPA fallback routing`). Also conducted live production UAT verification and formal Product Owner sign-off across all Sprint 3 user stories (#19–#23) in Issue #139.
+
+### 6. Merve Öksüz
+- **Student ID:** 230204051
+- **GitHub Username:** [@MRVMerve](https://github.com/MRVMerve)
+- **Assigned Role (Sprint 3):** QA & Test Automation Engineer
+- **Primary Responsibilities:**
+  - **Coverage gate:** added a 50% Jest coverage threshold for the backend (**Issue #91 / PR #92**), enforced in CI through the Sprint 3 pipeline (`src/server.js` is excluded from coverage).
+  - **Test report:** authored the final Sprint 3 Test Report ([`docs/Test_Report.md`](docs/Test_Report.md), **Issue #131 / PR #132**) with 13 backend Jest suites and 157 passing tests, and coverage of 93.83% statements / 88.44% branches / 92.52% functions / 94.18% lines.
+  - **Traceability:** checked the user-story test scenarios against [`docs/QA_Strategy.md`](docs/QA_Strategy.md): 47 of 47 scenarios verified (46 automated and 1 manual).
+  - **CI/CD results:** recorded the CI result of the tested commit and the release-readiness gate (QM-08 merged PRs with red CI = 0, QM-09 open Critical defects = 0, both measured on 2026-12-07).
+  - **Performance and concurrency:** measured p95 response time of 63.9 ms over 450 requests (QM-01) and 100 of 100 concurrent requests handled correctly (QM-03) on the local system.
+  - **Booking time:** timed the booking flow with three testers (QM-02) and documented how the measurement was done and its limits.
+  - **Accessibility:** checked the five main screens with axe DevTools (0 issues on all five) and Lighthouse (accessibility scores of 98 to 100 at 1280 px), and documented the limits of each measurement.
+  - **Dependency audit:** analyzed the `npm audit` results (only development-time dependencies affected) and counted status-code traceability (37 status codes, 100%, QM-06).
+  - **Evidence:** collected the raw evidence in [`docs/test-evidence/`](docs/test-evidence/) (**Issue #137 / PR #138**): the measurement script, the nonexistent-instructor check script, the results file and the screenshots, so every number in the report can be reproduced.
+  - **Defect 1:** found that `GET /availability` returns `403` instead of the documented `404` for a nonexistent instructor (**Issue #133**). It was resolved by recording the `403` anti-enumeration decision in `openapi.yaml` (PR #135) and aligning the US-04 row of `docs/QA_Strategy.md` (**PR #136**).
+  - **Defect 2:** found the missing `<main>` landmark in the narrow layout of the Instructor and Student screens (**Issue #134**), fixed in PR #140 and re-verified with axe DevTools on `develop`.
+  - **Defect register:** recorded all three Sprint 3 defects in the report with severity from the scale in [`docs/NFR_Quality_Measures.md`](docs/NFR_Quality_Measures.md): Issue #112 (Major, fixed in PR #113), Issue #133 (Minor) and Issue #134 (Minor).
+  - **Frontend checks:** documented that the frontend has no unit tests in Sprint 3 and is checked in CI by ESLint and a production build.
+  - **Known limitations:** listed what was not measured (the deployed system, a Lighthouse score at 360 px) as "Not measured" instead of reporting results that were not verified.
+- **Assigned & Authored Issues (Sprint 3):**
+  - [Issue #91](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/91): `[QA]: Add Jest coverage threshold (>=50%)` (Author & Assignee)
+  - [Issue #131](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/131): `[QA]: Write Sprint 3 Test Report (docs/Test_Report.md)` (Author & Assignee)
+  - [Issue #133](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/133): `[Bug]: GET /availability returns 403 instead of 404 for a nonexistent instructor` (Author & Assignee)
+  - [Issue #134](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/134): `[Bug]: Missing <main> landmark in the narrow (< 1024 px) layout of the Instructor and Student screens` (Author & Assignee)
+  - [Issue #137](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/137): `[Task]: docs(qa): add Sprint 3 test evidence folder (docs/test-evidence)` (Author & Assignee)
+- **Pull Requests (Sprint 3):**
+  - [PR #92](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/92): `test(backend): add 50% Jest coverage threshold (#91)` (Merged)
+  - [PR #132](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/132): `docs(qa): add Sprint 3 test report (#131)` (Merged)
+  - [PR #136](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/136): `docs(qa): align US-04 nonexistent instructor row with 403 decision (#133)` (Merged)
+  - [PR #138](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/138): `docs(qa): add Sprint 3 test evidence folder (#137)` (Merged)
+- **Peer Review Activity (Sprint 3):** Formally reviewed and approved PR #90 (`feat(frontend): Add React + Vite + Tailwind skeleton`), PR #130 (`docs(contributions): add Sprint 3 DevOps profile and reconcile Sprint 1-2 PR records`), PR #135 (`docs(openapi): clarify 403 anti-enumeration behavior on GET /availability (#133)`), PR #140 (`fix: add <main> and <h1> to mobile views (#134)`) and PR #141 (`docs: add Sprint 3 contribution profile for Miraç Burak Esentürk`).
 
 ---
 
@@ -133,13 +308,14 @@ This document serves as the formal individual contributions record for **Team 4*
 - **Assigned Role (Sprint 2):** DevOps & CI/CD Infrastructure Engineer
 - **Primary Responsibilities:**
   - Authored C4 Level 4 Deployment Architecture ([`docs/Deployment_Architecture.md`](docs/Deployment_Architecture.md)) including Mermaid deployment topology diagram and Environment Isolation Matrix (Local Development, Staging/QA, Production).
-  - Configured automated documentation and YAML validation Continuous Integration workflow ([`.github/workflows/docs-validation.yml`](.github/workflows/docs-validation.yml)) and markdownlint rules ([`.markdownlint.json`](.markdownlint.json)).
-  - Authored Git Workflow governance specification ([`docs/Git_Workflow.md`](docs/Git_Workflow.md)) and Sprint 2 Release Notes ([`docs/Sprint_2_Release_Notes.md`](docs/Sprint_2_Release_Notes.md)).
+  - Configured automated documentation, Node.js 22, and YAML validation Continuous Integration workflow ([`.github/workflows/docs-validation.yml`](.github/workflows/docs-validation.yml)) and markdownlint rules ([`.markdownlint.json`](.markdownlint.json)).
+  - Authored Git Workflow governance specification ([`docs/Git_Workflow.md`](docs/Git_Workflow.md)), prepared Sprint 2 Release Notes ([`docs/Sprint_2_Release_Notes.md`](docs/Sprint_2_Release_Notes.md)), and executed the `develop → main` Sprint 2 Delivery Release (`v0.3.0 / sprint-2`).
   - Managed environment configurations and secret management isolation strategies.
 - **Assigned & Authored Issues (Sprint 2):**
   - [Issue #56](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/56): `[DevOps]: Deployment Architecture and CI Validation` (Author & Assignee)
 - **Pull Requests (Authored & Merged in Sprint 2):**
-  - [PR #70](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/70): `DevOps: Align C4 Deployment Architecture with local Docker environment`
+  - [PR #70](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/70): `DevOps: Align C4 Deployment Architecture, Node.js 22 CI Validation, and Git-Flow Docs`
+  - [PR #85](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/85): `Release: Sprint 2 Delivery (v0.3.0 / sprint-2)`
 - **Pull Requests (Authored, Closed without Merge in Sprint 2):**
   - [PR #57](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/57): `Docs & CI: Add C4 deployment architecture and automated docs validation` *(Superseded by PR #70)*
 - **Peer Review Activity (Sprint 2):** Formally reviewed and approved PR #61, #71, #73.
@@ -155,7 +331,7 @@ This document serves as the formal individual contributions record for **Team 4*
 | **Furkan Çelebi** | 230204301 | Implementation & Integration | #67 | #66 | `docs/UML_Diagrams.md`, `backend/` (Express 5 + Firebase Admin, Node 22, 32 Tests, Dockerfile) |
 | **Ayşe Nida Yalçınkaya** | 230204063 | Scrum Master & UI/UX | #54, #71, #73, #76 | #50, #53, #55, #72, #74 | `docs/RACI_Matrix.md`, `docs/UI_UX_Specification.md`, 13 Figma Assets (`docs/ui/`), `sprint-2-retrospective.md`, `README.md` Map |
 | **Merve Öksüz** | 230204051 | QA & Test Automation | #65, #78, #80 | #64, #77, #79 | `docs/NFR_Quality_Measures.md`, `docs/QA_Strategy.md` (v0.3.0 Traceability Matrix) |
-| **Şükrü Kağan Demir** | 230201027 | DevOps & CI/CD | #70<br/>*(Superseded: #57)* | #56 | `docs/Deployment_Architecture.md` (C4 L4), `.github/workflows/docs-validation.yml`, `docs/Git_Workflow.md` |
+| **Şükrü Kağan Demir** | 230201027 | DevOps & CI/CD | #70, #85<br/>*(Superseded: #57)* | #56 | `docs/Deployment_Architecture.md` (C4 L4), `.github/workflows/docs-validation.yml`, `docs/Git_Workflow.md`, `docs/Sprint_2_Release_Notes.md`, Release `sprint-2` |
 
 ---
 
@@ -208,7 +384,7 @@ This document serves as the formal individual contributions record for **Team 4*
 - **GitHub Username:** [@kagandemir03](https://github.com/kagandemir03)
 - **Assigned Role (Sprint 1):** DevOps & CI/CD Infrastructure Engineer
 - **Assigned & Authored Issues:** [Issue #38](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/38)
-- **Pull Requests (Authored & Merged):** [PR #1](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/1), [PR #15](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/15), [PR #16](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/16), [PR #39](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/39), [PR #41](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/41), [PR #42](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/42), [PR #43](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/43), [PR #47](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/47)
+- **Pull Requests (Authored & Merged):** [PR #1](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/1), [PR #15](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/15), [PR #16](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/16), [PR #39](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/39), [PR #41](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/41), [PR #42](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/42), [PR #43](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/43), [PR #47](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/47), [PR #49](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/49)
 - **Peer Review Activity:** Reviewed and approved PR #5, #6, #14, #45, #46.
 
 ---
@@ -222,4 +398,4 @@ This document serves as the formal individual contributions record for **Team 4*
 | **Furkan Çelebi** | 230204301 | Integration Eng. | 9 | #9, #14, #37 | #8, #13, US-01, US-02, US-04 | `API_Integration_Strategy.md`, Prism Validation (31 Tests) |
 | **Ayşe Nida Yalçınkaya** | 230204063 | Scrum Master | 6 | #6, #7, #29, #34 | #24, #32 | `RACI_Matrix.md`, `sprint-1-retrospective.md`, Project Board |
 | **Merve Öksüz** | 230204051 | QA Engineer | 5 | #28, #36 | #27, #35 | `QA_Strategy.md`, Traceability Matrix, RFC 7807 Cases |
-| **Şükrü Kağan Demir** | 230201027 | DevOps Engineer | 17 | #1, #15, #16, #39, #41, #42, #43, #47 | #38 | CI Workflow, Branch Protection, Issue/PR Forms, Release `sprint-1` |
+| **Şükrü Kağan Demir** | 230201027 | DevOps Engineer | 17 | #1, #15, #16, #39, #41, #42, #43, #47, #49 | #38 | CI Workflow, Branch Protection, Issue/PR Forms, Release `sprint-1` |

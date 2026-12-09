@@ -2,6 +2,13 @@
 
 SENG 321 Term Project: A centralized appointment and class scheduling system with role-based access for administrators, instructors, and students.
 
+## Live Deployment
+
+- **Frontend (Web App):** https://seng321-scheduling.vercel.app
+- **Backend (API Base URL):** https://appointment-and-class-scheduling-system.onrender.com
+
+> **Note:** The backend runs on Render's free tier and spins down after 15 minutes of inactivity. The first request after an idle period may take up to 50 seconds to wake the service up. Visiting the API base URL directly returns a standard JSON `404` (`ROUTE_NOT_FOUND`), as only defined API endpoints are served.
+
 ## System Vision
 To provide a scalable and reliable scheduling infrastructure that eliminates loss of time and operational communication overhead, centralizes private lesson scheduling processes by offering secure role management (Admin, Instructor, Student) and a seamless calendar experience in its initial release.
 
@@ -19,6 +26,24 @@ graph TD
 
 In-scope and deferred features: [System Boundary](docs/system-boundary.md)
 
+## Running with Docker
+
+Launch the entire stack (Firestore Local Emulator, automatic demo seed, Backend API, and Frontend SPA) with a single command—no cloud credentials required:
+
+```bash
+docker compose up --build
+```
+
+- **Frontend:** `http://localhost:5173`
+- **Backend API:** `http://localhost:3000` (readiness check: `http://localhost:3000/health/ready`)
+- **Firestore Emulator UI:** `http://localhost:4000`
+- **Demo Accounts (auto-seeded on startup):**
+  - Admin: `admin@example.com` / `Admin12345`
+  - Instructor: `instructor@example.com` / `Instructor123`
+  - Student: `student@example.com` / `Student123`
+
+> **Note:** The local Firestore emulator runs without a persistent volume, so data is cleared on `docker compose down` and demo accounts are automatically re-seeded on the next startup.
+
 ## Documentation
 
 | Artifact | Link |
@@ -29,9 +54,12 @@ In-scope and deferred features: [System Boundary](docs/system-boundary.md)
 | Product Backlog | [docs/product-backlog.md](docs/product-backlog.md) |
 | Combined Requirements | [REQUIREMENTS.md](REQUIREMENTS.md) |
 | RACI Matrix | [docs/RACI_Matrix.md](docs/RACI_Matrix.md) |
+| Individual Contributions | [CONTRIBUTIONS.md](CONTRIBUTIONS.md) |
 | API Contract | [openapi.yaml](openapi.yaml) |
 | API Integration Strategy | [docs/API_Integration_Strategy.md](docs/API_Integration_Strategy.md) |
 | QA & Test Strategy | [docs/QA_Strategy.md](docs/QA_Strategy.md) |
+| Sprint 3 Test Report | [docs/Test_Report.md](docs/Test_Report.md) |
+| Sprint 3 Test Evidence | [docs/test-evidence/README.md](docs/test-evidence/README.md) |
 | UML Sequence & Domain Diagrams | [docs/UML_Diagrams.md](docs/UML_Diagrams.md) |
 | Backend API (setup & run) | [backend/README.md](backend/README.md) |
 | Software Requirements Specification | [docs/SRS.md](docs/SRS.md) |
@@ -41,8 +69,10 @@ In-scope and deferred features: [System Boundary](docs/system-boundary.md)
 | Deployment Architecture | [docs/Deployment_Architecture.md](docs/Deployment_Architecture.md) |
 | Git Workflow & Release Process | [docs/Git_Workflow.md](docs/Git_Workflow.md) |
 | Sprint 2 Release Notes | [docs/Sprint_2_Release_Notes.md](docs/Sprint_2_Release_Notes.md) |
+| Sprint 3 Release Notes | [docs/Sprint_3_Release_Notes.md](docs/Sprint_3_Release_Notes.md) |
 | Sprint 1 Retrospective | [docs/sprint-1-retrospective.md](docs/sprint-1-retrospective.md) |
 | Sprint 2 Retrospective | [docs/sprint-2-retrospective.md](docs/sprint-2-retrospective.md) |
+| Sprint 3 Retrospective | [docs/sprint-3-retrospective.md](docs/sprint-3-retrospective.md) |
 
 ## Team Roles
 For the detailed responsibility distribution, see the [RACI Matrix](docs/RACI_Matrix.md).
@@ -78,4 +108,13 @@ This project is licensed under the [MIT License](LICENSE). The rationale is give
 * **Release Tag:** [sprint-2](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-2)
 * **Release Notes:** [Sprint 2 Release Notes](docs/Sprint_2_Release_Notes.md)
 * **Retrospective:** [Sprint 2 Retrospective](docs/sprint-2-retrospective.md)
+* **Project Board (Issues):** [SENG 321 Project Board](https://github.com/orgs/SENG321-SchedulingSystem/projects/2)
+
+## Sprint 3 Submission
+* **Release Tag:** [sprint-3](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-3)
+* **Release Notes:** [Sprint 3 Release Notes](docs/Sprint_3_Release_Notes.md)
+* **Retrospective:** [Sprint 3 Retrospective](docs/sprint-3-retrospective.md)
+* **Test Report:** [Sprint 3 Test Report](docs/Test_Report.md)
+* **Live Deployment:** [Web App](https://seng321-scheduling.vercel.app) and [Backend API](https://appointment-and-class-scheduling-system.onrender.com)
+* **CI Pipeline:** [GitHub Actions](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/actions)
 * **Project Board (Issues):** [SENG 321 Project Board](https://github.com/orgs/SENG321-SchedulingSystem/projects/2)

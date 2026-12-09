@@ -23,7 +23,7 @@ Sprint 3 delivers the complete end-to-end Minimum Viable Product (MVP) for the *
 
 - **Live Frontend (Vercel):** [seng321-scheduling.vercel.app](https://seng321-scheduling.vercel.app)
 - **Live Backend API (Render):** [appointment-and-class-scheduling-system.onrender.com](https://appointment-and-class-scheduling-system.onrender.com)
-- **Runtime Notes:** The Render free-tier container spins down after 15 minutes of inactivity (~50s cold-start delay on the first request). Direct navigation to the backend root URL intentionally returns HTTP `404` (`ROUTE_NOT_FOUND`); all endpoints are served under `/api/v1` (or documented contract paths).
+- **Runtime Notes:** The Render free-tier container spins down after 15 minutes of inactivity (~50s cold-start delay on the first request). Direct navigation to the backend root URL intentionally returns HTTP `404` (`ROUTE_NOT_FOUND`); all endpoints are served at the root paths documented in `openapi.yaml` (e.g., `/auth/login`, `/health`).
 - **One-Command Local Startup:** Run `docker compose up --build` from the repository root to start the containerized frontend, backend API, and local Firebase Emulator Suite with zero cloud credentials required.
 
 ## 4. Security & Architectural Highlights
@@ -37,5 +37,5 @@ Sprint 3 delivers the complete end-to-end Minimum Viable Product (MVP) for the *
 - [x] All Sprint 3 feature, frontend, QA, and contribution PRs are approved and merged into `develop`.
 - [x] Live production deployment (Vercel + Render + Cloud Firestore) and UAT scenarios are verified end-to-end.
 - [x] `README.md` submission links and `CONTRIBUTIONS.md` traceability records are aligned.
-- [ ] All GitHub Actions CI checks pass on the final `develop` to `main` Release PR.
-- [ ] Annotated Git tag `sprint-3` is pushed to `main` and published under GitHub Releases.
+- [x] All GitHub Actions CI checks pass on the final `develop` to `main` Release PR.
+- [x] Annotated Git tag `sprint-3` is pushed to `main` and published under GitHub Releases.

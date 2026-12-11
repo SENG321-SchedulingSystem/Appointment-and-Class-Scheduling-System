@@ -54,6 +54,28 @@ This document defines the roles and responsibilities of the team members for Spr
 | **Individual Contributions (CONTRIBUTIONS.md)** | I | R/A | I | C | I | I |
 | **Sprint 3 Release, Tag & Submission** | I | C | I | C | I | R/A |
 
+### Sprint 4 RACI Matrix (Final Submission)
+
+| Sprint 4 Deliverable | Miraç (PO) | Eren (Architect) | Furkan (Implementation) | Nida (Scrum Master) | Merve (QA) | Kağan (DevOps) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Sprint 4 Board, Planning & Task Tracking** | C | C | I | R/A | I | I |
+| **Final Scope Decision & Backlog Update** | R/A | C | I | C | I | I |
+| **Architecture, UML & Database Schema Aligned with the Code** | I | R/A | C | I | I | C |
+| **API Contract Update (`openapi.yaml`)** | C | R/A | C | I | C | I |
+| **Appointment List Feature (if in scope)** | R/A | C | R | I | C | I |
+| **SonarQube Static Analysis in CI** | I | C | C | I | I | R/A |
+| **SonarQube Fixes & Technical-Debt Report** | I | C | R/A | I | I | R |
+| **Integration & End-to-End Tests** | I | C | C | I | R/A | C |
+| **Frontend Unit Tests & Deployed-System Measurements** | C | I | I | C | R/A | I |
+| **Integration & End-to-End Test Report** | I | C | I | I | R/A | C |
+| **E2E Tests in CI, Clean-Machine Startup & Recovery Demo** | I | C | I | I | C | R/A |
+| **Demo Scenario & Final Acceptance** | R/A | C | I | C | C | I |
+| **Live Demo Flow & Rehearsal** | C | C | C | R/A | C | C |
+| **Stand-ups, RACI & Final Retrospective** | C | I | I | R/A | C | I |
+| **Individual Contributions (CONTRIBUTIONS.md)** | I | R/A | I | C | I | I |
+| **Final Release & Tag** | I | C | I | C | I | R/A |
+| **Final Report, README & Teams Submission** | C | C | I | R/A | I | C |
+
 ### Legend
 * **R (Responsible):** The person who actually does the work to complete the task.
 * **A (Accountable):** The person who is ultimately answerable for the correct completion of the deliverable.

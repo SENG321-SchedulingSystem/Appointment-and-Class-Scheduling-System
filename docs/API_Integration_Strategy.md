@@ -11,9 +11,9 @@ This document describes how the frontend and backend of the Scheduling System ar
 
 | Environment | Base URL | Purpose |
 | :--- | :--- | :--- |
-| **mock** | `http://localhost:4010` | Prism mock generated from `openapi.yaml`. Used for frontend development and contract tests before an endpoint exists in the backend. Port 3000 also works when the real backend is not running. |
-| **dev** | `http://localhost:3000` | Real backend (`cd backend && npm run dev`) against the Firebase Local Emulator. Seed users with `npm run seed`. |
-| **prod** | Render URL (Sprint 3 deployment) | Deployed backend. Its `CORS_ORIGINS` must list the Vercel frontend URL. |
+| **mock** | `http://localhost:4010` | Optional Prism mock generated from `openapi.yaml`. Dedicated port `4010` keeps port `3000` reserved exclusively for the real Express backend. |
+| **dev** | `http://localhost:3000` | Real backend (`cd backend && npm run dev` or `docker compose up --build`) against the Firebase Local Emulator. Seed users with `npm run seed`. |
+| **prod** | `https://appointment-and-class-scheduling-system.onrender.com` | Live Render backend + Cloud Firestore. `CORS_ORIGINS` whitelists `https://seng321-scheduling.vercel.app`. |
 
 The frontend reads the base URL from a single configuration value, `VITE_API_BASE_URL` (see `frontend/.env.example`), so switching from `mock` to `dev` does not require code changes. All calls go through `frontend/src/api/client.js`, which adds the `Authorization` header and turns every error response into an `ApiError` with `status` and `code`.
 

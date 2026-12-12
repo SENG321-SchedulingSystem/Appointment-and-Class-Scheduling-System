@@ -1,14 +1,18 @@
 openapi: 3.1.0
 info:
   title: Lesson Scheduling API
-  version: 0.3.0
-  description: API contract for managing users, instructor availability, and lesson appointments.
+  version: 0.4.0
+  description: API contract for managing users, instructor availability, student-instructor pairings, and lesson appointments.
   license:
     name: MIT
     url: https://opensource.org/licenses/MIT
 servers:
+  - url: https://appointment-and-class-scheduling-system.onrender.com
+    description: Live Production Server (Render + Cloud Firestore)
   - url: http://localhost:3000
-    description: Mock Development Server
+    description: Local Development / Docker Backend Server
+  - url: http://localhost:4010
+    description: Optional Local Prism Mock Server
 security:
   - bearerAuth: []
 paths:
@@ -77,6 +81,9 @@ paths:
       responses:
         '201':
           description: User successfully created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/User' }
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
@@ -92,6 +99,20 @@ paths:
                 detail: "This email address is already registered."
 
   /assignments:
+    get:
+      summary: Lists student-instructor pairings for instructors or admins
+      description: Instructors retrieve the list of students currently assigned to them; administrators retrieve all active student-instructor pairings. Students receive 403 Forbidden.
+      operationId: listAssignments
+      responses:
+        '200':
+          description: List of student-instructor pairings with participant details
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/AssignmentDetail' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
     post:
       summary: Assigns a student to an instructor (US-02)
       operationId: assignStudent
@@ -103,7 +124,29 @@ paths:
       responses:
         '201':
           description: Assignment successful
-        '400': { $ref: '#/components/responses/BadRequest' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Assignment' }
+        '400':
+          description: Invalid payload or user role mismatch
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+              examples:
+                validationError:
+                  summary: Missing or malformed IDs
+                  value:
+                    title: "Bad Request"
+                    status: 400
+                    code: "VALIDATION_ERROR"
+                    detail: "studentId is required."
+                roleMismatch:
+                  summary: Users do not have expected STUDENT / INSTRUCTOR roles
+                  value:
+                    title: "Bad Request"
+                    status: 400
+                    code: "ROLE_MISMATCH"
+                    detail: "studentId must refer to a STUDENT and instructorId must refer to an INSTRUCTOR."
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
@@ -122,11 +165,11 @@ paths:
         - in: query
           name: from
           required: false
-          schema: { type: string, format: date-time, example: "2026-11-01T09:00:00Z" }
+          schema: { type: string, format: date-time, example: "2026-12-20T09:00:00Z" }
         - in: query
           name: to
           required: false
-          schema: { type: string, format: date-time, example: "2026-11-07T17:00:00Z" }
+          schema: { type: string, format: date-time, example: "2026-12-26T17:00:00Z" }
       responses:
         '200':
           description: Matching available slots
@@ -161,7 +204,40 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Availability' }
-        '400': { $ref: '#/components/responses/BadRequest' }
+        '400':
+          description: Invalid payload, past start time, invalid range, or overlapping slot
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+              examples:
+                validationError:
+                  summary: Missing or non-ISO-8601 date-time fields
+                  value:
+                    title: "Bad Request"
+                    status: 400
+                    code: "VALIDATION_ERROR"
+                    detail: "startTime must be a valid ISO-8601 date-time string."
+                pastStartTime:
+                  summary: Slot startTime is in the past
+                  value:
+                    title: "Bad Request"
+                    status: 400
+                    code: "PAST_START_TIME"
+                    detail: "startTime must be in the future"
+                invalidTimeRange:
+                  summary: endTime is not strictly after startTime
+                  value:
+                    title: "Bad Request"
+                    status: 400
+                    code: "INVALID_TIME_RANGE"
+                    detail: "endTime must be after startTime"
+                slotOverlap:
+                  summary: Slot overlaps an existing slot of the same instructor
+                  value:
+                    title: "Bad Request"
+                    status: 400
+                    code: "SLOT_OVERLAP"
+                    detail: "Slot overlaps an existing slot of the instructor"
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
 
@@ -213,6 +289,32 @@ paths:
                 detail: "Cannot delete availability slot because an appointment has already been booked for this slot."
 
   /appointments:
+    get:
+      summary: Lists appointments for the authenticated student or instructor
+      description: Students retrieve their own booked appointments with instructor details and slot times; instructors retrieve appointments booked on their availability slots with student details. Results are ordered chronologically by startTime. Administrators receive 403 Forbidden.
+      operationId: listAppointments
+      parameters:
+        - in: query
+          name: from
+          required: false
+          description: Optional lower bound (ISO-8601 date-time) filtering appointments by slot startTime.
+          schema: { type: string, format: date-time, example: "2026-12-20T00:00:00Z" }
+        - in: query
+          name: to
+          required: false
+          description: Optional upper bound (ISO-8601 date-time) filtering appointments by slot endTime.
+          schema: { type: string, format: date-time, example: "2026-12-27T23:59:59Z" }
+      responses:
+        '200':
+          description: List of appointments with participant and slot time details
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/AppointmentDetail' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
     post:
       summary: Creates a new appointment (Student ID taken from token)
       operationId: createAppointment
@@ -227,7 +329,26 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Appointment' }
-        '400': { $ref: '#/components/responses/BadRequest' }
+        '400':
+          description: Invalid availabilityId or slot has already started
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+              examples:
+                validationError:
+                  summary: Missing or malformed availabilityId
+                  value:
+                    title: "Bad Request"
+                    status: 400
+                    code: "VALIDATION_ERROR"
+                    detail: "availabilityId is required."
+                pastStartTime:
+                  summary: Attempted to book a slot that has already started
+                  value:
+                    title: "Bad Request"
+                    status: 400
+                    code: "PAST_START_TIME"
+                    detail: "Cannot book an availability slot that has already started."
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403':
           description: Student is not assigned to this instructor or lacks permission
@@ -290,14 +411,24 @@ components:
       properties:
         studentId: { type: string, example: "stu_456" }
         instructorId: { type: string, example: "inst_123" }
+    AssignmentDetail:
+      type: object
+      required: [studentId, studentName, studentEmail, instructorId, instructorName, instructorEmail]
+      properties:
+        studentId: { type: string, example: "stu_456" }
+        studentName: { type: string, example: "Demo Student" }
+        studentEmail: { type: string, format: email, example: "student@example.com" }
+        instructorId: { type: string, example: "inst_123" }
+        instructorName: { type: string, example: "Demo Instructor" }
+        instructorEmail: { type: string, format: email, example: "instructor@example.com" }
     Availability:
       type: object
       required: [id, instructorId, startTime, endTime, status]
       properties:
         id: { type: string, example: "avail_789" }
         instructorId: { type: string, example: "inst_123" }
-        startTime: { type: string, format: date-time, example: "2026-11-01T10:00:00Z" }
-        endTime: { type: string, format: date-time, example: "2026-11-01T11:00:00Z" }
+        startTime: { type: string, format: date-time, example: "2026-12-20T10:00:00Z" }
+        endTime: { type: string, format: date-time, example: "2026-12-20T11:00:00Z" }
         status:
           type: string
           enum: [AVAILABLE, BOOKED]
@@ -306,8 +437,8 @@ components:
       type: object
       required: [startTime, endTime]
       properties:
-        startTime: { type: string, format: date-time, example: "2026-11-01T10:00:00Z" }
-        endTime: { type: string, format: date-time, example: "2026-11-01T11:00:00Z" }
+        startTime: { type: string, format: date-time, example: "2026-12-20T10:00:00Z" }
+        endTime: { type: string, format: date-time, example: "2026-12-20T11:00:00Z" }
     NewAppointment:
       type: object
       required: [availabilityId]
@@ -325,6 +456,18 @@ components:
               type: string
               enum: [SCHEDULED, CANCELLED, COMPLETED]
               example: "SCHEDULED"
+    AppointmentDetail:
+      allOf:
+        - $ref: '#/components/schemas/Appointment'
+        - type: object
+          required: [instructorId, instructorName, studentName, studentEmail, startTime, endTime]
+          properties:
+            instructorId: { type: string, example: "inst_123" }
+            instructorName: { type: string, example: "Demo Instructor" }
+            studentName: { type: string, example: "Demo Student" }
+            studentEmail: { type: string, format: email, example: "student@example.com" }
+            startTime: { type: string, format: date-time, example: "2026-12-20T10:00:00Z" }
+            endTime: { type: string, format: date-time, example: "2026-12-20T11:00:00Z" }
     Problem:
       type: object
       required: [title, status, code]
@@ -340,6 +483,11 @@ components:
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
+          example:
+            title: "Bad Request"
+            status: 400
+            code: "VALIDATION_ERROR"
+            detail: "One or more request fields are missing or invalid."
     Unauthorized:
       description: Missing or invalid token (Not logged in)
       content:

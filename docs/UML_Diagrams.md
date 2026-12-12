@@ -1,9 +1,9 @@
-# UML Dynamic Behaviour and Domain Model (Sprint 2)
+# UML Dynamic Behaviour and Domain Model
 
 **Project:** Appointment and Class Scheduling System
 **Owner:** Furkan Çelebi (Implementation & Integration Engineer)
 **Approver:** Eren Okat (Lead Software Architect), see [RACI Matrix](RACI_Matrix.md)
-**API Contract Reference:** `openapi.yaml` (v0.3.0)
+**API Contract Reference:** `openapi.yaml` (v0.4.0)
 **Related Documents:** [`Architecture.md`](Architecture.md), [`API_Integration_Strategy.md`](API_Integration_Strategy.md), [`QA_Strategy.md`](QA_Strategy.md)
 
 This document refines the architecture into UML models that the backend implementation follows directly:
@@ -11,7 +11,7 @@ This document refines the architecture into UML models that the backend implemen
 - three **sequence diagrams** for the critical runtime flows, drawn at component level, and
 - one **domain / class diagram** for the persisted entities and their relations.
 
-Participant names match the C4 Level 3 components in [`Architecture.md` §2.3](Architecture.md#23-c4-level-3-component-diagram-backend-api-container). Field names, enum values, status codes and error codes match `openapi.yaml` v0.3.0, which stays the single source of truth. Where a diagram needs a rule the contract does not express yet, it is listed in [§6 Open Points](#6-open-points-for-the-contract-and-srs).
+Participant names match the C4 Level 3 components in [`Architecture.md` §2.3](Architecture.md#23-c4-level-3-component-diagram-backend-api-container). Field names, enum values, status codes and error codes match `openapi.yaml` v0.4.0, which stays the single source of truth. The resolution status of early design notes is tracked in [§6 Contract & SRS Alignment Notes](#6-contract--srs-alignment-notes).
 
 ---
 
@@ -22,7 +22,8 @@ Participant names match the C4 Level 3 components in [`Architecture.md` §2.3](A
 | Identity | The caller's `userId` and `role` are read only from the verified JWT claims (`sub`, `role`), never from the request body (ADR-04). |
 | Errors | Every failure is returned as `application/problem+json` with `title`, `status`, `code` and `detail` (RFC 7807), produced by the global `ErrorHandler`. |
 | Time | All timestamps are ISO-8601 UTC. "Now" is the server clock at request time. |
-| Collections | Firestore collections are `users`, `assignments`, `availabilities` and `appointments` (see [§5](#5-firestore-persistence-mapping)). |
+| Collections | Firestore collections are `users`, `userEmails`, `assignments`, `availabilities` and `appointments` (see [§5.2](#52-firestore-persistence-mapping) and [`Architecture.md` §4](Architecture.md#4-database-schema-cloud-firestore-persistence-model)). |
+| Validation | Request payload and query validation is implemented by zero-dependency validators in `backend/src/validation/validators.js` (labeled `SchemaValidator` in the sequence diagrams below). |
 | Timings | Millisecond values in §2 are illustrative, to show ordering. They are not measurements. Performance targets are defined in `NFR_Quality_Measures.md`. |
 
 ---
@@ -275,10 +276,12 @@ Part 3 shows the authorization step in `AuthMiddleware` to keep the diagram shor
 | :--- | :---: | :---: | :---: |
 | `POST /auth/login` | public | public | public |
 | `GET /users`, `POST /users` | ✅ | `403` | `403` |
+| `GET /assignments` | ✅ all pairings | ✅ own assigned students | `403` |
 | `POST /assignments` | ✅ | `403` | `403` |
 | `GET /availability` | `403` | ✅ own slots | ✅ assigned instructor only |
 | `POST /availability` | `403` | ✅ | `403` |
 | `DELETE /availability/{id}` | `403` | ✅ own, `AVAILABLE` only | `403` |
+| `GET /appointments` | `403` | ✅ booked on own slots | ✅ own appointments |
 | `POST /appointments` | `403` | `403` | ✅ assigned instructor only |
 
 ---
@@ -370,25 +373,28 @@ classDiagram
 | Student to appointment | 1 to 0..* | `appointment.studentId` always comes from the token (NFR-S3). The student must be paired with `slot.instructorId` at booking time. |
 | Slot deletion | - | A slot can be deleted only by its owner and only while it is `AVAILABLE`; otherwise `409 SLOT_ALREADY_BOOKED`. |
 
-`Appointment.instructorId` is a denormalised copy of `slot.instructorId`. It lets an instructor list their appointments without reading each slot. The contract does not return it yet.
+`Appointment.instructorId` is resolved from the referenced `AvailabilitySlot` (`availabilities/{availabilityId}`) and returned in `AppointmentDetail` by `GET /appointments` (`openapi.yaml` v0.4.0).
 
 ### 5.2 Firestore persistence mapping
 
+Full field-level schemas and ER relationships for all five collections are documented in [`Architecture.md` §4](Architecture.md#4-database-schema-cloud-firestore-persistence-model).
+
 | Entity | Collection | Document id | Indexed query fields |
 | :--- | :--- | :--- | :--- |
-| `User` | `users` | generated (`usr_…`) | `email` (stored lower-case), `role` |
+| `User` | `users` | generated | `email` (stored lower-case), `role` |
 | Email uniqueness index | `userEmails` | `sha256(email)` | none. Written together with the user in one batch `create()`, which fails with `ALREADY_EXISTS` for a taken email (`409 EMAIL_ALREADY_EXISTS`) |
 | `StudentInstructorPairing` | `assignments` | `studentId` | `instructorId` |
-| `AvailabilitySlot` | `availabilities` | generated (`avail_…`) | `instructorId` + `startTime`, `status` |
-| `Appointment` | `appointments` | generated (`apt_…`) | `studentId`, `instructorId`, `availabilityId` |
+| `AvailabilitySlot` | `availabilities` | generated | `instructorId` + `startTime`, `status` |
+| `Appointment` | `appointments` | generated | `studentId`, `availabilityId` |
 
 ---
 
-## 6. Open Points for the Contract and SRS
+## 6. Contract & SRS Alignment Notes
 
-These do not block implementation. They are listed so that `openapi.yaml`, `SRS.md` and these diagrams stay consistent.
+All open points raised during Sprint 2 design have been resolved in the Sprint 3–4 implementation and `openapi.yaml` v0.4.0:
 
-1. **Specific `400` error codes.** The contract's `BadRequest` response has no fixed `code`. The backend will send `VALIDATION_ERROR` for schema failures and proposes `SLOT_IN_PAST`, `INVALID_TIME_RANGE` and `SLOT_OVERLAP` for availability rules, and `ROLE_MISMATCH` for assignments. These should be added to `openapi.yaml` as examples in a later minor version.
-2. **Naming in the SRS (PR #61).** The draft SRS uses `slotId`, lowercase enums and `confirmed`. The diagrams follow the contract (`availabilityId`, `AVAILABLE`/`BOOKED`, `SCHEDULED`).
-3. **Re-assignment response.** SRS FR-04 allows `200 OK` when an existing pairing is replaced, but the contract only defines `201`. The backend returns `201` for both until the contract changes.
-4. **Token issuer.** `Architecture.md` (AuthService) has the API sign its own JWT on `POST /auth/login`, and these diagrams follow that. The draft deployment document (PR #57) names Firebase Authentication as the issuer instead. The team should agree on one before Sprint 3.
+1. **Specific `400` error codes — Resolved (`openapi.yaml` v0.4.0).** The backend sends `VALIDATION_ERROR` for schema failures, `PAST_START_TIME`, `INVALID_TIME_RANGE`, and `SLOT_OVERLAP` for availability/booking rules, and `ROLE_MISMATCH` for assignments. All five codes are now documented as explicit examples in `openapi.yaml` v0.4.0.
+2. **Naming consistency with SRS — Resolved.** The backend, frontend, tests, and diagrams consistently follow the OpenAPI contract naming (`availabilityId`, `AVAILABLE`/`BOOKED`, `SCHEDULED`).
+3. **Re-assignment response — Resolved (`201 Created`).** `POST /assignments` performs a structural upsert keyed by `studentId` and returns `201 Created` with the `Assignment` object for both initial assignment and replacement, matching `openapi.yaml` v0.4.0.
+4. **Token issuer — Resolved (`AuthService` JWT).** The Express API (`AuthService` on `POST /auth/login`) signs and verifies HS256 Bearer JWTs directly (ADR-04), consistent across `Architecture.md`, `Deployment_Architecture.md`, and the implemented backend.
+5. **Nonexistent instructor on `GET /availability` — Resolved (Issue #133 / PR #135).** Returning `403 INSTRUCTOR_NOT_ASSIGNED` for any `instructorId` other than the student's assigned instructor (including nonexistent IDs) prevents user enumeration and is documented in `openapi.yaml` and `QA_Strategy.md`.

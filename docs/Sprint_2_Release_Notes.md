@@ -1,4 +1,4 @@
-# Release Notes Template: Sprint 2 Delivery (`sprint-2`)
+# Release Notes: Sprint 2 Delivery (`sprint-2`)
 
 **Release Tag:** `sprint-2`
 **Target Branch:** `main` (merged from `develop`)
@@ -23,7 +23,7 @@ Sprint 2 delivers the complete software requirements specification, system and d
 
 * **Authentication Authority:** Backend `AuthService` (`POST /auth/login`) issues and verifies Bearer JWTs with uppercase role claims.
 * **Zero-Key Local Demo Readiness:** Final evaluation environment standardized on `docker-compose` + Firebase Emulator Suite to keep the public repository free of cloud credentials.
-* **Standardized Ports:** Frontend on `localhost:5173`, Backend API / Prism Mock on `localhost:3000`.
+- **Standardized Ports:** Frontend on `localhost:5173`, Backend API on `localhost:3000`, optional Prism mock on `localhost:4010`.
 
 ## 4. Verification Checklist (Pre-Tag Sign-Off)
 

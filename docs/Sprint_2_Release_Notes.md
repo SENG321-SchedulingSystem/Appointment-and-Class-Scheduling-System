@@ -1,4 +1,4 @@
-# Release Notes Template: Sprint 2 Delivery (`sprint-2`)
+# Release Notes: Sprint 2 Delivery (`sprint-2`)
 
 **Release Tag:** `sprint-2`
 **Target Branch:** `main` (merged from `develop`)

@@ -53,7 +53,7 @@ curl http://localhost:3000/health         # {"status":"ok","firestore":{"mode":"
 curl http://localhost:3000/health/ready   # {"status":"ready","firestore":"reachable"}
 ```
 
-The Prism mock server from [`docs/API_Integration_Strategy.md`](../docs/API_Integration_Strategy.md) also uses port 3000. Run it on another port (`--port 4010`) or set `PORT` in `.env` when both are needed.
+The optional Prism mock server from [`docs/API_Integration_Strategy.md`](../docs/API_Integration_Strategy.md) runs on port `4010` (`--port 4010`), leaving port `3000` dedicated to the real Express backend.
 
 ## Tests
 

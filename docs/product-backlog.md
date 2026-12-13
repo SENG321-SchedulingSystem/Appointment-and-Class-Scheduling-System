@@ -1,22 +1,23 @@
-# Refined Product Backlog (Sprint 2)
+# Refined Product Backlog (Sprint 4 – Final Submission)
 
-This backlog specifies the refined functional requirements, user stories, sub-tasks, Gherkin (`Given-When-Then`) acceptance criteria, effort estimates, dependencies, and assigned engineering owners for the **Appointment and Class Scheduling System**.
+This backlog specifies the functional requirements, user stories, sub-tasks, Gherkin (`Given-When-Then`) acceptance criteria, effort estimates, dependencies, and assigned engineering owners for the **Appointment and Class Scheduling System**.
 
-**Document Version:** 2.2 (Sprint 2)  
+**Document Version:** 3.0 (Sprint 4 – Final Submission)  
 **SRS Reference:** `docs/SRS.md` (`FR-00` - `FR-09`)  
-**API Contract Reference:** `openapi.yaml` (`v0.3.0`)  
+**API Contract Reference:** `openapi.yaml` (`v0.4.0` — MVP delivered under `v0.3.0`)  
 **Product Owner:** Miraç Burak Esentürk  
-**Last Updated:** November 20, 2026
+**Last Updated:** December 12, 2026
 
 ---
 
 ## 1. Epics & Feature Overview
-The product backlog is organized into two primary architectural epics:
 
-- **Epic 1: Identity, User Provisioning & Authorization (`US-01`, `US-02`)**
-  - Governs authentication (`POST /auth/login`), administrative user onboarding, user listing by role (`GET /users`), role integrity, and exclusive **1-to-1** student-instructor pairing authorization rules.
-- **Epic 2: Availability & Atomic Appointment Engine (`US-03`, `US-04`, `US-05`)**
-  - Governs forward-looking calendar availability declarations, instructor slot management (viewing own slots and deleting unbooked slots), privacy-filtered student search queries, and concurrent appointment reservation.
+The product backlog is organized into two primary architectural epics covering the delivered Sprint 3 MVP (`US-01`–`US-05`) and the finalized Sprint 4 read-only visibility enhancements (`US-06`, `US-07`):
+
+- **Epic 1: Identity, User Provisioning & Authorization (`US-01`, `US-02`, `US-07`)**
+  - Governs authentication (`POST /auth/login`), administrative user onboarding, user listing by role (`GET /users`), role integrity, exclusive **1-to-1** student-instructor pairing authorization (`POST /assignments`), and read-only assignment listing for instructors and administrators (`GET /assignments`).
+- **Epic 2: Availability & Atomic Appointment Engine (`US-03`, `US-04`, `US-05`, `US-06`)**
+  - Governs forward-looking calendar availability declarations, instructor slot management (viewing own slots and deleting unbooked slots), privacy-filtered student search queries, atomic concurrent appointment reservation (`POST /appointments`), and role-based read-only appointment visibility (`GET /appointments`).
 
 ---
 
@@ -24,25 +25,27 @@ The product backlog is organized into two primary architectural epics:
 
 | Priority | ID | Issue | Epic | User Story | Mapped SRS | Estimate (SP) | Dependencies | Assigned Owner | Status |
 | :---: | :---: | :---: | :--- | :--- | :---: | :---: | :--- | :--- | :--- |
-| **1** | **US-01** | `#19` | Epic 1: Identity & Provisioning | As an **Admin**, I want to add new instructors and students to the system so that I can manage authorized users. | `FR-00` - `FR-03` | **5** | None (Root Story) | Furkan Çelebi (`@furkancelebi06`) | Refined / Ready |
-| **2** | **US-02** | `#20` | Epic 1: Identity & Provisioning | As an **Admin**, I want to list users by role and assign a student to a single instructor (and update it if needed) so that I can establish exclusive 1-to-1 authorization for taking lessons. | `FR-01`, `FR-02`, `FR-04`, `FR-09` | **3** | US-01 | Furkan Çelebi (`@furkancelebi06`) | Refined / Ready |
-| **3** | **US-03** | `#21` | Epic 2: Availability & Booking | As an **Instructor**, I want to add my available teaching hours, view my own slots, and delete unbooked slots so that my assigned students can book appointments with me. | `FR-01`, `FR-02`, `FR-05`, `FR-06`, `FR-07` | **5** | US-01 | Eren Okat (`@erenokt3`) | Refined / Ready |
-| **4** | **US-04** | `#22` | Epic 2: Availability & Booking | As a **Student**, I want to view only the available lesson hours of my single assigned instructor so that I can plan an appointment without seeing other students' private bookings. | `FR-01`, `FR-02`, `FR-07` | **3** | US-02, US-03 | Furkan Çelebi (`@furkancelebi06`) | Refined / Ready |
-| **5** | **US-05** | `#23` | Epic 2: Availability & Booking | As a **Student**, I want to book an appointment for an available slot of my assigned instructor so that I can complete my lesson reservation safely. | `FR-01`, `FR-02`, `FR-08` | **8** | US-02, US-03, US-04 | Eren Okat (`@erenokt3`) | Refined / Ready |
+| **1** | **US-01** | `#19` | Epic 1: Identity & Provisioning | As an **Admin**, I want to add new instructors and students to the system so that I can manage authorized users. | `FR-00` - `FR-03` | **5** | None (Root Story) | Furkan Çelebi (`@furkancelebi06`) | Done |
+| **2** | **US-02** | `#20` | Epic 1: Identity & Provisioning | As an **Admin**, I want to list users by role and assign a student to a single instructor (and update it if needed) so that I can establish exclusive 1-to-1 authorization for taking lessons. | `FR-01`, `FR-02`, `FR-04`, `FR-09` | **3** | US-01 | Furkan Çelebi (`@furkancelebi06`) | Done |
+| **3** | **US-03** | `#21` | Epic 2: Availability & Booking | As an **Instructor**, I want to add my available teaching hours, view my own slots, and delete unbooked slots so that my assigned students can book appointments with me. | `FR-01`, `FR-02`, `FR-05`, `FR-06`, `FR-07` | **5** | US-01 | Eren Okat (`@erenokt3`) & Miraç Burak Esentürk (`@mburakesenturk`) | Done |
+| **4** | **US-04** | `#22` | Epic 2: Availability & Booking | As a **Student**, I want to view only the available lesson hours of my single assigned instructor so that I can plan an appointment without seeing other students' private bookings. | `FR-01`, `FR-02`, `FR-07` | **3** | US-02, US-03 | Furkan Çelebi (`@furkancelebi06`) & Miraç Burak Esentürk (`@mburakesenturk`) | Done |
+| **5** | **US-05** | `#23` | Epic 2: Availability & Booking | As a **Student**, I want to book an appointment for an available slot of my assigned instructor so that I can complete my lesson reservation safely. | `FR-01`, `FR-02`, `FR-08` | **8** | US-02, US-03, US-04 | Eren Okat (`@erenokt3`) & Miraç Burak Esentürk (`@mburakesenturk`) | Done |
+| **6** | **US-06** | `TBD (Sprint 4)` | Epic 2: Availability & Booking | As a **Student** or **Instructor**, I want to view my scheduled appointments with participant details so that students can track their booked lessons and instructors can see which student booked each slot. | `FR-01`, `FR-02`, `FR-07`, `FR-08` | **3** | US-03, US-05 | Furkan Çelebi (`@furkancelebi06`) & Miraç Burak Esentürk (`@mburakesenturk`) | Ready (Sprint 4) |
+| **7** | **US-07** | `TBD (Sprint 4)` | Epic 1: Identity & Provisioning | As an **Instructor** or **Admin**, I want to view existing student-instructor assignments so that instructors can see their assigned students and administrators can review current pairings. | `FR-01`, `FR-02`, `FR-04` | **2** | US-02 | Furkan Çelebi (`@furkancelebi06`) & Miraç Burak Esentürk (`@mburakesenturk`) | Ready (Sprint 4) |
 
 ---
 
 ## 3. Detailed User Stories, Sub-Tasks & Gherkin Acceptance Criteria
 
-### US-01: Admin User Provisioning (`#19`)
-* **User Story:** As an **Admin**, I want to add new instructors and students to the system so that I can manage authorized users.
-* **Mapped SRS & Endpoints:** `FR-00`, `FR-01`, `FR-02`, `FR-03` (`POST /auth/login`, `POST /users`)
+### US-01: Admin User Provisioning (`#19`) — `Done`
+- **User Story:** As an **Admin**, I want to add new instructors and students to the system so that I can manage authorized users.
+- **Mapped SRS & Endpoints:** `FR-00`, `FR-01`, `FR-02`, `FR-03` (`POST /auth/login`, `POST /users`)
 
 #### Sub-Tasks
-- [ ] **Task 1.1:** Design Login (Screen 1) and Admin User Provisioning form with required password input (Screen 2a) in Figma (Owner: Nida `@anykaya06-cloud`).
-- [ ] **Task 1.2:** Implement `POST /auth/login` returning `token`, `userId`, `name`, and `role`, and `POST /users` with mandatory password validation/hashing and unique email enforcement.
-- [ ] **Task 1.3:** Apply JWT authentication (`401 Unauthorized`) and `ADMIN` role guard middleware (`403 Forbidden`).
-- [ ] **Task 1.4:** Add automated contract and integration tests for `200`, `201`, `400`, `401`, `403`, and `409` responses.
+- [x] **Task 1.1:** Design Login (Screen 1) and Admin User Provisioning form with required password input (Screen 2a) in Figma (Owner: Nida `@anykaya06-cloud`).
+- [x] **Task 1.2:** Implement `POST /auth/login` returning `token`, `userId`, `name`, and `role`, and `POST /users` with mandatory password validation/hashing and unique email enforcement.
+- [x] **Task 1.3:** Apply JWT authentication (`401 Unauthorized`) and `ADMIN` role guard middleware (`403 Forbidden`).
+- [x] **Task 1.4:** Add automated contract and integration tests for `200`, `201`, `400`, `401`, `403`, and `409` responses, and verify live production UAT (`#139`).
 
 #### Acceptance Criteria (Given-When-Then)
     Scenario 1: Successful user login
@@ -75,15 +78,15 @@ The product backlog is organized into two primary architectural epics:
 
 ---
 
-### US-02: Admin 1-to-1 Student-Instructor Assignment (`#20`)
-* **User Story:** As an **Admin**, I want to list users by role and assign a student to a single instructor (and update that assignment if needed) so that I can establish exclusive 1-to-1 authorization for taking lessons.
-* **Mapped SRS & Endpoints:** `FR-01`, `FR-02`, `FR-04`, `FR-09` (`GET /users`, `POST /assignments`)
+### US-02: Admin 1-to-1 Student-Instructor Assignment (`#20`) — `Done`
+- **User Story:** As an **Admin**, I want to list users by role and assign a student to a single instructor (and update that assignment if needed) so that I can establish exclusive 1-to-1 authorization for taking lessons.
+- **Mapped SRS & Endpoints:** `FR-01`, `FR-02`, `FR-04`, `FR-09` (`GET /users`, `POST /assignments`)
 
 #### Sub-Tasks
-- [ ] **Task 2.1:** Design 1-to-1 Student-Instructor pairing panel in Admin Dashboard (Figma Screens 2a/2b) (Owner: Nida `@anykaya06-cloud`).
-- [ ] **Task 2.2:** Implement `GET /users?role=INSTRUCTOR` and `GET /users?role=STUDENT` for Admin dropdown selection.
-- [ ] **Task 2.3:** Implement `POST /assignments` enforcing a single active instructor per student, validating user existence (`404`) and strict role matching (`STUDENT` + `INSTRUCTOR`, `400`).
-- [ ] **Task 2.4:** Add automated Jest tests covering `200`, `201`, `400`, `401`, `403`, and `404` status codes.
+- [x] **Task 2.1:** Design 1-to-1 Student-Instructor pairing panel in Admin Dashboard (Figma Screens 2a/2b) (Owner: Nida `@anykaya06-cloud`).
+- [x] **Task 2.2:** Implement `GET /users?role=INSTRUCTOR` and `GET /users?role=STUDENT` for Admin dropdown selection.
+- [x] **Task 2.3:** Implement `POST /assignments` enforcing a single active instructor per student, validating user existence (`404`) and strict role matching (`STUDENT` + `INSTRUCTOR`, `400`).
+- [x] **Task 2.4:** Add automated Jest tests covering `200`, `201`, `400`, `401`, `403`, and `404` status codes, and verify live production UAT (`#139`).
 
 #### Acceptance Criteria (Given-When-Then)
     Scenario 1: Admin lists instructors and students for assignment
@@ -116,15 +119,15 @@ The product backlog is organized into two primary architectural epics:
 
 ---
 
-### US-03: Instructor Availability Publishing & Slot Deletion (`#21`)
-* **User Story:** As an **Instructor**, I want to add my available teaching hours, view my own slots, and delete unbooked slots so that my assigned students can book appointments with me.
-* **Mapped SRS & Endpoints:** `FR-01`, `FR-02`, `FR-05`, `FR-06`, `FR-07` (`POST /availability`, `GET /availability?instructorId={id}`, `DELETE /availability/{id}`)
+### US-03: Instructor Availability Publishing & Slot Deletion (`#21`) — `Done`
+- **User Story:** As an **Instructor**, I want to add my available teaching hours, view my own slots, and delete unbooked slots so that my assigned students can book appointments with me.
+- **Mapped SRS & Endpoints:** `FR-01`, `FR-02`, `FR-05`, `FR-06`, `FR-07` (`POST /availability`, `GET /availability?instructorId={id}`, `DELETE /availability/{id}`)
 
 #### Sub-Tasks
-- [ ] **Task 3.1:** Design Instructor Calendar View in Figma (Screen 3: add slot, view own slots, and delete `AVAILABLE` slots only) (Owner: Nida `@anykaya06-cloud`).
-- [ ] **Task 3.2:** Implement `POST /availability` with forward-looking UTC timestamp and chronological order checks.
-- [ ] **Task 3.3:** Support `GET /availability?instructorId={id}` for instructors viewing their own slots, and implement `DELETE /availability/{id}` permitting deletion strictly when `status == "AVAILABLE"` (`204 No Content`).
-- [ ] **Task 3.4:** Add unit and integration tests for past dates (`400`), unauthenticated access (`401`), and deleting `BOOKED` slots (`409`).
+- [x] **Task 3.1:** Design Instructor Calendar View in Figma (Screen 3: add slot, view own slots, and delete `AVAILABLE` slots only) (Owner: Nida `@anykaya06-cloud`).
+- [x] **Task 3.2:** Implement `POST /availability` with forward-looking UTC timestamp and chronological order checks.
+- [x] **Task 3.3:** Support `GET /availability?instructorId={id}` for instructors viewing their own slots, implement `DELETE /availability/{id}` permitting deletion strictly when `status == "AVAILABLE"` (`204 No Content`), and deliver Screen 3 (`InstructorPage.jsx`, `#107` / PR `#109`).
+- [x] **Task 3.4:** Add unit and integration tests for past dates (`400`), unauthenticated access (`401`), and deleting `BOOKED` slots (`409`), and verify live production UAT (`#139`).
 
 #### Acceptance Criteria (Given-When-Then)
     Scenario 1: Instructor publishes a valid forward-looking availability slot
@@ -157,15 +160,15 @@ The product backlog is organized into two primary architectural epics:
 
 ---
 
-### US-04: Student View Assigned Instructor Availability (`#22`)
-* **User Story:** As a **Student**, I want to view only the available lesson hours of my single assigned instructor so that I can plan an appointment without seeing other students' private bookings.
-* **Mapped SRS & Endpoint:** `FR-01`, `FR-02`, `FR-07` (`GET /availability`)
+### US-04: Student View Assigned Instructor Availability (`#22`) — `Done`
+- **User Story:** As a **Student**, I want to view only the available lesson hours of my single assigned instructor so that I can plan an appointment without seeing other students' private bookings.
+- **Mapped SRS & Endpoint:** `FR-01`, `FR-02`, `FR-07` (`GET /availability`)
 
 #### Sub-Tasks
-- [ ] **Task 4.1:** Design Student Booking Panel in Figma (Screen 4: showing only `AVAILABLE` slots of the assigned instructor and empty/unassigned feedback for `403 INSTRUCTOR_NOT_ASSIGNED`) (Owner: Nida `@anykaya06-cloud`).
-- [ ] **Task 4.2:** Implement `GET /availability` resolving the student's single assigned instructor via JWT `userId`, returning `403 INSTRUCTOR_NOT_ASSIGNED` if no instructor is assigned.
-- [ ] **Task 4.3:** Filter records deterministically by `status == "AVAILABLE"` and optional `from` / `to` date-time boundary parameters.
-- [ ] **Task 4.4:** Write tests verifying `BOOKED` slots and unassigned instructors are hidden, unassigned students receive `403 INSTRUCTOR_NOT_ASSIGNED`, and unauthorized roles receive `401`/`403`.
+- [x] **Task 4.1:** Design Student Booking Panel in Figma (Screen 4: showing only `AVAILABLE` slots of the assigned instructor and empty/unassigned feedback for `403 INSTRUCTOR_NOT_ASSIGNED`) (Owner: Nida `@anykaya06-cloud`).
+- [x] **Task 4.2:** Implement `GET /availability` resolving the student's single assigned instructor via JWT `userId`, returning `403 INSTRUCTOR_NOT_ASSIGNED` if no instructor is assigned.
+- [x] **Task 4.3:** Filter records deterministically by `status == "AVAILABLE"` and optional `from` / `to` date-time boundary parameters, and deliver Screen 4 (`StudentPage.jsx`, `#108` / PR `#118`).
+- [x] **Task 4.4:** Write tests verifying `BOOKED` slots and unassigned instructors are hidden, unassigned students receive `403 INSTRUCTOR_NOT_ASSIGNED`, and unauthorized roles receive `401`/`403`; verify live production UAT (`#139`).
 
 #### Acceptance Criteria (Given-When-Then)
     Scenario 1: Student views available slots of their single assigned instructor
@@ -194,15 +197,15 @@ The product backlog is organized into two primary architectural epics:
 
 ---
 
-### US-05: Concurrency-Safe Appointment Booking (`#23`)
-* **User Story:** As a **Student**, I want to book an appointment for an available slot of my assigned instructor so that I can complete my lesson reservation safely.
-* **Mapped SRS & Endpoint:** `FR-01`, `FR-02`, `FR-08` (`POST /appointments`)
+### US-05: Concurrency-Safe Appointment Booking (`#23`) — `Done`
+- **User Story:** As a **Student**, I want to book an appointment for an available slot of my assigned instructor so that I can complete my lesson reservation safely.
+- **Mapped SRS & Endpoint:** `FR-01`, `FR-02`, `FR-08` (`POST /appointments`)
 
 #### Sub-Tasks
-- [ ] **Task 5.1:** Design one-click appointment booking confirmation and conflict alert states in Figma (Screen 4) (Owner: Nida `@anykaya06-cloud`).
-- [ ] **Task 5.2:** Implement `POST /appointments` accepting `availabilityId` wrapped in an atomic Firebase Firestore transaction and setting appointment status to `SCHEDULED`.
-- [ ] **Task 5.3:** Enforce JWT authentication (`401`) and authorization check ensuring the target `availabilityId` belongs to the student's assigned instructor (`403`).
-- [ ] **Task 5.4:** Write concurrency tests firing simultaneous booking requests to verify one `201 Created` and one `409 Conflict`.
+- [x] **Task 5.1:** Design one-click appointment booking confirmation and conflict alert states in Figma (Screen 4) (Owner: Nida `@anykaya06-cloud`).
+- [x] **Task 5.2:** Implement `POST /appointments` accepting `availabilityId` wrapped in an atomic Firebase Firestore transaction and setting appointment status to `SCHEDULED`.
+- [x] **Task 5.3:** Enforce JWT authentication (`401`) and authorization check ensuring the target `availabilityId` belongs to the student's assigned instructor (`403`), and integrate booking & `409 Conflict` UX in Screen 4 (`StudentPage.jsx`, `#108` / PR `#118`).
+- [x] **Task 5.4:** Write concurrency tests firing simultaneous booking requests to verify one `201 Created` and one `409 Conflict`, and verify live production UAT (`#139`).
 
 #### Acceptance Criteria (Given-When-Then)
     Scenario 1: Student successfully books an available slot
@@ -227,21 +230,96 @@ The product backlog is organized into two primary architectural epics:
 
 ---
 
-## 4. Estimation & Sizing Rationale
-- **Fibonacci Scale:** Estimates represent relative effort, technical complexity, and architectural uncertainty rather than raw calendar hours.
-- **High-Complexity Factor (`US-05` - 8 SP):** Highest point allocation due to concurrent race condition mitigation, distributed database transactions (Firebase transactions), and atomicity guarantees under simultaneous requests.
-- **Baseline Stories (`US-02`, `US-04` - 3 SP):** Standard CRUD/query operations with deterministic relational checks.
+### US-06: Role-Based Appointment Visibility (`GET /appointments`) — `Ready (Sprint 4)`
+- **User Story:** As a **Student** or **Instructor**, I want to view my scheduled appointments with participant details so that students can track their booked lessons ("My Appointments") and instructors can identify which student booked each slot.
+- **Mapped SRS & Endpoint:** `FR-01`, `FR-02`, `FR-07`, `FR-08` (`GET /appointments`)
+
+#### Sub-Tasks
+- [ ] **Task 6.1:** Define `GET /appointments` schema and role-based response payloads in `openapi.yaml` (`v0.4.0`) (Owner: Eren `@erenokt3`).
+- [ ] **Task 6.2:** Implement read-only `GET /appointments` for `STUDENT` (own appointments with instructor metadata) and `INSTRUCTOR` (booked slots with student metadata) with automated unit and integration tests (Owner: Furkan `@furkancelebi06`).
+- [ ] **Task 6.3:** Integrate "My Appointments" list and own-booked slot calendar indicator in Screen 4 (`StudentPage.jsx`), and display student details on `BOOKED` slots in Screen 3 (`InstructorPage.jsx`) (Owner: Miraç `@mburakesenturk`).
+- [ ] **Task 6.4:** Cover `GET /appointments` flows in Playwright E2E tests (Owner: Merve) and final UAT sign-off (Owner: Miraç `@mburakesenturk`).
+
+#### Acceptance Criteria (Given-When-Then)
+    Scenario 1: Student views their own booked appointments
+      Given I am authenticated as a "STUDENT" with one or more booked appointments
+      When I send a GET request to "/appointments"
+      Then the system should return HTTP 200 OK with only my appointments including "id", "availabilityId", "startTime", "endTime", "instructorId", "instructorName", and "status"
+      And Screen 4 displays them under "My Appointments" and highlights my booked slots on the calendar
+
+    Scenario 2: Instructor views booked appointments on their own slots
+      Given I am authenticated as an "INSTRUCTOR" with slots booked by assigned students
+      When I send a GET request to "/appointments"
+      Then the system should return HTTP 200 OK with my booked appointments including "id", "availabilityId", "startTime", "endTime", "studentId", "studentName", "studentEmail", and "status"
+      And Screen 3 displays the booking student's name on each "BOOKED" slot
+
+    Scenario 3: User has no scheduled appointments
+      Given I am authenticated as a "STUDENT" or "INSTRUCTOR" with no booked appointments
+      When I send a GET request to "/appointments"
+      Then the system should return HTTP 200 OK with an empty list "[]"
+
+    Scenario 4: Unauthenticated or unauthorized access
+      Given I send a GET request to "/appointments" without a valid JWT
+      Then the system should return HTTP 401 Unauthorized
+      When I send the request as an "ADMIN"
+      Then the system should return HTTP 403 Forbidden
 
 ---
 
-## 5. Out of Scope for Sprint 2
-- **Appointment History View:** Viewing past/completed appointment logs is excluded from Sprint 2 scope.
-- **Appointment Cancellation / Rescheduling:** Canceling or modifying confirmed appointments (`DELETE /appointments/{id}`) is deferred to future sprints.
-- **Multi-Instructor Assignment:** Each student is restricted to a single active instructor in v1.0.
+### US-07: Role-Based Assignment Listing (`GET /assignments`) — `Ready (Sprint 4)`
+- **User Story:** As an **Instructor** or **Admin**, I want to view existing student-instructor assignments so that instructors can see their assigned students ("My Students") and administrators can review active pairings.
+- **Mapped SRS & Endpoint:** `FR-01`, `FR-02`, `FR-04` (`GET /assignments`)
+
+#### Sub-Tasks
+- [ ] **Task 7.1:** Define `GET /assignments` contract for `INSTRUCTOR` and `ADMIN` roles in `openapi.yaml` (`v0.4.0`) (Owner: Eren `@erenokt3`).
+- [ ] **Task 7.2:** Implement read-only `GET /assignments` endpoint and automated Jest/integration tests (Owner: Furkan `@furkancelebi06`).
+- [ ] **Task 7.3:** Add the "My Students" assigned-student list to Screen 3 (`InstructorPage.jsx`) (Owner: Miraç `@mburakesenturk`).
+- [ ] **Task 7.4:** Cover `GET /assignments` in Playwright E2E tests (Owner: Merve) and final UAT verification (Owner: Miraç `@mburakesenturk`).
+
+#### Acceptance Criteria (Given-When-Then)
+    Scenario 1: Instructor views their assigned students
+      Given I am authenticated as an "INSTRUCTOR" with one or more assigned students
+      When I send a GET request to "/assignments"
+      Then the system should return HTTP 200 OK with the list of assigned students including "studentId", "studentName", and "studentEmail"
+      And Screen 3 displays the assigned students in the "My Students" section
+
+    Scenario 2: Admin lists all active student-instructor pairings
+      Given I am authenticated as an "ADMIN"
+      When I send a GET request to "/assignments"
+      Then the system should return HTTP 200 OK with all active student-instructor pairing records
+
+    Scenario 3: Instructor has no assigned students
+      Given I am authenticated as an "INSTRUCTOR" with no assigned students
+      When I send a GET request to "/assignments"
+      Then the system should return HTTP 200 OK with an empty list "[]"
+
+    Scenario 4: Unauthenticated or unauthorized access
+      Given I send a GET request to "/assignments" without a valid JWT
+      Then the system should return HTTP 401 Unauthorized
+      When I send the request as a "STUDENT"
+      Then the system should return HTTP 403 Forbidden
+
+---
+
+## 4. Estimation & Sizing Rationale
+- **Fibonacci Scale:** Estimates represent relative effort, technical complexity, and architectural uncertainty rather than raw calendar hours.
+- **High-Complexity Factor (`US-05` - 8 SP):** Highest point allocation due to concurrent race condition mitigation, distributed database transactions (Firebase transactions), and atomicity guarantees under simultaneous requests.
+- **Baseline MVP Stories (`US-02`, `US-04` - 3 SP; `US-01`, `US-03` - 5 SP):** Core provisioning, availability CRUD, and role-scoped queries delivered and verified in Sprint 3 (**24 SP Done**).
+- **Sprint 4 Read-Only Additions (`US-06` - 3 SP, `US-07` - 2 SP):** Scoped strictly to read-only query endpoints (`GET /appointments`, `GET /assignments`) leveraging existing repository patterns with zero modification to the atomic booking transaction (**5 SP Planned; 29 SP Total**).
+
+---
+
+## 5. Out of Scope & Future Work (Sprint 4 Final Submission)
+- **Lesson Credit / Quota Management System (Deferred to Future Work):** Adding instructor-managed lesson credits and balance enforcement during booking is intentionally excluded from Sprint 4 for three engineering reasons:
+  1. **Concurrency & Regression Risk:** Enforcing credit balances requires locking both the availability slot and the student's credit document inside the same atomic Firestore transaction, introducing regression risk to the verified `US-05` double-booking prevention suite.
+  2. **System Boundary Alignment:** Introduces a new financial/credit accounting domain outside the approved `docs/SRS.md` and `docs/system-boundary.md` scope.
+  3. **Final Submission Priority (December 27, 2026):** Protects delivery quality for high-weight final criteria (E2E and Integration test reports, SonarQube technical debt remediation, one-command Docker recovery, and jury architectural defense).
+- **Appointment Cancellation / Rescheduling:** Canceling or modifying confirmed appointments (`DELETE /appointments/{id}`) is deferred to future releases.
+- **Multi-Instructor Assignment:** Each student remains restricted to a single active instructor in `v1.0`.
 
 ---
 
 ## 6. Traceability & Engineering Alignment
-- **SRS & API Contract Mapping:** Every user story maps directly to functional requirements in `docs/SRS.md` (`FR-00` - `FR-09`) and operations in `openapi.yaml` (`v0.3.0`: `POST /auth/login`, `POST /users`, `GET /users`, `POST /assignments`, `POST /availability`, `DELETE /availability/{id}`, `GET /availability`, `POST /appointments`).
-- **Quality Assurance:** Every Gherkin acceptance criterion corresponds directly to automated Jest contract and integration test suites defined in `docs/QA_Strategy.md` and quality metrics in `docs/NFR_Quality_Measures.md`.
-- **Architectural Scope:** Aligns strictly with the system boundary and component definitions documented in `docs/system-boundary.md` and `docs/Architecture.md`.
+- **SRS & API Contract Mapping:** Every user story maps directly to functional requirements in `docs/SRS.md` (`FR-00` - `FR-09`) and operations in `openapi.yaml` (`v0.4.0`: `POST /auth/login`, `POST /users`, `GET /users`, `POST /assignments`, `GET /assignments`, `POST /availability`, `DELETE /availability/{id}`, `GET /availability`, `POST /appointments`, `GET /appointments`).
+- **Quality Assurance:** Every Gherkin acceptance criterion corresponds directly to automated Jest unit/integration tests, Firestore Emulator integration tests, Vitest frontend unit tests, Playwright E2E scenarios, SonarQube quality gates, and live UAT verification (`#139`, `docs/Test_Report.md`, `docs/QA_Strategy.md`).
+- **Architectural Scope:** Aligns strictly with the system boundary and component definitions documented in `docs/system-boundary.md`, `docs/Architecture.md`, and `docs/Deployment_Architecture.md`.

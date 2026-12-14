@@ -9,6 +9,12 @@ SENG 321 Term Project: A centralized appointment and class scheduling system wit
 
 > **Note:** The backend runs on Render's free tier and spins down after 15 minutes of inactivity. The first request after an idle period may take up to 50 seconds to wake the service up. Visiting the API base URL directly returns a standard JSON `404` (`ROUTE_NOT_FOUND`), as only defined API endpoints are served.
 
+## Code Quality (SonarQube Cloud)
+
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=SENG321-SchedulingSystem_Appointment-and-Class-Scheduling-System&metric=alert_status)](https://sonarcloud.io/project/overview?id=SENG321-SchedulingSystem_Appointment-and-Class-Scheduling-System)
+
+- **Public Quality Dashboard:** [SonarQube Cloud Overview](https://sonarcloud.io/project/overview?id=SENG321-SchedulingSystem_Appointment-and-Class-Scheduling-System)
+
 ## System Vision
 To provide a scalable and reliable scheduling infrastructure that eliminates loss of time and operational communication overhead, centralizes private lesson scheduling processes by offering secure role management (Admin, Instructor, Student) and a seamless calendar experience in its initial release.
 

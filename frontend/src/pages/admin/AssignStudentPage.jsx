@@ -42,7 +42,7 @@ export default function AssignStudentPage() {
         if (!cancelled) setListsLoading(false)
       }
     }
-    loadUsers()
+    void loadUsers()
     return () => {
       cancelled = true
     }

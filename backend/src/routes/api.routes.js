@@ -1,6 +1,6 @@
 'use strict';
 
-// Routes for every operation in openapi.yaml v0.3.0.
+// Routes for every operation in openapi.yaml v0.4.0.
 // Authentication and role guards enforce the authorization matrix in
 // docs/UML_Diagrams.md §4.1. Operations whose business logic is not written
 // yet answer 501 after passing their guards.
@@ -25,7 +25,7 @@ function createApiRouter({ userRepo, assignmentRepo, availabilityRepo, appointme
   const userService = createUserService({ userRepo });
   const assignmentService = createAssignmentService({ userRepo, assignmentRepo });
   const availabilityService = createAvailabilityService({ availabilityRepo, assignmentRepo });
-  const appointmentService = createAppointmentService({ appointmentRepo });
+  const appointmentService = createAppointmentService({ appointmentRepo, availabilityRepo, userRepo });
 
   // Public
   router.post('/auth/login', async (req, res) => {
@@ -38,6 +38,11 @@ function createApiRouter({ userRepo, assignmentRepo, availabilityRepo, appointme
   });
   router.post('/users', guard('ADMIN'), async (req, res) => {
     res.status(201).json(await userService.create(req.body));
+  });
+
+  // US-07: Instructors list their own students; admins list every pairing.
+  router.get('/assignments', guard('INSTRUCTOR', 'ADMIN'), async (req, res) => {
+    res.json(await assignmentService.list(req.user));
   });
 
   // US-02: Admin student-instructor pairing
@@ -70,6 +75,11 @@ function createApiRouter({ userRepo, assignmentRepo, availabilityRepo, appointme
   router.delete('/availability/:id', guard('INSTRUCTOR'), async (req, res) => {
     await availabilityService.deleteSlot(req.params.id, req.user.id);
     res.status(204).end();
+  });
+
+  // US-06: Students list their own appointments; instructors list the ones on their slots.
+  router.get('/appointments', guard('STUDENT', 'INSTRUCTOR'), async (req, res) => {
+    res.json(await appointmentService.listAppointments(req.user, req.query));
   });
 
   // US-05: Appointment booking

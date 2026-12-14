@@ -5,11 +5,16 @@
 // Concurrency control: booking runs inside a Firestore runTransaction, atomically
 // reading the slot document, checking instructor assignment, ensuring AVAILABLE status,
 // writing the appointment document, and updating the slot to BOOKED.
+// Reads for GET /appointments (US-06) are plain queries; the service joins them
+// with the slot and user documents.
 
 const { FieldValue } = require('firebase-admin/firestore');
 const { getDb } = require('../config/firebase');
 const { APPOINTMENTS, AVAILABILITIES, ASSIGNMENTS } = require('../config/collections');
 const ApiError = require('../errors/ApiError');
+
+// Firestore accepts at most 30 values in one `in` filter.
+const IN_QUERY_LIMIT = 30;
 
 function toAppointment(doc) {
   const data = doc.data();
@@ -93,6 +98,17 @@ function createAppointmentRepository(db = getDb) {
     async listByStudentId(studentId) {
       const snap = await appointments().where('studentId', '==', studentId).get();
       return snap.docs.map(toAppointment);
+    },
+
+    async listByAvailabilityIds(availabilityIds) {
+      const chunks = [];
+      for (let i = 0; i < availabilityIds.length; i += IN_QUERY_LIMIT) {
+        chunks.push(availabilityIds.slice(i, i + IN_QUERY_LIMIT));
+      }
+      const snaps = await Promise.all(
+        chunks.map((chunk) => appointments().where('availabilityId', 'in', chunk).get()),
+      );
+      return snaps.flatMap((snap) => snap.docs.map(toAppointment));
     },
   };
 }

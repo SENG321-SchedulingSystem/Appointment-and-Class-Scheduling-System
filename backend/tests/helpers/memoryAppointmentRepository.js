@@ -93,6 +93,13 @@ function createMemoryAppointmentRepository({ availabilityRepo, assignmentRepo })
         .filter((a) => a.studentId === studentId)
         .map((a) => ({ ...a }));
     },
+
+    async listByAvailabilityIds(availabilityIds) {
+      const wanted = new Set(availabilityIds);
+      return [...appointments.values()]
+        .filter((a) => wanted.has(a.availabilityId))
+        .map((a) => ({ ...a }));
+    },
   };
 }
 

@@ -9,6 +9,11 @@ const { FieldValue } = require('firebase-admin/firestore');
 const { getDb } = require('../config/firebase');
 const { ASSIGNMENTS } = require('../config/collections');
 
+const toAssignment = (doc) => {
+  const { studentId, instructorId } = doc.data();
+  return { studentId, instructorId };
+};
+
 function createAssignmentRepository(db = getDb) {
   const assignments = () => (typeof db === 'function' ? db() : db).collection(ASSIGNMENTS);
 
@@ -28,6 +33,17 @@ function createAssignmentRepository(db = getDb) {
       if (!doc.exists) return null;
       const { instructorId } = doc.data();
       return { studentId, instructorId };
+    },
+
+    // GET /assignments (US-07): every document is an active pairing.
+    async list() {
+      const snap = await assignments().get();
+      return snap.docs.map(toAssignment);
+    },
+
+    async listByInstructorId(instructorId) {
+      const snap = await assignments().where('instructorId', '==', instructorId).get();
+      return snap.docs.map(toAssignment);
     },
   };
 }

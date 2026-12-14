@@ -62,6 +62,10 @@ export const api = {
   assignStudent: (token, studentId, instructorId) =>
     apiRequest('/assignments', { method: 'POST', token, body: { studentId, instructorId } }),
 
+  // US-07. Instructor: own students. Admin: every pairing. Student: 403.
+  // Each item: { studentId, studentName, studentEmail, instructorId, instructorName, instructorEmail }.
+  listAssignments: (token) => apiRequest('/assignments', { token }),
+
   // Instructor: own slots (AVAILABLE + BOOKED). Student: assigned instructor's
   // future AVAILABLE slots; 403 INSTRUCTOR_NOT_ASSIGNED if nobody is assigned.
   listAvailability: (token, { from, to, instructorId } = {}) =>
@@ -75,4 +79,10 @@ export const api = {
   // Returns 201 with the created appointment; 409 if the slot was already booked.
   bookAppointment: (token, availabilityId) =>
     apiRequest('/appointments', { method: 'POST', token, body: { availabilityId } }),
+
+  // US-06. Student: own appointments. Instructor: appointments on own slots. Admin: 403.
+  // Optional ISO-8601 bounds: from <= slot startTime, slot endTime <= to; invalid -> 400.
+  // Each item: { id, availabilityId, studentId, status, instructorId, instructorName,
+  //   studentName, studentEmail, startTime, endTime }, ordered by startTime.
+  listAppointments: (token, { from, to } = {}) => apiRequest('/appointments', { token, query: { from, to } }),
 }

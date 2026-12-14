@@ -31,7 +31,7 @@ function fakeFirestore() {
           const docs = [...store.entries()]
             .filter(([key]) => key.startsWith(`${col}/`))
             .map(([, data]) => data)
-            .filter((d) => (op === '==' ? d[field] === val : true))
+            .filter((d) => (op === 'in' ? val.includes(d[field]) : d[field] === val))
             .map((data) => ({
               id: data.id,
               data: () => data,
@@ -153,5 +153,29 @@ describe('Firestore appointmentRepository', () => {
 
     const emptyList = await repo.listByStudentId('stu_none');
     expect(emptyList).toEqual([]);
+  });
+
+  test('listByAvailabilityIds returns appointments on the given slots, querying in chunks of 30', async () => {
+    const appt = await repo.bookAppointment({ studentId: 'stu_1', availabilityId: 'avail_1' });
+
+    // Record every `in` filter the repository sends.
+    const inFilters = [];
+    const collection = db.collection;
+    db.collection = (col) => {
+      const ref = collection(col);
+      const where = ref.where;
+      ref.where = (field, op, val) => {
+        if (op === 'in') inFilters.push(val);
+        return where(field, op, val);
+      };
+      return ref;
+    };
+
+    const manyIds = ['avail_1', ...Array.from({ length: 40 }, (_, i) => `other_${i}`)];
+    expect(await repo.listByAvailabilityIds(manyIds)).toEqual([appt]);
+    expect(inFilters.map((chunk) => chunk.length)).toEqual([30, 11]);
+
+    expect(await repo.listByAvailabilityIds(['avail_none'])).toEqual([]);
+    expect(await repo.listByAvailabilityIds([])).toEqual([]);
   });
 });

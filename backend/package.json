@@ -2,7 +2,7 @@
   "name": "scheduling-backend",
   "version": "0.1.0",
   "private": true,
-  "description": "Node.js / Express REST API for the Appointment and Class Scheduling System (openapi.yaml v0.3.0)",
+  "description": "Node.js / Express REST API for the Appointment and Class Scheduling System (openapi.yaml v0.4.0)",
   "main": "src/server.js",
   "engines": {
     "node": ">=22.9"

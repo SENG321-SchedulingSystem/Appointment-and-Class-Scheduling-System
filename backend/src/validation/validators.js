@@ -1,6 +1,6 @@
 'use strict';
 
-// Small request validators for the openapi.yaml v0.3.0 schemas.
+// Small request validators for the openapi.yaml v0.4.0 schemas.
 // Each returns a list of problems; an empty list means the input is valid.
 
 const { ROLES } = require('../middleware/auth');
@@ -80,6 +80,17 @@ function validateNewAvailability(body) {
   return errors;
 }
 
+// Optional `from` / `to` query bounds shared by the list endpoints.
+function validateDateRange(query) {
+  const errors = [];
+  for (const field of ['from', 'to']) {
+    if (query[field] !== undefined && !isValidIsoDateTime(query[field])) {
+      errors.push(`${field} must be a valid ISO-8601 date-time string.`);
+    }
+  }
+  return errors;
+}
+
 function validateAvailabilityQuery(query = {}) {
   if (!isObject(query)) return ['Query parameters must be an object.'];
   const errors = [];
@@ -88,17 +99,14 @@ function validateAvailabilityQuery(query = {}) {
       errors.push('instructorId is not a valid id.');
     }
   }
-  if (query.from !== undefined) {
-    if (!isNonEmptyString(query.from) || !isValidIsoDateTime(query.from)) {
-      errors.push('from must be a valid ISO-8601 date-time string.');
-    }
-  }
-  if (query.to !== undefined) {
-    if (!isNonEmptyString(query.to) || !isValidIsoDateTime(query.to)) {
-      errors.push('to must be a valid ISO-8601 date-time string.');
-    }
-  }
+  errors.push(...validateDateRange(query));
   return errors;
+}
+
+// GET /appointments (US-06): only the optional from / to bounds.
+function validateAppointmentQuery(query = {}) {
+  if (!isObject(query)) return ['Query parameters must be an object.'];
+  return validateDateRange(query);
 }
 
 function validateSlotId(id) {
@@ -129,6 +137,7 @@ module.exports = {
   validateAssignment,
   validateNewAvailability,
   validateAvailabilityQuery,
+  validateAppointmentQuery,
   validateSlotId,
   validateNewAppointment,
 };

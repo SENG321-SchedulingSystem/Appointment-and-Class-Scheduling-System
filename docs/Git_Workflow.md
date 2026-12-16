@@ -24,6 +24,7 @@ Direct pushes and force pushes (`git push --force`) to `main` and `develop` are 
    * `ci.yml`: Runs the backend Jest test suite (with 50% coverage threshold) and frontend ESLint + Vite production build.
    * `docker-verify.yml`: Verifies Docker image builds and container startup configuration.
    * `sonarcloud.yml`: Runs SonarQube Cloud static code analysis (SAST & code quality) with backend Jest LCOV coverage reporting.
+   * `e2e.yml`: Runs the Playwright end-to-end browser test suite (`e2e/`) against the isolated Docker Compose stack (Firestore Emulator, seeded backend, and frontend).
 4. **Language & Contract Alignment:** All repository documentation, commit messages, and PR descriptions must be written in English and remain synchronized with `openapi.yaml` (`v0.4.0`) and **ADR-02 (Node.js 22 LTS)**.
 
 ## 3. Commit Message Convention

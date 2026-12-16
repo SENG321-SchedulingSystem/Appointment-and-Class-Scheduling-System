@@ -4,6 +4,7 @@ import { ApiError } from '../api/client'
 import { ROLE_HOME, useAuth } from '../auth/AuthContext'
 import { ErrorBox, Field } from '../components/FormControls'
 import { CalendarIcon } from '../components/Icons'
+import { isValidEmail } from '../utils/email'
 
 // Screen 1 - Login (Figma 1a, 1b, 1c). POST /auth/login through client.js.
 export default function LoginPage() {
@@ -22,7 +23,7 @@ export default function LoginPage() {
   function validate() {
     const errors = {}
     if (!email.trim()) errors.email = 'Email is required'
-    else if (!/^\S+@\S+\.\S+$/.test(email.trim())) errors.email = 'Enter a valid email address'
+    else if (!isValidEmail(email.trim())) errors.email = 'Enter a valid email address'
     if (!password) errors.password = 'Password is required'
     return errors
   }

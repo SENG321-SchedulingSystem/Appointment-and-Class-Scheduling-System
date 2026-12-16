@@ -2,7 +2,14 @@
 // The base URL comes from VITE_API_BASE_URL, so switching between the Prism
 // mock and the real backend needs no code changes.
 
-export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000').replace(/\/+$/, '')
+// Drops trailing "/" in linear time (a /\/+$/ regex can backtrack).
+function stripTrailingSlashes(value) {
+  let end = value.length
+  while (end > 0 && value[end - 1] === '/') end -= 1
+  return value.slice(0, end)
+}
+
+export const API_BASE_URL = stripTrailingSlashes(import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000')
 
 // Thrown for every non-2xx answer. Screens should branch on `status` and
 // `code` (e.g. 409 / EMAIL_ALREADY_EXISTS), never on the `detail` text.

@@ -15,6 +15,12 @@ function createMemoryAssignmentRepository() {
       const a = assignments.get(studentId);
       return a ? { studentId, instructorId: a.instructorId } : null;
     },
+    async list() {
+      return [...assignments.values()].map(({ studentId, instructorId }) => ({ studentId, instructorId }));
+    },
+    async listByInstructorId(instructorId) {
+      return (await this.list()).filter((a) => a.instructorId === instructorId);
+    },
   };
 }
 

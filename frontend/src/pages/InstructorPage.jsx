@@ -383,7 +383,7 @@ export default function InstructorPage() {
         setBannerError('Could not delete slot, please try again')
       } else if (err.status === 409) {
         setBannerError('This slot has already been booked and cannot be deleted')
-        refreshSlots()
+        void refreshSlots()
       } else if (err.status === 404) {
         setBannerError('This slot no longer exists')
         setSlots((prev) => prev.filter((item) => item.id !== slot.id))

@@ -1,0 +1,90 @@
+=== SPRINT 4 DOCKER COMPOSE STARTUP, RECOVERY & IDEMPOTENCY EVIDENCE ===
+Timestamp (UTC): 2026-12-16T16:56:57Z
+Git Commit: 588fb59
+
+=== PHASE 1: CLEAN STARTUP, HEALTH & INITIAL SEED ===
+--- docker compose ps -a ---
+NAME                                                          IMAGE                                                       COMMAND                  SERVICE             CREATED          STATUS                      PORTS
+appointment-and-class-scheduling-system-backend-1             scheduling-backend:local                                    "docker-entrypoint.s..."   backend             10 minutes ago   Up 10 minutes (healthy)     0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+appointment-and-class-scheduling-system-backend-seed-1        scheduling-backend:local                                    "docker-entrypoint.s..."   backend-seed        10 minutes ago   Exited (0) 10 minutes ago   
+appointment-and-class-scheduling-system-firebase-emulator-1   appointment-and-class-scheduling-system-firebase-emulator   "docker-entrypoint.s..."   firebase-emulator   10 minutes ago   Up 10 minutes (healthy)     0.0.0.0:4000->4000/tcp, [::]:4000->4000/tcp, 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+appointment-and-class-scheduling-system-frontend-1            appointment-and-class-scheduling-system-frontend            "/docker-entrypoint...."   frontend            10 minutes ago   Up 10 minutes (healthy)     0.0.0.0:5173->5173/tcp, [::]:5173->5173/tcp
+
+--- curl.exe -sS -i http://localhost:3000/health/ready ---
+HTTP/1.1 200 OK
+Vary: Origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 42
+ETag: W/"2a-NREQahexp7xGasVgcFIytLooCgw"
+Date: Wed, 16 Dec 2026 16:56:57 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"ready","firestore":"reachable"}
+
+--- curl.exe -sS -i http://localhost:5173/healthz ---
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Wed, 16 Dec 2026 16:56:57 GMT
+Content-Type: application/octet-stream
+Content-Length: 3
+Connection: keep-alive
+Content-Type: text/plain
+
+ok
+
+--- docker compose logs --no-color backend-seed ---
+backend-seed-1  | created ADMIN      admin@example.com
+backend-seed-1  | created INSTRUCTOR instructor@example.com
+backend-seed-1  | created STUDENT    student@example.com
+
+=== PHASE 2: FAULT INJECTION (BACKEND STOPPED) ===
+Timestamp (UTC): 2026-12-16T16:59:13Z
+--- docker compose ps -a ---
+NAME                                                          SERVICE             STATUS                              PORTS
+appointment-and-class-scheduling-system-backend-1             backend             Exited (0) Less than a second ago   
+appointment-and-class-scheduling-system-backend-seed-1        backend-seed        Exited (0) 12 minutes ago           
+appointment-and-class-scheduling-system-firebase-emulator-1   firebase-emulator   Up 13 minutes (healthy)             0.0.0.0:4000->4000/tcp, [::]:4000->4000/tcp, 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+appointment-and-class-scheduling-system-frontend-1            frontend            Up 12 minutes (healthy)             0.0.0.0:5173->5173/tcp, [::]:5173->5173/tcp
+
+--- curl.exe -sS -i http://localhost:3000/health/ready (expected failure) ---
+curl: (7) Failed to connect to localhost:3000 after 1 ms: Could not connect to server
+
+=== PHASE 3: BACKEND RECOVERY & ZERO-DATA-LOSS VERIFICATION ===
+Timestamp (UTC): 2026-12-16T17:03:42Z
+--- docker compose ps -a ---
+NAME                                                          SERVICE             STATUS                     PORTS
+appointment-and-class-scheduling-system-backend-1             backend             Up 6 seconds (healthy)     0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+appointment-and-class-scheduling-system-backend-seed-1        backend-seed        Exited (0) 9 seconds ago   
+appointment-and-class-scheduling-system-firebase-emulator-1   firebase-emulator   Up 17 minutes (healthy)    0.0.0.0:4000->4000/tcp, [::]:4000->4000/tcp, 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+appointment-and-class-scheduling-system-frontend-1            frontend            Up 17 minutes (healthy)    0.0.0.0:5173->5173/tcp, [::]:5173->5173/tcp
+
+--- curl.exe -sS -i http://localhost:3000/health/ready ---
+HTTP/1.1 200 OK
+Vary: Origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 42
+ETag: W/"2a-NREQahexp7xGasVgcFIytLooCgw"
+Date: Wed, 16 Dec 2026 17:03:42 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"ready","firestore":"reachable"}
+
+--- Persisted STUDENT users after recovery (GET /users?role=STUDENT) ---
+- Demo Student <student@example.com> [STUDENT]
+- Recovery Test <recovery@example.com> [STUDENT]
+
+=== PHASE 4: IDEMPOTENT RE-SEED & CLEAN TEARDOWN ===
+Timestamp (UTC): 2026-12-16T17:06:21Z
+--- docker compose run --rm backend-seed ---
+Container appointment-and-class-scheduling-system-firebase-emulator-1 Running 
+ 
+ Container appointment-and-class-scheduling-system-firebase-emulator-1 Waiting 
+ Container appointment-and-class-scheduling-system-firebase-emulator-1 Healthy 
+ Container appointment-and-class-scheduling-system-backend-seed-run-bdf88db605e1 Creating 
+ Container appointment-and-class-scheduling-system-backend-seed-run-bdf88db605e1 Created 
+exists  ADMIN      admin@example.com
+exists  INSTRUCTOR instructor@example.com
+exists  STUDENT    student@example.com
+Exit Code: 0

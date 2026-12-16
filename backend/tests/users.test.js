@@ -87,6 +87,10 @@ describe('POST /auth/login', () => {
     ['missing email', { password: 'password123' }],
     ['missing password', { email: 'eren@example.com' }],
     ['malformed email', { email: 'not-an-email', password: 'password123' }],
+    ['email with two @', { email: 'eren@x@example.com', password: 'password123' }],
+    ['email with inner space', { email: 'eren @example.com', password: 'password123' }],
+    ['email without local part', { email: '@example.com', password: 'password123' }],
+    ['email domain without inner dot', { email: 'eren@.com', password: 'password123' }],
     ['non-string password', { email: 'eren@example.com', password: 12345678 }],
     ['array body', [1, 2]],
   ])('400 for %s', async (_label, body) => {

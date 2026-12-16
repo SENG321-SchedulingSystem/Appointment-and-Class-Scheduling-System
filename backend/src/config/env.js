@@ -8,10 +8,17 @@ const DEV_JWT_SECRET = 'dev-only-insecure-secret-change-me';
 // the deployed frontend URL must be listed in CORS_ORIGINS.
 const DEV_CORS_ORIGINS = 'http://localhost:5173,http://127.0.0.1:5173';
 
+// Linear-time equivalent of .replace(/\/+$/, '') (avoids regex backtracking).
+function stripTrailingSlashes(value) {
+  let end = value.length;
+  while (end > 0 && value[end - 1] === '/') end -= 1;
+  return value.slice(0, end);
+}
+
 function parseOrigins(value) {
   return value
     .split(',')
-    .map((o) => o.trim().replace(/\/+$/, ''))
+    .map((o) => stripTrailingSlashes(o.trim()))
     .filter(Boolean);
 }
 

@@ -6,7 +6,13 @@
 const { ROLES } = require('../middleware/auth');
 
 // Pragmatic email check: one "@", no spaces, a dot in the domain part.
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Same result as /^[^\s@]+@[^\s@]+\.[^\s@]+$/ but linear-time (no backtracking).
+function isEmail(value) {
+  if (/\s/.test(value)) return false;
+  const at = value.indexOf('@');
+  if (at < 1 || at !== value.lastIndexOf('@')) return false;
+  return value.slice(at + 2, -1).includes('.');
+}
 const PASSWORD_MIN_LENGTH = 8; // SRS FR-03
 
 // Firestore document ids: the generated ones are 20 alphanumerics; the contract
@@ -34,7 +40,7 @@ function validateLogin(body) {
   if (!isObject(body)) return ['Request body must be a JSON object.'];
   const errors = [];
   if (!isNonEmptyString(body.email)) errors.push('email is required.');
-  else if (!EMAIL_RE.test(body.email.trim())) errors.push('email must be a valid email address.');
+  else if (!isEmail(body.email.trim())) errors.push('email must be a valid email address.');
   if (!isNonEmptyString(body.password)) errors.push('password is required.');
   return errors;
 }
@@ -44,7 +50,7 @@ function validateNewUser(body) {
   const errors = [];
   if (!isNonEmptyString(body.name)) errors.push('name is required.');
   if (!isNonEmptyString(body.email)) errors.push('email is required.');
-  else if (!EMAIL_RE.test(body.email.trim())) errors.push('email must be a valid email address.');
+  else if (!isEmail(body.email.trim())) errors.push('email must be a valid email address.');
   if (typeof body.password !== 'string' || body.password.length === 0) errors.push('password is required.');
   else if (body.password.length < PASSWORD_MIN_LENGTH) {
     errors.push(`password must be at least ${PASSWORD_MIN_LENGTH} characters.`);

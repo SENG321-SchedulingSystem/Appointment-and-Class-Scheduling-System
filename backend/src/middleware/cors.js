@@ -13,17 +13,20 @@ const MAX_AGE_SECONDS = '600';
 
 function cors(allowedOrigins = config.corsOrigins) {
   const allowAll = allowedOrigins.includes('*');
-  const allowed = new Set(allowedOrigins);
+  // The header value is taken from this configured list, never echoed from
+  // the request, so a crafted Origin can't end up in the response.
+  const allowed = new Map(allowedOrigins.map((o) => [o, o]));
 
   return (req, res, next) => {
     const origin = req.get('Origin');
     res.vary('Origin');
 
-    if (!origin || !(allowAll || allowed.has(origin))) {
+    const allowOrigin = allowAll ? '*' : allowed.get(origin);
+    if (!origin || !allowOrigin) {
       return next();
     }
 
-    res.set('Access-Control-Allow-Origin', allowAll ? '*' : origin);
+    res.set('Access-Control-Allow-Origin', allowOrigin);
 
     if (req.method === 'OPTIONS' && req.get('Access-Control-Request-Method')) {
       res.set({

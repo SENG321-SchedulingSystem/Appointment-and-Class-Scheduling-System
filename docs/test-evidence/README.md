@@ -1,4 +1,4 @@
-# Sprint 3 Test Evidence
+# Test Evidence (Sprint 3 & Sprint 4)
 
 This folder holds the raw evidence behind the measurements in [`docs/Test_Report.md`](../Test_Report.md). Everything here was produced on a **local** setup (Firestore emulator, backend, frontend on the developer's machine). No live system or real user data was used.
 
@@ -9,7 +9,8 @@ This folder holds the raw evidence behind the measurements in [`docs/Test_Report
 | [`qa_measure.mjs`](qa_measure.mjs) | The script that measured QM-01, QM-03 and NFR-C2 | NFR-P1, NFR-C1, NFR-C2 |
 | [`qa_results.md`](qa_results.md) | Output of one complete run of the script (run `mxb39i8l`, 2026-12-06 00:13 UTC) | NFR-P1, NFR-C1, NFR-C2 |
 | [`check_nonexistent_instructor.mjs`](check_nonexistent_instructor.mjs) | Manual check for issue #133: `GET /availability` with a nonexistent instructor id returns 403 for students and instructors (output: `screenshots/check-nonexistent-instructor-output.png`) | Section 3.1 |
-| [`screenshots/`](screenshots/) | axe DevTools scans and Lighthouse runs (see below) | NFR-U1 / QM-07 |
+| [`screenshots/`](screenshots/) | axe DevTools scans, Lighthouse runs, and Docker recovery captures (see below) | NFR-U1 / QM-07, Deployment |
+| [`docker-recovery-log.txt`](docker-recovery-log.txt) | Raw UTF-8 terminal log of the 4-phase Docker Compose startup, fault injection, zero-data-loss recovery, and idempotent re-seed run (commit `588fb59`, `2026-12-16` UTC) | Deployment Architecture §6 |
 
 ## How the script was run
 
@@ -114,3 +115,18 @@ After the merge of PR #140 the same check was repeated on `develop` at commit `9
 Run on 2026-12-06 against the local backend with the script above. Both checks passed: the student request returned `403 INSTRUCTOR_NOT_ASSIGNED` and the instructor request returned `403 FORBIDDEN`.
 
 ![Terminal output of check_nonexistent_instructor.mjs: both checks passed with HTTP 403](screenshots/check-nonexistent-instructor-output.png)
+
+## Sprint 4 Docker Compose Recovery & Idempotent Seed Evidence
+
+Run on `2026-12-16` UTC against `develop` at commit `588fb59` using Docker Engine `29.10.2` and Docker Compose `v5.8.1`. The complete four-phase CLI transcript (clean startup + health probes, backend fault injection, recovery + persisted `Recovery Test <recovery@example.com>` API check, and idempotent `docker compose run --rm backend-seed` exiting with code `0`) is recorded in [`docker-recovery-log.txt`](docker-recovery-log.txt).
+
+| Screenshot | Phase | Verified Result |
+| :--- | :--- | :--- |
+| `docker-fault-ui-error.png` | Phase 2 (`docker compose stop backend`) | Admin Pairings page displays `Cannot reach the server, please try again` without crashing |
+| `docker-recovery-zero-dataloss.png` | Phase 3 (`docker compose start backend` + reload) | Pre-fault student `Recovery Test (recovery@example.com)` remains selectable in the Admin Pairings list (zero data loss) |
+
+### Docker Recovery Screenshots
+
+![Admin Pairings page gracefully showing Cannot reach the server, please try again while backend is stopped](screenshots/docker-fault-ui-error.png)
+
+![Admin Pairings page after backend restart showing persisted Recovery Test student with zero data loss](screenshots/docker-recovery-zero-dataloss.png)

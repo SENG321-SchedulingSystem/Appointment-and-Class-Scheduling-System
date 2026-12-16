@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ApiError, api } from '../../api/client'
 import { useAuth } from '../../auth/AuthContext'
 import { ErrorBox, Field, PrimaryButton, SelectField, SuccessBox } from '../../components/FormControls'
+import { isValidEmail } from '../../utils/email'
 
 const EMPTY_FORM = { name: '', email: '', password: '', role: 'STUDENT' }
 const PASSWORD_MIN_LENGTH = 8 // same rule as the backend (SRS FR-03)
@@ -22,7 +23,7 @@ export default function CreateUserPage() {
     const errors = {}
     if (!form.name.trim()) errors.name = 'Full name is required'
     if (!form.email.trim()) errors.email = 'Email is required'
-    else if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) errors.email = 'Enter a valid email address'
+    else if (!isValidEmail(form.email.trim())) errors.email = 'Enter a valid email address'
     if (!form.password) errors.password = 'Password is required'
     else if (form.password.length < PASSWORD_MIN_LENGTH)
       errors.password = `Password must be at least ${PASSWORD_MIN_LENGTH} characters`

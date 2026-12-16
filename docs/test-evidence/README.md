@@ -73,7 +73,7 @@ Run on 2026-12-06 with Lighthouse in Chrome DevTools: Navigation mode, Desktop, 
 | `lighthouse-admin-users-score.png` | `/admin/users` | 100 |
 | `lighthouse-admin-pairings-score.png` | `/admin/pairings` | 100 |
 
-The Student and Instructor pages also list "Document does not have a main landmark" under Best Practices; it is not part of the accessibility score. At 1280 px the page does contain a rendered `<main>` element (checked in the console), so the reason for this message at desktop width is not known.
+The Student and Instructor pages also listed "Document does not have a main landmark" in the "Best practices" group of the Accessibility category. This was the defect of issue #134 (no `<main>` in the mobile layout, fixed in PR #140); the cause is explained in the Sprint 4 section below and in `docs/Test_Report.md`, section 7.
 
 ![Lighthouse accessibility score 100 for the login page](screenshots/lighthouse-login-score.png)
 
@@ -84,6 +84,24 @@ The Student and Instructor pages also list "Document does not have a main landma
 ![Lighthouse accessibility score 100 for the admin users page](screenshots/lighthouse-admin-users-score.png)
 
 ![Lighthouse accessibility score 100 for the admin pairings page](screenshots/lighthouse-admin-pairings-score.png)
+
+### Sprint 4: 360 px runs and root cause of the "main landmark" finding (#195)
+
+Run on 2026-12-16, local setup (Firestore emulator, backend, frontend on `http://localhost:5173`), code of `develop` after PR #140. Lighthouse in Chrome DevTools: Navigation mode, Accessibility and Best Practices categories, "Clear storage" off. The 360 px runs used the Chrome device toolbar set to 360 x 800 and Lighthouse device "Mobile". The pages were empty (no slots, no appointments).
+
+| Screenshot | Page | Accessibility | Best Practices |
+| :--- | :--- | :--- | :--- |
+| `lighthouse-360-student.png` | `/student` at 360 px | 100 | 100 |
+| `lighthouse-360-instructor.png` | `/instructor` at 360 px | 100 | 100 |
+| `lighthouse-student-old-code-landmark-fail.png` | `/student`, Desktop, with `StudentPage.jsx` of `bd02c3d` put back temporarily | 98 | 100 |
+
+The last row is a root-cause experiment: it reproduces the Sprint 3 finding with the old page code (audit "Document does not have a main landmark" fails, failing element `html`). The change was made only in the working directory and was reverted; it is not part of the repository.
+
+![Lighthouse at 360 px, student page: Accessibility 100, Best Practices 100](screenshots/lighthouse-360-student.png)
+
+![Lighthouse at 360 px, instructor page: Accessibility 100, Best Practices 100](screenshots/lighthouse-360-instructor.png)
+
+![Lighthouse with the old student page code: "Document does not have a main landmark" fails](screenshots/lighthouse-student-old-code-landmark-fail.png)
 
 ### Earlier Snapshot runs
 

@@ -1,5 +1,5 @@
 # Backend API container (Architecture.md ADR-02).
-FROM node:22-alpine
+FROM public.ecr.aws/docker/library/node:22-alpine
 
 ENV NODE_ENV=production
 WORKDIR /app

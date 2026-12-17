@@ -230,13 +230,13 @@ The product backlog is organized into two primary architectural epics covering t
 
 ---
 
-### US-06: Role-Based Appointment Visibility (`GET /appointments`) — `Ready (Sprint 4)`
+### US-06: Role-Based Appointment Visibility (`GET /appointments`) — `In Progress (Sprint 4)`
 - **User Story:** As a **Student** or **Instructor**, I want to view my scheduled appointments with participant details so that students can track their booked lessons ("My Appointments") and instructors can identify which student booked each slot.
 - **Mapped SRS & Endpoint:** `FR-01`, `FR-02`, `FR-07`, `FR-08` (`GET /appointments`)
 
 #### Sub-Tasks
-- [ ] **Task 6.1:** Define `GET /appointments` schema and role-based response payloads in `openapi.yaml` (`v0.4.0`) (Owner: Eren `@erenokt3`).
-- [ ] **Task 6.2:** Implement read-only `GET /appointments` for `STUDENT` (own appointments with instructor metadata) and `INSTRUCTOR` (booked slots with student metadata) with automated unit and integration tests (Owner: Furkan `@furkancelebi06`).
+- [x] **Task 6.1:** Define `GET /appointments` schema and role-based response payloads in `openapi.yaml` (`v0.4.0`) (Owner: Eren `@erenokt3`, PR `#171`).
+- [x] **Task 6.2:** Implement read-only `GET /appointments` for `STUDENT` (own appointments with instructor metadata) and `INSTRUCTOR` (booked slots with student metadata) with automated unit and integration tests (Owner: Furkan `@furkancelebi06`, PR `#180`).
 - [ ] **Task 6.3:** Integrate "My Appointments" list and own-booked slot calendar indicator in Screen 4 (`StudentPage.jsx`), and display student details on `BOOKED` slots in Screen 3 (`InstructorPage.jsx`) (Owner: Miraç `@mburakesenturk`).
 - [ ] **Task 6.4:** Cover `GET /appointments` flows in Playwright E2E tests (Owner: Merve) and final UAT sign-off (Owner: Miraç `@mburakesenturk`).
 
@@ -266,13 +266,13 @@ The product backlog is organized into two primary architectural epics covering t
 
 ---
 
-### US-07: Role-Based Assignment Listing (`GET /assignments`) — `Ready (Sprint 4)`
+### US-07: Role-Based Assignment Listing (`GET /assignments`) — `In Progress (Sprint 4)`
 - **User Story:** As an **Instructor** or **Admin**, I want to view existing student-instructor assignments so that instructors can see their assigned students ("My Students") and administrators can review active pairings.
 - **Mapped SRS & Endpoint:** `FR-01`, `FR-02`, `FR-04` (`GET /assignments`)
 
 #### Sub-Tasks
-- [ ] **Task 7.1:** Define `GET /assignments` contract for `INSTRUCTOR` and `ADMIN` roles in `openapi.yaml` (`v0.4.0`) (Owner: Eren `@erenokt3`).
-- [ ] **Task 7.2:** Implement read-only `GET /assignments` endpoint and automated Jest/integration tests (Owner: Furkan `@furkancelebi06`).
+- [x] **Task 7.1:** Define `GET /assignments` contract for `INSTRUCTOR` and `ADMIN` roles in `openapi.yaml` (`v0.4.0`) (Owner: Eren `@erenokt3`, PR `#171`).
+- [x] **Task 7.2:** Implement read-only `GET /assignments` endpoint and automated Jest/integration tests (Owner: Furkan `@furkancelebi06`, PR `#180`).
 - [ ] **Task 7.3:** Add the "My Students" assigned-student list to Screen 3 (`InstructorPage.jsx`) (Owner: Miraç `@mburakesenturk`).
 - [ ] **Task 7.4:** Cover `GET /assignments` in Playwright E2E tests (Owner: Merve) and final UAT verification (Owner: Miraç `@mburakesenturk`).
 

@@ -467,7 +467,6 @@ Notes for the release decision. Some items below are closed or completed and som
 - The end-to-end tests run at 1280 px only. The mobile layout is checked by axe and Lighthouse, not by Playwright.
 - The Lighthouse runs of Sprint 4 were made on the local development server with empty pages, and no screenshots of them were saved (section 9.1). The SEO and Agentic Browsing findings come from the development server and were not checked on the deployed site.
 - QM-06, QM-08 and QM-09 were measured again on 2026-12-19 (section 9.3). QM-08 is 0 by the branch rules (the GitHub search lists 2 pull requests because of non-required Docker Hub failures) and QM-09 is 0.
-- The `QA_Strategy.md` traceability table does not contain US-06 and US-07 (section 3.1).
 
 ---
 

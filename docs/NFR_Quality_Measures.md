@@ -2,7 +2,7 @@
 
 **Project:** Appointment and Class Scheduling System
 **Role Owner:** Merve Öksüz (QA & Test Automation Engineer)
-**API Contract Reference:** `openapi.yaml` (v0.3.0)
+**API Contract Reference:** `openapi.yaml` (v0.4.0)
 **Related Documents:** [`QA_Strategy.md`](QA_Strategy.md), [`Architecture.md`](Architecture.md), [`product-backlog.md`](product-backlog.md), [`SRS.md`](SRS.md), [`UI_UX_Specification.md`](UI_UX_Specification.md)
 
 This document defines the non-functional requirements (NFRs) of the system and the measurable quality measures used to verify them. Every requirement has an ID, a target value and a verification method, so that it can be tested objectively. Targets were agreed in the Sprint 2 team plan; verification is automated in Sprint 3, when the implementation is available.

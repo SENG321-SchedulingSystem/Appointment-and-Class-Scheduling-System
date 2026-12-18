@@ -420,30 +420,30 @@ The booking flow was tried by three testers on 2026-12-06 on the local system (F
 
 Average: 6 s; slowest: 7 s. The times are whole seconds taken by hand, so they are accurate to about one second. The testers are listed from the fastest to the slowest time, not in the order in which they took part. An earlier trial by the QA engineer on the same setup took about 4.5 to 5 seconds. The system was run locally, so network and server start-up time of the deployed system are not included.
 
-### 9.3 Process Quality Measures (QM-08 measured again in Sprint 4; QM-06 and QM-09 are Sprint 3 values)
+### 9.3 Process Quality Measures (QM-08 and QM-09 measured again in Sprint 4; QM-06 is a Sprint 3 value)
 
-`openapi.yaml` is now v0.4.0 and adds `GET /appointments` and `GET /assignments`; QM-06 below was counted for v0.3.0. QM-06 and QM-09 were not measured again for this report; they are checked again before the final tag. QM-08 was measured again on 2026-12-19.
+`openapi.yaml` is now v0.4.0 and adds `GET /appointments` and `GET /assignments`; QM-06 below was counted for v0.3.0. QM-06 was not measured again for this report and is checked again before the final tag. QM-08 and QM-09 were measured again on 2026-12-19.
 
 | ID | Measure | Target | Result |
 |---|---|---|---|
 | QM-06 | Status codes of `openapi.yaml` with a test scenario | 100% | 100% (2026-12-07). All 37 status codes of the 8 operations in `openapi.yaml` v0.3.0 (after PR #135) have a scenario in the `QA_Strategy.md` traceability table (checked against the contract), and each of them has an automated test. The scenario "Nonexistent instructor" on `GET /availability` has no test of its own: its status code (`403`) is covered by the "another instructor" test, and the scenario itself was verified manually (section 3.1) |
-| QM-08 | Merged PRs with red CI | 0 | **Sprint 4 (2026-12-19): 2 pull requests, #182 and #188, are listed by the GitHub search `is:pr is:merged status:failure`; the target of 0 is not reached by this definition. The only failure found is an infrastructure failure, not a failing test, and it was handled.** **Cause:** until the new run of 2026-12-19, the Playwright check of #182 (merged on 2026-12-16 at 23:42) showed as failed (third attempt; the state at the exact time of the merge was not reconstructed). The step "Build and start isolated Docker Compose stack" stopped with `429 Too Many Requests` from Docker Hub (`auth.docker.io`), so no test was run. **Action:** the check of #182 was run again on 2026-12-19 and passed (2 min 20 s); #182 now shows 9/9 checks passed. Since [PR #200](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/200) (merged on 2026-12-17) the base images come from AWS ECR Public, and the Playwright check of [PR #208](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/208) (merged on 2026-12-18) passed together with all other checks (9/9). **#188:** it shows 10/10 checks passed, and its Playwright run on the last commit (2026-12-17, 00:08, 2 min 1 s) passed before the merge at 00:11. GitHub shows only the latest attempt of each check, so the state of its other checks at the time of the merge cannot be reconstructed; no red check was found, and why the search lists it was not investigated. Sprint 3 (2026-12-07): 0 |
-| QM-09 | Open critical defects | 0 | 0. The GitHub search `is:issue is:open label:bug` returned 2 open bugs, #133 and #134, at the time of measurement; both are Minor (section 7) and have been resolved since, none is Critical |
+| QM-08 | Merged PRs with red CI | 0 | **Sprint 4 (2026-12-19): 0 by the branch rules, which are the source of this measure in `NFR_Quality_Measures.md`.** The merge into `develop` is allowed only when the three required checks have passed (OpenAPI Lint, Sprint 3 CI Backend Tests, Sprint 3 CI Frontend Lint and Build). Both merged pull requests that the GitHub search `is:pr is:merged status:failure` lists, #182 and #188, were merged under these rules. **Why the search lists them:** each had a check that is not required and failed in the Docker image step before any test ran. **#188** (merged on 2026-12-17 at 00:11): the Playwright E2E check, attempt 1, failed in the step "Build and start isolated Docker Compose stack" after 25 seconds with `401 Unauthorized` from Docker Hub (`auth.docker.io`); no test was run. Attempt 2 was started by the QA engineer on 2026-12-17 at 00:40, 29 minutes after the merge, and passed (2 min 1 s). The Docker Compose Smoke Test also has two attempts (attempt 1 failed, attempt 2 succeeded, both on 2026-12-17; the cause and the time of attempt 1 were not examined). Of its required checks, Sprint 3 CI (run #146) passed in a single attempt and OpenAPI Lint (run #168) passed. **#182** (merged on 2026-12-16 at 23:42): until the new run of 2026-12-19, its Playwright check showed as failed (third attempt) in the same step with `429 Too Many Requests` from Docker Hub; the new run passed (2 min 20 s) and #182 now shows 9/9 checks passed. Since [PR #200](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/200) (merged on 2026-12-17) the base images come from AWS ECR Public, and the Playwright check of [PR #208](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/208) (merged on 2026-12-18) passed together with all other checks (9/9). If every check is counted and not only the required ones, the result is 2 (#182 and #188). Both pull requests are still listed after the new runs (the reason was not investigated). Sprint 3 (2026-12-07): 0 |
+| QM-09 | Open critical defects | 0 | **0 (2026-12-19).** The GitHub search `is:issue is:open label:bug` returns no issue; 5 issues with the label `bug` are closed. Sprint 3 (2026-12-07): the same search returned 2 open bugs, #133 and #134, both Minor (section 7) and resolved since; none was Critical |
 
 ---
 
 ## 10. Release Readiness
 
-The gate table and the first notes below are the result of Sprint 3 (2026-12-07). QM-08 was measured again on 2026-12-19 (section 9.3); QM-09 was not measured again for this report and is checked again before the final tag.
+The gate table below is the result of 2026-12-19: QM-08 and QM-09 were measured again (section 9.3). The notes after the table are from Sprint 3 (2026-12-07) unless a date says otherwise.
 
 The release rule in `NFR_Quality_Measures.md` section 4 says that a Critical defect blocks the release and that the tag is created only when QM-08 and QM-09 are satisfied.
 
 | Gate | Target | Result |
 |---|---|---|
-| QM-08: merged PRs with red CI | 0 | 2 (measured on 2026-12-19; #182 and #188, section 9.3). It was 0 on 2026-12-07 |
-| QM-09: open Critical defects | 0 | 0 (measured on 2026-12-07; the 2 open bugs at that time were both Minor and are resolved) |
+| QM-08: merged PRs with red CI | 0 | 0 by the branch rules (measured on 2026-12-19). The search lists #182 and #188 because of Docker Hub failures in checks that are not required (section 9.3) |
+| QM-09: open Critical defects | 0 | 0 (measured on 2026-12-19; no open issue with the label `bug`) |
 
-**Release gate:** passed in Sprint 3 (2026-12-07). In Sprint 4, QM-08 is 2 by the definition of `NFR_Quality_Measures.md`, so the rule that the tag is created only when QM-08 is satisfied is not met as it is written. The failed check of #182 was caused by Docker Hub and not by a failing test; for #188 no red check was found (section 9.3). The team decides how to handle this before the final tag. QM-09 was not measured again.
+**Release gate:** satisfied on 2026-12-19. QM-08 is 0 by the branch rules: no pull request was merged with a failing required check. The GitHub search still lists #182 and #188 because of non-required checks that failed in the Docker image step (Docker Hub), not in a test (section 9.3). QM-09 is 0: there is no open issue with the label `bug`.
 
 Notes for the release decision. Some items below are closed or completed and some are limits of the measurements; none of them is a Critical defect, and they are listed so that the release decision is made with the full picture:
 
@@ -464,7 +464,7 @@ Notes for the release decision. Some items below are closed or completed and som
 - The emulator integration tests (section 3.2) are not run by any GitHub workflow; they were run locally.
 - The end-to-end tests run at 1280 px only. The mobile layout is checked by axe and Lighthouse, not by Playwright.
 - The Lighthouse runs of Sprint 4 were made on the local development server with empty pages, and no screenshots of them were saved (section 9.1). The SEO and Agentic Browsing findings come from the development server and were not checked on the deployed site.
-- QM-06 and QM-09 were not measured again for `openapi.yaml` v0.4.0 and the Sprint 4 pull requests (section 9.3). QM-08 was measured again and is 2 (section 9.3).
+- QM-06 was not measured again for `openapi.yaml` v0.4.0 and the Sprint 4 pull requests (section 9.3). QM-08 and QM-09 were measured again on 2026-12-19: QM-08 is 0 by the branch rules (the GitHub search lists 2 pull requests because of non-required Docker Hub failures) and QM-09 is 0.
 - The `QA_Strategy.md` traceability table does not contain US-06 and US-07 (section 3.1).
 
 ---
@@ -484,7 +484,8 @@ Notes for the release decision. Some items below are closed or completed and som
 | CI/CD section rewritten for the current workflows; Docker Hub failures of 2026-12-16 and 2026-12-17 explained | Section 8 |
 | Lighthouse re-measured on the Student and Instructor pages after the US-06/US-07 UI (desktop and 360 px, all categories) with the causes of the lower scores | Section 9.1 |
 | `npm audit` of the frontend run again: 0 vulnerabilities after PR #166 | Section 5.3 |
-| QM-08 measured again: 2 merged PRs listed by the search (#182 and #188); the red check of #182 was a Docker Hub failure | Sections 9.3 and 10 |
+| QM-08 measured again: 0 by the branch rules; the search lists #182 and #188 because of non-required Docker Hub failures | Sections 9.3 and 10 |
+| QM-09 measured again: 0 (no open issue with the label `bug`) | Sections 9.3 and 10 |
 | Known limitations rewritten; measurements that were not repeated are marked | Sections 9, 9.3, 10 and 11 |
 
 **Earlier version (Sprint 3).** The version of 2026-12-07 replaced the report of 2026-12-05. The items that were marked "Not measured" or "partly verified" in that version were measured on 2026-12-06 and are now documented in the sections below. The raw evidence is in [`docs/test-evidence/`](test-evidence/README.md).

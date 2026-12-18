@@ -64,6 +64,18 @@ function listSlots(request, token) {
   return request.get(`${API_URL}/availability`, { headers: authHeaders(token) });
 }
 
+// US-06. Pass no token to check the 401 answer. Returns the raw response.
+function listAppointments(request, token, query = '') {
+  return request.get(`${API_URL}/appointments${query}`, {
+    headers: token ? authHeaders(token) : {},
+  });
+}
+
+// US-07. Pass no token to check the 401 answer. Returns the raw response.
+function listAssignments(request, token) {
+  return request.get(`${API_URL}/assignments`, { headers: token ? authHeaders(token) : {} });
+}
+
 module.exports = {
   API_URL,
   ADMIN,
@@ -75,4 +87,6 @@ module.exports = {
   addSlot,
   bookSlot,
   listSlots,
+  listAppointments,
+  listAssignments,
 };

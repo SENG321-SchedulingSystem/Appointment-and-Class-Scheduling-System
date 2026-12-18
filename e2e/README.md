@@ -11,6 +11,7 @@ check the main user flows from the outside.
 | `tests/01-login.spec.js` | Login for admin, instructor and student; wrong password; empty fields; protected pages |
 | `tests/02-admin-users-and-pairing.spec.js` | Admin creates users (including the duplicate-email 409); student without instructor; pairing a student with an instructor |
 | `tests/03-slots-and-booking.spec.js` | Instructor adds slots (valid, past, wrong order, overlap); student books a slot; booking conflict (409) in the browser and in the API |
+| `tests/04-appointments-and-students.spec.js` | US-06: "My Appointments" for the student, the booking student's name on the instructor's calendar, `GET /appointments` for each role. US-07: "My Students" for the instructor, `GET /assignments` for each role |
 
 Each test creates its own users with unique e-mail addresses, so the suite can
 be run again on the same database without cleaning it.
@@ -54,5 +55,6 @@ variables (or CI secrets) when the tests run against a deployed system.
 - The tests use the desktop layout (1280 x 800 px).
 - Booking, pairing and slot creation use the backend API for the set-up steps
   and the browser for the step under test.
-- The tests for `GET /appointments` and `GET /assignments` will be added after
-  the openapi.yaml v0.4.0 contract is merged.
+- Both layouts of the Student and Instructor pages are in the page at the same
+  time (one is hidden). The tests use role and label selectors, which only find
+  the visible layout at 1280 px.

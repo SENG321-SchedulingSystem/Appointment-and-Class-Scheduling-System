@@ -319,7 +319,7 @@ export default function InstructorPage() {
     if (!instructorId) return
     let cancelled = false
 
-    Promise.allSettled([
+    void Promise.allSettled([
       callApi((token) => api.listAvailability(token, { instructorId })),
       callApi((token) => api.listAppointments(token)),
       callApi((token) => api.listAssignments(token)),
@@ -382,7 +382,7 @@ export default function InstructorPage() {
 
   function handleLogout() {
     logout()
-    navigate('/login', { replace: true })
+    void navigate('/login', { replace: true })
   }
 
   function handleSelectMobileDate(nextKey) {

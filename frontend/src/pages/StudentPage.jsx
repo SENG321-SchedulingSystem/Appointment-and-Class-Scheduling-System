@@ -395,7 +395,7 @@ export default function StudentPage() {
   useEffect(() => {
     let cancelled = false;
 
-    Promise.allSettled([
+    void Promise.allSettled([
       callApi((token) => api.listAvailability(token)),
       callApi((token) => api.listAppointments(token)),
     ])
@@ -620,7 +620,7 @@ export default function StudentPage() {
 
   function handleLogout() {
     logout();
-    navigate('/login', { replace: true });
+    void navigate('/login', { replace: true });
   }
 
   function handlePrevWeek() {

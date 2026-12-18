@@ -512,10 +512,18 @@ export default function StudentPage() {
     [appointments],
   );
 
-  const assignedInstructorName = useMemo(
-    () => appointments.find((appt) => appt.instructorName)?.instructorName || '',
-    [appointments],
-  );
+  const assignedInstructorName = useMemo(() => {
+    const currentInstructorId = slots.find(
+      (slot) => slot.instructorId,
+    )?.instructorId;
+    if (!currentInstructorId) return '';
+    return (
+      appointments.find(
+        (appt) =>
+          appt.instructorId === currentInstructorId && appt.instructorName,
+      )?.instructorName || ''
+    );
+  }, [slots, appointments]);
 
   const selectedSlot = useMemo(
     () => slots.find((slot) => slot.id === selectedSlotId) || null,

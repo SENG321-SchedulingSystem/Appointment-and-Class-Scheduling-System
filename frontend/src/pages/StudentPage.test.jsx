@@ -188,6 +188,70 @@ describe('StudentPage: loading, US-06 My Appointments, and booked calendar indic
     expect(await within(desktop).findByText('Something went wrong, please try again')).toBeTruthy();
     expect(await within(desktop).findByText('Cannot reach the server, please try again')).toBeTruthy();
   });
+
+  it('hides the assigned instructor name when existing appointments belong to a previous instructor', async () => {
+    mockStudentApi({
+      slots: [
+        {
+          ...SAMPLE_SLOTS[0],
+          instructorId: 'inst-new',
+        },
+      ],
+      appointments: [
+        {
+          ...SAMPLE_APPOINTMENTS[0],
+          instructorId: 'inst-old',
+          instructorName: 'Old Instructor',
+        },
+      ],
+    });
+    const { desktop } = renderStudent();
+
+    await within(desktop).findByRole('button', {
+      name: /Select slot .*10:00 to 11:00/,
+    });
+
+    const instructorCard = within(desktop)
+      .getByText('Your assigned instructor')
+      .closest('section');
+    expect(within(instructorCard).queryByText('Old Instructor')).toBeNull();
+  });
+
+  it('shows the instructor name matching the current slots instructorId instead of an older appointment', async () => {
+    mockStudentApi({
+      slots: [
+        {
+          ...SAMPLE_SLOTS[0],
+          instructorId: 'inst-new',
+        },
+      ],
+      appointments: [
+        {
+          ...SAMPLE_APPOINTMENTS[0],
+          id: 'appt-old',
+          instructorId: 'inst-old',
+          instructorName: 'Old Instructor',
+        },
+        {
+          ...SAMPLE_APPOINTMENTS[0],
+          id: 'appt-new',
+          instructorId: 'inst-new',
+          instructorName: 'New Instructor',
+        },
+      ],
+    });
+    const { desktop } = renderStudent();
+
+    await within(desktop).findByRole('button', {
+      name: /Select slot .*10:00 to 11:00/,
+    });
+
+    const instructorCard = within(desktop)
+      .getByText('Your assigned instructor')
+      .closest('section');
+    expect(within(instructorCard).getByText('New Instructor')).toBeTruthy();
+    expect(within(instructorCard).queryByText('Old Instructor')).toBeNull();
+  });
 });
 
 describe('StudentPage: selecting and booking appointments', () => {

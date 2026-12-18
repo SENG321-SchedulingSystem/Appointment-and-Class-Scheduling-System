@@ -1,13 +1,13 @@
-# Sprint 3 Test Report
+# Sprint 4 Test Report
 
 **Project:** Appointment and Class Scheduling System
 **Role Owner:** Merve Öksüz (QA & Test Automation Engineer)
-**Report Date:** 2026-12-07
-**Tested Version:** `develop` branch at commit `bd02c3d`. The backend and frontend code is identical to commit `e69a5bc`; the commits after it changed only documentation, `openapi.yaml` and `CONTRIBUTIONS.md`. The frontend fix of [PR #140](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/140) (issue #134) is not part of this commit; it was checked on its own branch (section 9.1).
-**API Contract Reference:** `openapi.yaml` (v0.3.0)
+**Report Date:** 2026-12-19
+**Tested Version:** `develop` branch at commit `6ee4f4c` (merge of [PR #208](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/208)), which includes the US-06 and US-07 screens of [PR #206](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/206). Measurements that were taken in Sprint 3 and not repeated (sections 6.1, 6.2, 9.2 and parts of 9) keep their Sprint 3 date and their Sprint 3 commit (`bd02c3d`, backend and frontend code identical to `e69a5bc`).
+**API Contract Reference:** `openapi.yaml` (v0.4.0)
 **Related Documents:** [`QA_Strategy.md`](QA_Strategy.md), [`NFR_Quality_Measures.md`](NFR_Quality_Measures.md), [`Architecture.md`](Architecture.md), [`test-evidence/`](test-evidence/README.md)
 
-This report documents the automated test results, code coverage, CI results and the verification status of the non-functional requirements for Sprint 3. Raw evidence (measurement script, its output and screenshots) is in [`docs/test-evidence/`](test-evidence/README.md). Items that were not measured are marked as **Not measured**; no result is reported for them.
+This report documents the automated test results (backend unit tests, emulator integration tests, frontend unit tests and end-to-end tests), code coverage, CI results and the verification status of the non-functional requirements for Sprint 4 (final submission). It extends the Sprint 3 report: a measurement that was not repeated in Sprint 4 is marked with its original date. Raw evidence (measurement script, its output and screenshots) is in [`docs/test-evidence/`](test-evidence/README.md). Items that were not measured are marked as **Not measured**; no result is reported for them.
 
 ---
 
@@ -15,19 +15,23 @@ This report documents the automated test results, code coverage, CI results and 
 
 | Area | Result |
 |---|---|
-| Backend Jest test suites | 13 passed, 13 total |
-| Backend Jest tests | 157 passed, 157 total (0 failed) |
-| Backend coverage (statements / branches / functions / lines) | 93.83% / 88.44% / 92.52% / 94.18% |
-| Coverage threshold (all four metrics) | 50%, enforced by Jest and by CI |
+| Backend Jest test suites | 15 passed, 15 total |
+| Backend Jest tests | 195 passed, 195 total (0 failed) |
+| Backend coverage (statements / branches / functions / lines) | 94.69% / 88.23% / 94.4% / 94.93% |
+| Coverage threshold of the backend (all four metrics) | 50%, enforced by Jest and by CI |
+| Emulator integration tests (Jest, Firestore Emulator) | 3 suites, 38 tests passed (local run; no GitHub workflow runs them, section 3.2) |
+| Frontend unit tests (Vitest) | 10 test files, 111 tests passed (0 failed) |
+| Frontend coverage (statements / branches / functions / lines) | 90.94% / 83.45% / 94% / 92.15% (section 5.1) |
+| End-to-end tests (Playwright) | 38 tests in 4 spec files passed locally; the Playwright E2E check passed on PR #208 (section 5.2) |
+| CI on PR #208 | 9 of 9 checks passed, including the three required checks and the Playwright E2E check (section 8) |
 | Frontend lint and build | Passed in CI |
-| CI run on `develop` (`bd02c3d`) | Success, both jobs green |
-| Scenario traceability (`QA_Strategy.md`) | 47 of 47 scenarios verified: 46 by an automated test, 1 by a manual check (see section 3.1) |
-| Response time (NFR-P1 / QM-01) | p95 = 63.9 ms over 450 requests; every endpoint below 200 ms (local emulator, section 6.1) |
-| Concurrency (NFR-C1 / QM-03, NFR-C2) | 100 of 100 rounds with exactly one booking, 0 double bookings, no data inconsistencies (section 6.2) |
-| Accessibility (NFR-U1 / QM-07) | axe: 0 issues on all 5 screens; Lighthouse accessibility score 98 to 100 on all 5 screens at 1280 px (section 9.1) |
-| Responsive design (NFR-U2) | No horizontal overflow at 360, 768 and 1280 px on the required screens |
-| Booking time (NFR-P2 / QM-02) | 3 testers, 5 s, 6 s and 7 s (average 6 s); target below 15 s met (section 9.2) |
-| Defects | 3 found in Sprint 3 (1 Major, 2 Minor), all resolved; see section 7 |
+| Scenario traceability (`QA_Strategy.md`) | 47 of 47 scenarios of US-01 to US-05 verified: 46 by an automated test, 1 by a manual check (section 3.1). US-06 and US-07 are covered by automated tests but are not part of that table |
+| Response time (NFR-P1 / QM-01) | Local emulator (Sprint 3): p95 = 63.9 ms over 450 requests. Deployed system (Sprint 4): warm medians of 60 to 132 ms, except login with 551 ms; first request 14.8 s (section 6.3) |
+| Concurrency (NFR-C1 / QM-03, NFR-C2) | 100 of 100 rounds with exactly one booking, 0 double bookings (Sprint 3, section 6.2) |
+| Accessibility (NFR-U1 / QM-07) | axe: 0 issues on all 5 screens (Sprint 3). Lighthouse accessibility score 100 on the Student and Instructor pages at desktop width and at 360 px after the US-06/US-07 UI (section 9.1) |
+| Responsive design (NFR-U2) | No horizontal overflow at 360, 768 and 1280 px on the required screens (Sprint 3) |
+| Booking time (NFR-P2 / QM-02) | 3 testers, 5 s, 6 s and 7 s (average 6 s); target below 15 s met (Sprint 3, section 9.2) |
+| Defects | 3 found in Sprint 3 (1 Major, 2 Minor), all resolved; the Sprint 4 test runs found no new defect (section 7) |
 
 ---
 
@@ -35,11 +39,14 @@ This report documents the automated test results, code coverage, CI results and 
 
 | Item | Value |
 |---|---|
-| Local run | Windows, Node.js v22.23.5, npm 10.9.9 |
-| Local measurements (sections 6 and 9) | Backend with the Firestore Emulator (`npm run emulator`, `npm run seed`, `npm start`), frontend with `npm run dev`, Chrome; no live system and no real user data |
+| Local run | Windows, Node.js v22.23.5, npm 10.9.9. all Sprint 4 runs of this report were made on 2026-12-18 |
+| Local measurements (sections 5.2, 6 and 9) | Backend with the Firestore Emulator, frontend with `npm run dev`, Chrome; no real user data. Java 21 is installed on the test computer, so the Firestore Emulator was started with `firebase-tools@14.27.0` (the newest `firebase-tools` requires Java 25); the repository was not changed for this |
+| Deployed system (section 6.3) | Frontend on Vercel and backend on Render, measured read-only from the tester's own computer |
 | CI run | GitHub Actions, `ubuntu-latest`, Node.js 22 |
-| Test framework | Jest (`^30.5.2`) with Supertest (`^7.3.2`) |
-| Data layer in Jest tests | In-memory repository stand-ins in `backend/tests/helpers/`, so the suite runs without Firebase or the emulator |
+| Test framework (backend) | Jest (`^30.5.2`) with Supertest (`^7.3.2`) |
+| Test framework (frontend unit tests) | Vitest 5.1.2 (coverage provider v8) |
+| Test framework (end-to-end) | Playwright (`@playwright/test` `^1.63`), Chromium, viewport 1280 x 800, one worker |
+| Data layer in Jest unit tests | In-memory repository stand-ins in `backend/tests/helpers/`, so the suite runs without Firebase or the emulator |
 | Install command | `npm ci` in `backend/` |
 | Test command | `npm test` in `backend/` (runs `jest` with coverage) |
 
@@ -47,7 +54,7 @@ This report documents the automated test results, code coverage, CI results and 
 
 ## 3. Backend Unit and Integration Tests (Jest)
 
-The backend suite has 13 test files. All 157 tests passed in the local run on `develop` at `bd02c3d` (2026-12-06, about 5.1 seconds) and in CI.
+The backend unit suite has 15 test files. All 195 tests passed in the local run on `develop` at `6ee4f4c` (2026-12-18, about 5.8 seconds); the backend job of the CI workflow passed on PR #208. Sprint 3 had 13 test files and 157 tests; the two new files cover US-06 and US-07.
 
 | Test file | Area covered |
 |---|---|
@@ -59,6 +66,8 @@ The backend suite has 13 test files. All 157 tests passed in the local run on `d
 | `availability.test.js` | Instructor availability: `POST`, `GET` and `DELETE /availability` (US-03) |
 | `studentAvailability.test.js` | Student view of the assigned instructor's availability (US-04) |
 | `appointments.test.js` | `POST /appointments`, including concurrent booking (US-05) |
+| `listAppointments.test.js` | `GET /appointments` (US-06): `200` for each role, `400 VALIDATION_ERROR` for an invalid filter, `401` and `403` |
+| `listAssignments.test.js` | `GET /assignments` (US-07): `200` for each role, `401` and `403` |
 | `userRepository.test.js`, `assignmentRepository.test.js`, `availabilityRepository.test.js`, `appointmentRepository.test.js` | Repository layer |
 | `seed.test.js` | Seed script |
 
@@ -96,62 +105,140 @@ No Jest test sends an id that does not exist; the existing test "403 INSTRUCTOR_
 
 All 47 scenarios are therefore verified: 46 automatically and 1 manually.
 
+The table of `QA_Strategy.md` covers US-01 to US-05 and was not extended to US-06 and US-07. These two stories are covered by `listAppointments.test.js`, `listAssignments.test.js`, the emulator integration tests (section 3.2), the Vitest tests of the Student and Instructor pages (section 5.1) and the end-to-end tests (section 5.2); they are not counted in the 47 scenarios.
+
+### 3.2 Emulator integration tests
+
+The unit tests above use in-memory repositories. The integration tests in `backend/tests/integration/` start the real Express application against the Firestore Emulator, so they also check the database transaction and the Firestore queries. They are run with `npm run test:integration` in `backend/` (the emulator must be running and `FIRESTORE_EMULATOR_HOST` and `FIREBASE_PROJECT_ID` must be set). The setup file refuses to run against anything that is not a local `demo-` project.
+
+| Test file | Area covered |
+|---|---|
+| `bookingFlow.int.test.js` | Booking flow of the administrator, the instructor and the student |
+| `concurrentBooking.int.test.js` | Concurrent booking of one slot |
+| `listRbac.int.test.js` | Role-based results of `GET /appointments` and `GET /assignments` (US-06, US-07), including a student who is re-assigned to another instructor |
+
+Result of the local run on 2026-12-18: 3 test suites passed and 38 tests passed, in 14.4 seconds. Jest prints "Force exiting Jest" at the end; this is intended, because the configuration sets `forceExit` so that an open Firestore connection cannot keep the process alive. No GitHub workflow runs these tests, so this result comes from the local run only.
+
 ---
 
 ## 4. Code Coverage
 
-Jest is configured in `backend/package.json` (`collectCoverage: true`). Coverage is collected from `src/**/*.js`, so untested source files also count. `src/server.js` is excluded because it only starts the HTTP server (entry point). The global threshold is 50% for statements, branches, functions and lines; `npm test` fails if any value drops below it.
+The values in this section are from the local run of `npm test` in `backend/` on 2026-12-18. Jest is configured in `backend/package.json` (`collectCoverage: true`). Coverage is collected from `src/**/*.js`, so untested source files also count. `src/server.js` is excluded because it only starts the HTTP server (entry point). The global threshold is 50% for statements, branches, functions and lines; `npm test` fails if any value drops below it.
 
 ### 4.1 Overall result
 
 | Metric | Result | Threshold |
 |---|---|---|
-| Statements | 93.83% | 50% |
-| Branches | 88.44% | 50% |
-| Functions | 92.52% | 50% |
-| Lines | 94.18% | 50% |
+| Statements | 94.69% | 50% |
+| Branches | 88.23% | 50% |
+| Functions | 94.4% | 50% |
+| Lines | 94.93% | 50% |
 
 ### 4.2 Result by module
 
 | Module | Statements | Branches | Functions | Lines |
 |---|---|---|---|---|
 | `src/app.js` | 100% | 60% | 100% | 100% |
-| `src/config` (directory total) | 48.57% | 73.33% | 40% | 50% |
+| `src/config` (directory total) | 53.84% | 75% | 45.45% | 54.05% |
 | `src/config/collections.js` | 100% | 100% | 100% | 100% |
 | `src/config/env.js` | 100% | 100% | 100% | 100% |
 | `src/config/firebase.js` | 21.73% | 11.11% | 14.28% | 22.72% |
 | `src/errors/ApiError.js` | 94.44% | 66.66% | 87.5% | 94.11% |
-| `src/middleware` (directory total) | 92.15% | 88.23% | 100% | 93.87% |
+| `src/middleware` (directory total) | 92.45% | 87.5% | 100% | 94% |
 | `src/middleware/auth.js` | 95.65% | 93.33% | 100% | 100% |
 | `src/middleware/cors.js` | 100% | 100% | 100% | 100% |
 | `src/middleware/errorHandler.js` | 72.72% | 50% | 100% | 72.72% |
 | `src/repositories` (directory total) | 100% | 88.23% | 100% | 100% |
-| `src/routes` (directory total) | 92.72% | 100% | 91.66% | 92.59% |
+| `src/routes` (directory total) | 93.22% | 100% | 92.85% | 93.1% |
 | `src/routes/api.routes.js` | 100% | 100% | 100% | 100% |
 | `src/routes/health.routes.js` | 66.66% | 100% | 50% | 66.66% |
-| `src/services` (directory total) | 99.09% | 92.45% | 100% | 98.98% |
-| `src/validation/validators.js` | 96.7% | 95.23% | 100% | 100% |
+| `src/services` (directory total) | 99.36% | 91.35% | 100% | 99.27% |
+| `src/validation/validators.js` | 96.96% | 94.11% | 100% | 100% |
 
 ### 4.3 Observations
 
-- `src/config/firebase.js` has the lowest coverage (21.73% statements). It creates the connection to Firestore, and the suite uses in-memory repositories instead of a real connection. This file lowers the `src/config` directory total below 50%, but the global threshold is still met.
+- `src/config/firebase.js` has the lowest coverage (21.73% statements). It creates the connection to Firestore, and the suite uses in-memory repositories instead of a real connection. This file lowers the function coverage of the `src/config` directory below 50% (45.45%), but the global threshold is still met.
 - `src/routes/health.routes.js` and `src/middleware/errorHandler.js` have partly uncovered lines. Small additional tests could raise them; they are not needed to meet the threshold.
 
 ---
 
 ## 5. Frontend
 
-The frontend has no unit tests in Sprint 3. It is checked in CI with ESLint (`npm run lint`) and a production build (`npm run build`); both steps passed in the CI run in section 8. Frontend code is not part of the 50% coverage threshold, which applies to the backend.
+In Sprint 3 the frontend had no unit tests and was checked only by lint and build. In Sprint 4 it has Vitest unit tests (section 5.1) and Playwright end-to-end tests (section 5.2). Lint (`npm run lint`) and the production build (`npm run build`) still run in the CI workflow "Sprint 3 CI - Backend Tests & Frontend Build" and passed on PR #208.
 
-`npm audit` in `frontend/` (2026-12-06) reports 2 advisories: 1 critical in `cross-spawn` (command injection on Windows) and 1 low in `minimatch` (cache-key bypass). Both packages are development-only dependencies (marked `dev` in `package-lock.json`, pulled in by the lint and build tooling) and are not part of the production bundle, which contains only `react`, `react-dom`, `react-router-dom` and `tailwindcss`. `npm audit fix` is available but was not run, because it would change `package-lock.json`; the update is left to the team (section 11).
+### 5.1 Frontend unit tests (Vitest)
+
+The unit tests use Vitest with React Testing Library. They run with `npm run test:coverage` in `frontend/`. Local run of 2026-12-18 on `develop` at `6ee4f4c`: 10 test files and 111 tests passed, in 3.4 seconds.
+
+| Test file | Tests |
+|---|---|
+| `src/api/client.test.js` | 28 |
+| `src/auth/AuthContext.test.jsx` | 3 |
+| `src/auth/AuthProvider.test.jsx` | 10 |
+| `src/components/ProtectedRoute.test.jsx` | 5 |
+| `src/components/FormControls.test.jsx` | 11 |
+| `src/pages/LoginPage.test.jsx` | 12 |
+| `src/pages/StudentPage.test.jsx` | 14 |
+| `src/pages/InstructorPage.test.jsx` | 11 |
+| `src/pages/admin/CreateUserPage.test.jsx` | 8 |
+| `src/pages/admin/AssignStudentPage.test.jsx` | 9 |
+| **Total** | **111** |
+
+Coverage (V8):
+
+| Area | Statements | Branches | Functions | Lines |
+|---|---|---|---|---|
+| All files | 90.94% | 83.45% | 94% | 92.15% |
+| `src/api` | 100% | 100% | 100% | 100% |
+| `src/auth` | 100% | 100% | 100% | 100% |
+| `src/components` | 61.11% | 85.18% | 65% | 57.57% |
+| `src/pages` | 91.68% | 83.3% | 96.31% | 92.5% |
+| `src/pages/admin` | 90.9% | 76.84% | 100% | 96.73% |
+| `src/utils` | 85.71% | 87.5% | 100% | 100% |
+
+The files without any coverage are `src/App.jsx`, `src/components/AdminLayout.jsx` and `src/components/PageLayout.jsx` (0%); `src/components/Icons.jsx` has 66.66% of its lines covered. At the first measurement of this suite (PR #188, 8 test files and 86 tests) the line coverage was about 29%; the Student and Instructor page tests that came with PR #206 (25 tests) raised it to 92.15%. The tests of PR #206 include a regression test for the assigned-instructor name on the Student page. The frontend has no coverage threshold in Vitest. The frontend tests and their coverage report run in the workflow "SonarQube Cloud Analysis" (`npm run test:coverage`), which sends the report to SonarQube Cloud; the workflow "Sprint 3 CI" does not run them.
+
+### 5.2 End-to-end tests (Playwright)
+
+The end-to-end tests are in `e2e/tests/`. They drive the real frontend in Chromium (viewport 1280 x 800) against the running backend and the Firestore Emulator. The test files create their own users through the API, with e-mail addresses that are unique for each run; the administrator account of the seed data is the only account that must exist. Details of the folder are in [`e2e/README.md`](../e2e/README.md).
+
+| Spec file | Area | Tests |
+|---|---|---|
+| `01-login.spec.js` | Login for the three roles, wrong password, empty fields, protected pages, role guard | 7 |
+| `02-admin-users-and-pairing.spec.js` | Admin creates users, duplicate e-mail, short password, pairing, "not assigned" message | 6 |
+| `03-slots-and-booking.spec.js` | Instructor adds slots (valid and invalid), student books, `409 SLOT_UNAVAILABLE` | 7 |
+| `04-appointments-and-students.spec.js` | US-06 and US-07: see below | 18 |
+| **Total** | | **38** |
+
+The 18 tests of `04-appointments-and-students.spec.js` (added in PR #208, issue #207, Tasks 6.4 and 7.4):
+
+- **US-06 on the screens (4 tests):** "My Appointments" is empty for a student without a booking; a booked appointment is listed with the instructor name and marked in the calendar; a student does not see the appointment of another student; a booked slot on the instructor calendar shows the name of the student who booked it.
+- **US-07 on the screens (3 tests):** "My Students" is empty for an instructor without students; it lists every assigned student with name and e-mail; a student who is moved to another instructor leaves the old list.
+- **`GET /appointments` (7 tests):** own appointments of a student with instructor details in chronological order; booked slots of an instructor with the student details; an empty list for a student without a booking; the `from` and `to` filters; `400 VALIDATION_ERROR` for an invalid date; `403 FORBIDDEN` for an administrator; `401` without a token.
+- **`GET /assignments` (4 tests):** an instructor gets only own students; an administrator gets the pairings of all instructors; `403 FORBIDDEN` for a student; `401` without a token.
+
+Results:
+
+| Run | Result |
+|---|---|
+| Local run of the code of PR #208, 2026-12-18 | 38 of 38 passed, 25.1 seconds (the 18 new tests alone: 18 passed, 37.0 seconds) |
+| CI, check "Playwright E2E Tests / Playwright E2E Suite (Node.js 22)" on PR #208 | Passed. The workflow builds the Docker Compose stack and runs the whole suite (`e2e.yml`) |
+
+Limits: the tests run at 1280 px width only, so the mobile layout (below 1024 px) is checked by axe and Lighthouse (section 9.1) but not by the end-to-end tests. The Student and Instructor pages render both layouts in the page source; the tests use role and label selectors, which find only the visible layout.
+
+### 5.3 Dependency audit
+
+`npm audit` in `frontend/` was run on 2026-12-19 (00:38, local time) on the branch of this report, whose frontend files are the same as on `develop` at `6ee4f4c`. It reports "found 0 vulnerabilities". This includes the Vitest packages that Sprint 4 added as development dependencies.
+
+In Sprint 3 (2026-12-06) the same command reported 2 advisories in development-only packages: 1 critical in `cross-spawn` (command injection on Windows) and 1 low in `minimatch` (cache-key bypass). They were fixed in [PR #166](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/166) (issue #165, merged on 2026-12-12) with `npm audit fix`, which changed only `frontend/package-lock.json`. The audit was run for `frontend/` only; the backend was not audited in Sprint 4.
 
 ---
 
 ## 6. Performance and Concurrency Measurements (NFR-P1, NFR-C1, NFR-C2)
 
-These measurements were taken on 2026-12-06 with the script [`qa_measure.mjs`](test-evidence/qa_measure.mjs) against the local backend with the Firestore Emulator, as `NFR_Quality_Measures.md` section 5 describes ("performance targets are measured locally with the Firebase Emulator"). The full output is in [`qa_results.md`](test-evidence/qa_results.md) (run `mxb39i8l`). The numbers describe the application logic and the emulator on one developer machine; latency of the deployed system (network, Render cold start) was not measured.
+These measurements were taken on 2026-12-06 with the script [`qa_measure.mjs`](test-evidence/qa_measure.mjs) against the local backend with the Firestore Emulator, as `NFR_Quality_Measures.md` section 5 describes ("performance targets are measured locally with the Firebase Emulator"). The full output is in [`qa_results.md`](test-evidence/qa_results.md) (run `mxb39i8l`). The numbers describe the application logic and the emulator on one developer machine; latency of the deployed system (network, Render cold start) was not measured in Sprint 3 and is reported in section 6.3.
 
-### 6.1 Response time (NFR-P1 / QM-01, limit: p95 below 200 ms)
+### 6.1 Response time (NFR-P1 / QM-01, limit: p95 below 200 ms), local emulator, Sprint 3
 
 Each endpoint was called 50 times in sequence; for `POST /appointments` there is also a run of 10 parallel requests repeated 5 times.
 
@@ -169,7 +256,7 @@ Each endpoint was called 50 times in sequence; for `POST /appointments` there is
 
 All 450 requests together: p95 = 63.9 ms, 100% of the requests below 200 ms.
 
-### 6.2 Concurrency and atomicity (NFR-C1 / QM-03, NFR-C2)
+### 6.2 Concurrency and atomicity (NFR-C1 / QM-03, NFR-C2), Sprint 3
 
 | Check | Method | Result |
 |---|---|---|
@@ -180,7 +267,25 @@ All 450 requests together: p95 = 63.9 ms, 100% of the requests below 200 ms.
 | Atomic booking in the code | Code inspection: `appointmentRepository.js` uses a Firestore `runTransaction` that reads the slot and the assignment, writes the appointment and updates the slot status in the same transaction | Implemented as specified in ADR-03 |
 | 10 concurrent bookings on the emulator (3 rounds) | Manual check by Furkan Çelebi during the review of PR #102 | One `201` and nine `409` in each round (taken from his Sprint 3 profile in `CONTRIBUTIONS.md`; not repeated for this report) |
 
-The emulator held 50 more slot and appointment pairs than the script creates (250 instead of 200); they come from earlier, aborted runs and are consistent as well. The Jest tests use in-memory repositories, so they verify the service logic and the HTTP responses; the 100-round run is the check against the database transaction.
+The emulator integration test `concurrentBooking.int.test.js` (section 3.2) passed in the Sprint 4 run as well. The emulator held 50 more slot and appointment pairs than the script creates (250 instead of 200); they come from earlier, aborted runs and are consistent as well. The Jest tests use in-memory repositories, so they verify the service logic and the HTTP responses; the 100-round run is the check against the database transaction.
+
+### 6.3 Deployed system (Sprint 4)
+
+The script [`live_measure.mjs`](test-evidence/live_measure.mjs) measured the deployed system on 2026-12-16 (17:52 UTC) from the tester's own computer and internet connection; the output is in [`live_results.md`](test-evidence/live_results.md). It sends 30 sequential requests per endpoint with a pause of 150 ms and only reads data (GET requests and one login, nothing was created or changed). Frontend: `https://seng321-scheduling.vercel.app`. Backend: `https://appointment-and-class-scheduling-system.onrender.com`.
+
+The first request of the run, `GET /health` on the backend, took 14,828 ms with HTTP 200. The backend is on the free Render tier, so this is most likely the start-up time of an idle service; the script cannot tell this for certain.
+
+| Request | Got expected status | Median (ms) | p95 (ms) | Max (ms) |
+|---|---|---|---|---|
+| Frontend `GET /` (Vercel, static page) | 30/30 | 62 | 237 | 774 |
+| Frontend `GET /login` (Vercel, SPA route) | 30/30 | 60 | 77 | 238 |
+| API `GET /health` | 30/30 | 90 | 157 | 623 |
+| API `GET /health/ready` (includes a Firestore read) | 30/30 | 105 | 212 | 274 |
+| API `POST /auth/login` | 30/30 | 551 | 740 | 811 |
+| API `GET /users` (admin) | 30/30 | 111 | 142 | 211 |
+| API `GET /assignments` (admin) | 30/30 | 132 | 251 | 313 |
+
+NFR-P1 (95% of the API requests below 200 ms) was defined and measured for the local setup, so these numbers are not directly comparable: on the deployed system the time also contains the internet path from the tester's computer. Three API requests have a p95 of 200 ms or more: `GET /health/ready` (212 ms), `POST /auth/login` (740 ms; its median of 551 ms is also much higher than the 63.3 ms measured locally in Sprint 3, and the cause was not investigated) and `GET /assignments` (251 ms). One computer, one connection and one point in time were measured, so the numbers show the order of magnitude and not a guarantee.
 
 ---
 
@@ -196,22 +301,26 @@ Severity follows `NFR_Quality_Measures.md` section 4: Critical, Major or Minor.
 
 Resolved observation (Sprint 4, [#195](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/195)): in Sprint 3 Lighthouse reported "Document does not have a main landmark" for the Student and Instructor pages, although the console showed one rendered `<main>` at 1280 px and axe reported 0 issues. This is the same defect as #134. In the tested commit `bd02c3d` only the desktop layout had a `<main>` element; the mobile layout (shown below 1024 px) had none. The desktop layout is hidden (`hidden ... lg:flex`) below 1024 px, so a page rendered in the mobile layout has no visible `<main>`. The failing element Lighthouse names is `html`, and the thumbnail in the Lighthouse report shows the narrow (mobile) layout, so Lighthouse most likely rendered the page below 1024 px. Lighthouse's own viewport width was not measured directly. Evidence (2026-12-16, local setup): with `StudentPage.jsx` of `bd02c3d` put back temporarily, Lighthouse (Navigation, Desktop) gave Accessibility 98 and the audit failed (`lighthouse-student-old-code-landmark-fail.png`); on the current code of `develop` (after PR #140) the same page gives 100 and "Document has a main landmark" passes (section 9.1). The temporary change was reverted and not committed. The audit is listed in the "Best practices" group of the Accessibility category, and the Accessibility score is 98 with it failing and 100 with it passing, so it did lower the score (the Sprint 3 wording "does not reduce the score" was not correct). The Instructor page was not put through the old-code experiment; it has the same two-layout structure and the same Sprint 3 result.
 
-The test run documented in this report produced no failing tests.
+The Sprint 3 test run produced no failing tests. The Sprint 4 runs (backend unit tests, emulator integration tests, frontend unit tests and end-to-end tests, all on 2026-12-18) produced no failing tests and no new defect either.
 
 ---
 
 ## 8. CI/CD Results
 
-The workflow `.github/workflows/ci.yml` ("Sprint 3 CI - Backend Tests & Frontend Build") runs on every push and pull request to `develop` and `main`.
+The repository has these GitHub Actions workflows:
 
-| Job | Steps | Result |
-|---|---|---|
-| Backend Tests & Coverage (Node.js 22) | `npm ci`, `npm test -- --ci` (Jest with the 50% coverage threshold) | Success |
-| Frontend Lint & Build (Node.js 22) | `npm ci`, `npm run lint`, `npm run build` | Success |
+| Workflow | What it runs |
+|---|---|
+| "Sprint 3 CI - Backend Tests & Frontend Build" (`ci.yml`) | Backend: `npm ci`, `npm test -- --ci` (Jest with the 50% coverage threshold). Frontend: `npm ci`, `npm run lint`, `npm run build` |
+| "Playwright E2E Tests" (`e2e.yml`) | Builds and starts the Docker Compose stack, then runs the Playwright suite of `e2e/` (38 tests) |
+| "SonarQube Cloud Analysis" (`sonarcloud.yml`) | Backend tests and frontend Vitest tests with coverage reports, then the SonarQube Cloud scan |
+| "OpenAPI Lint Check", "Documentation & YAML CI Validation", "Docker Compose Smoke Test" | Contract lint, Markdown and YAML checks, and the full-stack start on a clean runner |
 
-- **CI run on `develop` (commit `bd02c3d`):** [Sprint 3 CI run #59](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/actions/runs/47641685998) (triggered by the merge of PR #135 on 2026-12-06)
-- Both jobs show a GitHub warning that Node.js 20 is deprecated for some GitHub-provided actions. This is not a test failure.
-- Further workflows in the repository: OpenAPI Lint Check, Documentation & YAML CI Validation and Docker Compose Smoke Test.
+- **CI on PR #208 (2026-12-18):** 9 of 9 checks passed, including the required checks (OpenAPI Lint Check and the backend and frontend jobs of "Sprint 3 CI"), the "Playwright E2E Suite (Node.js 22)" check and the SonarCloud quality gate.
+- **Not run in CI:** the emulator integration tests (section 3.2). Vitest runs only inside the SonarQube Cloud workflow, not in "Sprint 3 CI".
+- **Infrastructure failures (2026-12-16 and 2026-12-17):** on several pull requests the "Docker Compose Smoke Test" and "Playwright E2E Tests" checks failed after about 10 to 45 seconds with an error from Docker Hub (`401 Unauthorized`, "failed to fetch oauth token" from `auth.docker.io`). The failure happened while the images were pulled, before any test ran, and re-running the failed jobs gave green results. [PR #200](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/200) later switched the base images to AWS ECR Public (`public.ecr.aws`). These failures are not test failures and are not counted as defects. On 2026-12-16 a `429 Too Many Requests` error from the same service stopped the Playwright check of [PR #182](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/182) in the same way; the check of that PR showed as failed until it was run again on 2026-12-19 (section 9.3).
+- **Sprint 3:** the CI run on `develop` (commit `bd02c3d`) was [Sprint 3 CI run #59](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/actions/runs/47641685998) (triggered by the merge of PR #135 on 2026-12-06); both jobs were green.
+- The jobs of "Sprint 3 CI" show a GitHub warning that Node.js 20 is deprecated for some GitHub-provided actions. This is not a test failure.
 
 ---
 
@@ -219,7 +328,7 @@ The workflow `.github/workflows/ci.yml` ("Sprint 3 CI - Backend Tests & Frontend
 
 | ID | Target | Status | Evidence |
 |---|---|---|---|
-| NFR-P1 / QM-01 | p95 response time under 200 ms | Verified (local emulator) | p95 = 63.9 ms over 450 requests, slowest endpoint p95 = 72.0 ms (`POST /auth/login`); section 6.1. Deployed system not measured |
+| NFR-P1 / QM-01 | p95 response time under 200 ms | Verified (local emulator, Sprint 3); deployed system measured in Sprint 4 | p95 = 63.9 ms over 450 requests, slowest endpoint p95 = 72.0 ms (`POST /auth/login`); section 6.1. Deployed system (one computer, 30 requests per endpoint): three API requests have a p95 of 200 ms or more, so the target is not shown for the deployed system; section 6.3 |
 | NFR-P2 / QM-02 | Booking flow under 15 seconds | Verified (3 testers, local system) | 5 s, 6 s and 7 s; section 9.2 |
 | NFR-C1 / QM-03 | No double booking (10 requests x 100 runs) | Verified | 100 of 100 rounds, 0 double bookings; section 6.2 |
 | NFR-C2 | Atomic booking | Verified | Firestore transaction in code; emulator data check with 0 inconsistencies; section 6.2 |
@@ -229,13 +338,15 @@ The workflow `.github/workflows/ci.yml` ("Sprint 3 CI - Backend Tests & Frontend
 | NFR-S4 | Password protection | Verified | `users.test.js`: a bcrypt hash is stored, and the user list has no password hashes |
 | NFR-R1 | `problem+json` error format | Verified | Content type and fields are checked in the app, user, availability and appointment tests |
 | NFR-R3 | Valid time slots | Verified | `400 PAST_START_TIME` and `400 INVALID_TIME_RANGE` tests |
-| NFR-U1 / QM-07 | Accessibility (Lighthouse 90 or higher, 0 critical axe violations) | Verified at 1280 px; mobile (360 px) checked with axe and Lighthouse Snapshot only | See section 9.1 |
+| NFR-U1 / QM-07 | Accessibility (Lighthouse 90 or higher, 0 critical axe violations) | Verified at desktop width and at 360 px (Lighthouse score 100 on the Student and Instructor pages in Sprint 4) | See section 9.1 |
 | NFR-U2 | Responsive design at 360, 768 and 1280 px | Verified | Chrome DevTools device mode: on the Student and Instructor screens (local) and the login page at 360, 768 and 1280 px, and on the admin screen `/admin/pairings` at 768 and 1280 px, `document.documentElement.scrollWidth` equals `innerWidth`, so there is no horizontal overflow. The Student screen at 360 px was also checked visually. At 360 px the admin layout (fixed 256 px side menu) needs about 520 px, so the browser shrinks the page; the NFR requires 360 px only for the student and instructor screens |
 | NFR-U3 | Conflict message on the booking screen | Verified | The message in `StudentPage.jsx` is "This slot has just been taken by another student. The calendar has been refreshed.", the text specified for screen 4c in `UI_UX_Specification.md` (section 6). Difference to the Figma image `docs/ui/4c-slot-taken.png`: the image shows the instructor name ("Dr. Jane Smith") next to the banner, while the implemented screen shows "Your assigned instructor" without a name |
-| NFR-M2 / QM-05 | Coverage of at least 50% | Verified | 93.83% statements, enforced in CI |
+| NFR-M2 / QM-05 | Coverage of at least 50% | Verified | Backend: 94.69% statements, enforced in CI (section 4). Frontend: 90.94% statements, reported but without a threshold (section 5.1) |
 | NFR-R2 | No `500` for expected failures | Verified | Test audit: every endpoint (`/auth/login`, `GET` and `POST /users`, `/assignments`, `GET`, `POST` and `DELETE /availability`, `/appointments`) has tests for its expected `4xx` responses (400, 401, 403, 404, 409), and no test expects a `500`. The only `500` in the code is the fallback `INTERNAL_ERROR` for unexpected errors (`errorHandler.js`) |
 | NFR-M1 / QM-04 | `openapi.yaml` passes Redocly lint with 0 errors | Verified | Workflow "OpenAPI Lint Check" succeeded in runs #106 (PR #128, merged into `develop`) and #107 (PR #130) on 2026-12-05, and on PR #135 |
 | NFR-M3 | Full system starts with one `docker compose up` | Verified | Workflow "Docker Compose Smoke Test" starts the full stack on a clean runner (`docker compose up --build -d --wait`), checks `/health`, `/health/ready` and the frontend, and verifies the demo seed. It succeeded in run #5 (PR #130, 2026-12-05) and run #4 (PR #115, 2026-12-01) |
+
+The rows that were not changed in this version keep the evidence and the dates of the Sprint 3 report. They were not measured again in Sprint 4.
 
 ### 9.1 Accessibility details (NFR-U1 / QM-07)
 
@@ -273,7 +384,25 @@ Sprint 4 re-measurement (2026-12-16, [#195](https://github.com/SENG321-Schedulin
 | Student (`/student`) | Mobile, window at 360 px | 100 | 100 | not opened in the report |
 | Instructor (`/instructor`) | Mobile, window at 360 px | 100 | 100 | not opened in the report |
 
-Limits: the Student page was measured with a student who has an assigned instructor but no available slots (empty state), and the Instructor page with no slots created, so pages filled with slots and appointments were not measured. Lighthouse Mobile was run with the browser window set to 360 px in the Chrome device toolbar. The Instructor page was not measured on desktop width in Sprint 4. These pages will be measured again after the Sprint 4 UI changes (My Students, My Appointments) are merged.
+Limits: the Student page was measured with a student who has an assigned instructor but no available slots (empty state), and the Instructor page with no slots created, so pages filled with slots and appointments were not measured. Lighthouse Mobile was run with the browser window set to 360 px in the Chrome device toolbar. These runs were made before the Sprint 4 UI changes (My Students, My Appointments); they were measured again afterwards, see the next table.
+
+Sprint 4 re-measurement after the US-06 and US-07 UI (2026-12-18), on `develop` at `6ee4f4c` with the Vite development server (`npm run dev`), in a Chrome incognito window (no extensions), Lighthouse Navigation mode, all categories, simulated throttling (default). Mobile runs used the Chrome device toolbar at 360 x 800.
+
+| Page | Device | Performance | Accessibility | Best Practices | SEO | Agentic Browsing |
+|---|---|---|---|---|---|---|
+| Student (`/student`) | Desktop | 100 | 100 | 96 | 82 | 2 of 4 |
+| Student (`/student`) | Mobile, 360 x 800 | 100 | 100 | 96 | 82 | 2 of 4 |
+| Instructor (`/instructor`) | Mobile, 360 x 800 | 100 | 100 | 100 | 82 | 2 of 4 |
+| Instructor (`/instructor`) | Desktop | 100 | 100 | 100 | 82 | 2 of 4 |
+
+`NFR_Quality_Measures.md` sets a target only for the Accessibility score (QM-07, 90 or higher), which is 100 in all four runs; the main landmark audit finding of Sprint 3 did not come back. The other categories have no target. The causes of the lower values were read in the Lighthouse reports:
+
+- **Best Practices 96 (Student):** "Browser errors were logged to the console". The Student page sent `GET /availability` twice and got `403` both times, because the demo student of the run had no assigned instructor (the screen shows "You have not been assigned to an instructor yet"; the backend answers `403 INSTRUCTOR_NOT_ASSIGNED` by design). The Instructor page has no console error and scores 100.
+- **SEO 82:** "Document does not have a meta description" and "robots.txt is not valid" (18 errors). The development server answers the request for `robots.txt` with the HTML page of the application, and Lighthouse reads that page as an invalid robots file.
+- **Agentic Browsing 2 of 4:** `llms.txt` and `ai-catalog.json` fail for the same reason: the development server returns the HTML page. This category is new in the Chrome version used.
+- **Performance 100:** the diagnostics "Minify JavaScript" and "Reduce unused JavaScript" are listed because the development server delivers unminified development code. A production build was not measured.
+
+Limits of the Sprint 4 runs: they were made on the local development server and not on the deployed system; the pages were empty (a student without an assigned instructor, an instructor without slots, no appointments), so lists filled with data were not measured; the numbers are single runs; the scores were read from the Lighthouse report screen and no screenshots of these four runs were saved in `test-evidence/`.
 
 Earlier measurement on the live system `https://seng321-scheduling.vercel.app` (2026-12-05): accessibility score of 100 on the login page; in Snapshot mode, logged in as the admin, 20 of 20 audits passed on `/admin/users` and 17 of 17 on `/admin/pairings`. The live system has no student user, so the Student and Instructor screens were measured locally only.
 
@@ -291,52 +420,75 @@ The booking flow was tried by three testers on 2026-12-06 on the local system (F
 
 Average: 6 s; slowest: 7 s. The times are whole seconds taken by hand, so they are accurate to about one second. The testers are listed from the fastest to the slowest time, not in the order in which they took part. An earlier trial by the QA engineer on the same setup took about 4.5 to 5 seconds. The system was run locally, so network and server start-up time of the deployed system are not included.
 
-### 9.3 Process Quality Measures
+### 9.3 Process Quality Measures (QM-08 and QM-09 measured again in Sprint 4; QM-06 is a Sprint 3 value)
 
-| ID | Measure | Target | Result (2026-12-07) |
+`openapi.yaml` is now v0.4.0 and adds `GET /appointments` and `GET /assignments`; QM-06 below was counted for v0.3.0. QM-06 was not measured again for this report and is checked again before the final tag. QM-08 and QM-09 were measured again on 2026-12-19.
+
+| ID | Measure | Target | Result |
 |---|---|---|---|
-| QM-06 | Status codes of `openapi.yaml` with a test scenario | 100% | 100%. All 37 status codes of the 8 operations in `openapi.yaml` v0.3.0 (after PR #135) have a scenario in the `QA_Strategy.md` traceability table (checked against the contract), and each of them has an automated test. The scenario "Nonexistent instructor" on `GET /availability` has no test of its own: its status code (`403`) is covered by the "another instructor" test, and the scenario itself was verified manually (section 3.1) |
-| QM-08 | Merged PRs with red CI | 0 | 0. The GitHub search `is:pr is:merged status:failure` returns no pull request |
-| QM-09 | Open critical defects | 0 | 0. The GitHub search `is:issue is:open label:bug` returned 2 open bugs, #133 and #134, at the time of measurement; both are Minor (section 7) and have been resolved since, none is Critical |
+| QM-06 | Status codes of `openapi.yaml` with a test scenario | 100% | 100% (2026-12-07). All 37 status codes of the 8 operations in `openapi.yaml` v0.3.0 (after PR #135) have a scenario in the `QA_Strategy.md` traceability table (checked against the contract), and each of them has an automated test. The scenario "Nonexistent instructor" on `GET /availability` has no test of its own: its status code (`403`) is covered by the "another instructor" test, and the scenario itself was verified manually (section 3.1) |
+| QM-08 | Merged PRs with red CI | 0 | **Sprint 4 (2026-12-19): 0 by the branch rules, which are the source of this measure in `NFR_Quality_Measures.md`.** The merge into `develop` is allowed only when the three required checks have passed (OpenAPI Lint, Sprint 3 CI Backend Tests, Sprint 3 CI Frontend Lint and Build). Both merged pull requests that the GitHub search `is:pr is:merged status:failure` lists, #182 and #188, were merged under these rules. **Why the search lists them:** each had a check that is not required and failed in the Docker image step before any test ran. **#188** (merged on 2026-12-17 at 00:11): the Playwright E2E check, attempt 1, failed in the step "Build and start isolated Docker Compose stack" after 25 seconds with `401 Unauthorized` from Docker Hub (`auth.docker.io`); no test was run. Attempt 2 was started by the QA engineer on 2026-12-17 at 00:40, 29 minutes after the merge, and passed (2 min 1 s). The Docker Compose Smoke Test also has two attempts (attempt 1 failed, attempt 2 succeeded, both on 2026-12-17; the cause and the time of attempt 1 were not examined). Of its required checks, Sprint 3 CI (run #146) passed in a single attempt and OpenAPI Lint (run #168) passed. **#182** (merged on 2026-12-16 at 23:42): until the new run of 2026-12-19, its Playwright check showed as failed (third attempt) in the same step with `429 Too Many Requests` from Docker Hub; the new run passed (2 min 20 s) and #182 now shows 9/9 checks passed. Since [PR #200](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/200) (merged on 2026-12-17) the base images come from AWS ECR Public, and the Playwright check of [PR #208](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/208) (merged on 2026-12-18) passed together with all other checks (9/9). If every check is counted and not only the required ones, the result is 2 (#182 and #188). Both pull requests are still listed after the new runs (the reason was not investigated). Sprint 3 (2026-12-07): 0 |
+| QM-09 | Open critical defects | 0 | **0 (2026-12-19).** The GitHub search `is:issue is:open label:bug` returns no issue; 5 issues with the label `bug` are closed. Sprint 3 (2026-12-07): the same search returned 2 open bugs, #133 and #134, both Minor (section 7) and resolved since; none was Critical |
 
 ---
 
 ## 10. Release Readiness
 
+The gate table below is the result of 2026-12-19: QM-08 and QM-09 were measured again (section 9.3). The notes after the table are from Sprint 3 (2026-12-07) unless a date says otherwise.
+
 The release rule in `NFR_Quality_Measures.md` section 4 says that a Critical defect blocks the release and that the tag is created only when QM-08 and QM-09 are satisfied.
 
 | Gate | Target | Result |
 |---|---|---|
-| QM-08: merged PRs with red CI | 0 | 0 (measured on 2026-12-07) |
-| QM-09: open Critical defects | 0 | 0 (measured on 2026-12-07; the 2 open bugs at that time were both Minor and are resolved) |
+| QM-08: merged PRs with red CI | 0 | 0 by the branch rules (measured on 2026-12-19). The search lists #182 and #188 because of Docker Hub failures in checks that are not required (section 9.3) |
+| QM-09: open Critical defects | 0 | 0 (measured on 2026-12-19; no open issue with the label `bug`) |
 
-**Release gate: passed** (2026-12-07).
+**Release gate:** satisfied on 2026-12-19. QM-08 is 0 by the branch rules: no pull request was merged with a failing required check. The GitHub search still lists #182 and #188 because of non-required checks that failed in the Docker image step (Docker Hub), not in a test (section 9.3). QM-09 is 0: there is no open issue with the label `bug`.
 
 Notes for the release decision. Some items below are closed or completed and some are limits of the measurements; none of them is a Critical defect, and they are listed so that the release decision is made with the full picture:
 
 - [#134](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/134) (Minor): no `<main>` landmark below 1024 px on the Student and Instructor pages. Fixed in PR #140 and closed; the fix is not part of the tested commit `bd02c3d`.
 - NFR-P2 / QM-02 (booking time): verified with 3 testers on the local system (section 9.2); not measured on the deployed system.
-- NFR-U1: Lighthouse scores were measured at 1280 px only; no numeric score at 360 px (section 9.1).
-- NFR-P1 was measured on the local emulator only, not on the deployed system.
+- NFR-U1: in Sprint 3 Lighthouse scores were measured at 1280 px only; numeric scores at 360 px and on the Sprint 4 screens were added in Sprint 4 (section 9.1).
+- NFR-P1 was measured on the local emulator in Sprint 3. The deployed system was measured in Sprint 4 (section 6.3); three API requests have a p95 of 200 ms or more there, and that measurement is not comparable with the local target.
 - Acceptance of US-01 to US-05 by the Product Owner: completed. The Product Owner tested all five user stories on the live deployment (`https://seng321-scheduling.vercel.app`) on 2026-12-07 and recorded the result with screenshots in [Issue #139](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/139): all five stories PASS, with the sign-off "verified end-to-end on the live deployment without blocking defects and officially accepted". This acceptance test was carried out by the Product Owner, not by QA; QA did not repeat it.
 
 ---
 
 ## 11. Known Limitations and Next Steps
 
-- The response-time and concurrency numbers come from one developer machine with the Firestore Emulator; the deployed system (including the Render cold start) was not measured.
+- The local response-time and concurrency numbers (sections 6.1 and 6.2, Sprint 3) come from one developer machine with the Firestore Emulator. The deployed system was measured once, from one computer and connection (section 6.3); three API requests have a p95 of 200 ms or more there, and the login median of 551 ms was not investigated.
 - Booking time (QM-02) and the acceptance test: see sections 9.2 and 10.
-- `src/config/firebase.js` has low coverage because it connects to the real database.
-- The frontend has no unit tests; it is checked only by lint and build.
-- `npm audit` in `frontend/` reports 2 advisories in development-only packages (section 5). The dependencies should be updated by the team; this was not done as part of testing.
-- Lighthouse was not run in Navigation mode at 360 px.
-- The Lighthouse failure at 1280 px (section 7) has no known cause yet.
+- `src/config/firebase.js` has low backend coverage because it connects to the real database.
+- Frontend: `src/App.jsx`, `src/components/AdminLayout.jsx` and `src/components/PageLayout.jsx` have no unit tests, and Vitest has no coverage threshold.
+- The emulator integration tests (section 3.2) are not run by any GitHub workflow; they were run locally.
+- The end-to-end tests run at 1280 px only. The mobile layout is checked by axe and Lighthouse, not by Playwright.
+- The Lighthouse runs of Sprint 4 were made on the local development server with empty pages, and no screenshots of them were saved (section 9.1). The SEO and Agentic Browsing findings come from the development server and were not checked on the deployed site.
+- QM-06 was not measured again for `openapi.yaml` v0.4.0 and the Sprint 4 pull requests (section 9.3). QM-08 and QM-09 were measured again on 2026-12-19: QM-08 is 0 by the branch rules (the GitHub search lists 2 pull requests because of non-required Docker Hub failures) and QM-09 is 0.
+- The `QA_Strategy.md` traceability table does not contain US-06 and US-07 (section 3.1).
 
 ---
 
 ## 12. Revision Notes
 
-This version replaces the report of 2026-12-05. The items that were marked "Not measured" or "partly verified" in that version were measured on 2026-12-06 and are now documented in the sections below. The raw evidence is in [`docs/test-evidence/`](test-evidence/README.md).
+**Version of 2026-12-19 (Sprint 4, final).** This version replaces the Sprint 3 report of 2026-12-07 and keeps its measurements where they were not repeated.
+
+| Change | Where |
+|---|---|
+| Title, date, tested version (`6ee4f4c`) and contract version (v0.4.0) updated | Header |
+| Backend unit tests (15 files, 195 tests) and coverage (94.69% statements) re-run; tests of US-06 and US-07 added | Sections 3 and 4 |
+| Emulator integration tests (3 suites, 38 tests) added | Section 3.2 |
+| Frontend unit tests (Vitest, 111 tests, 92.15% lines) added | Section 5.1 |
+| Playwright end-to-end tests (38 tests, including 18 for US-06 and US-07) added, with the CI result of PR #208 | Section 5.2 |
+| Deployed system measured (response times and the first request) | Section 6.3 |
+| CI/CD section rewritten for the current workflows; Docker Hub failures of 2026-12-16 and 2026-12-17 explained | Section 8 |
+| Lighthouse re-measured on the Student and Instructor pages after the US-06/US-07 UI (desktop and 360 px, all categories) with the causes of the lower scores | Section 9.1 |
+| `npm audit` of the frontend run again: 0 vulnerabilities after PR #166 | Section 5.3 |
+| QM-08 measured again: 0 by the branch rules; the search lists #182 and #188 because of non-required Docker Hub failures | Sections 9.3 and 10 |
+| QM-09 measured again: 0 (no open issue with the label `bug`) | Sections 9.3 and 10 |
+| Known limitations rewritten; measurements that were not repeated are marked | Sections 9, 9.3, 10 and 11 |
+
+**Earlier version (Sprint 3).** The version of 2026-12-07 replaced the report of 2026-12-05. The items that were marked "Not measured" or "partly verified" in that version were measured on 2026-12-06 and are now documented in the sections below. The raw evidence is in [`docs/test-evidence/`](test-evidence/README.md).
 
 | Change | Where |
 |---|---|
@@ -354,5 +506,5 @@ This version replaces the report of 2026-12-05. The items that were marked "Not 
 | Release Readiness section | Section 10 |
 | Tested version, date and CI run updated to the latest `develop` | Header and section 8 |
 | Acceptance test of US-01 to US-05 | Section 10 |
-| `npm audit` result of the frontend analyzed | Section 5 |
+| `npm audit` result of the frontend analyzed | Section 5.3 |
 | Evidence folder linked | Header and sections 6 and 9 |

@@ -9,6 +9,8 @@ This folder holds the raw evidence behind the measurements in [`docs/Test_Report
 | [`qa_measure.mjs`](qa_measure.mjs) | The script that measured QM-01, QM-03 and NFR-C2 | NFR-P1, NFR-C1, NFR-C2 |
 | [`qa_results.md`](qa_results.md) | Output of one complete run of the script (run `mxb39i8l`, 2026-12-06 00:13 UTC) | NFR-P1, NFR-C1, NFR-C2 |
 | [`check_nonexistent_instructor.mjs`](check_nonexistent_instructor.mjs) | Manual check for issue #133: `GET /availability` with a nonexistent instructor id returns 403 for students and instructors (output: `screenshots/check-nonexistent-instructor-output.png`) | Section 3.1 |
+| [`live_measure.mjs`](live_measure.mjs) | The script that measured the response times of the deployed system (read-only, 30 requests per endpoint) | Section 6.3 |
+| [`live_results.md`](live_results.md) | Output of the run of 2026-12-16 (17:52 UTC): first request 14,828 ms, warm medians and p95 per endpoint | Section 6.3 |
 | [`screenshots/`](screenshots/) | axe DevTools scans, Lighthouse runs, and Docker recovery captures (see below) | NFR-U1 / QM-07, Deployment |
 | [`docker-recovery-log.txt`](docker-recovery-log.txt) | Raw UTF-8 terminal log of the 4-phase Docker Compose startup, fault injection, zero-data-loss recovery, and idempotent re-seed run (commit `588fb59`, `2026-12-16` UTC) | Deployment Architecture §6 |
 

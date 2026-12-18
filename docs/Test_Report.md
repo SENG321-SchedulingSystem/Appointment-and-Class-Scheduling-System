@@ -25,7 +25,7 @@ This report documents the automated test results (backend unit tests, emulator i
 | End-to-end tests (Playwright) | 38 tests in 4 spec files passed locally; the Playwright E2E check passed on PR #208 (section 5.2) |
 | CI on PR #208 | 9 of 9 checks passed, including the three required checks and the Playwright E2E check (section 8) |
 | Frontend lint and build | Passed in CI |
-| Scenario traceability (`QA_Strategy.md`) | 47 of 47 scenarios of US-01 to US-05 verified: 46 by an automated test, 1 by a manual check (section 3.1). US-06 and US-07 are covered by automated tests but are not part of that table |
+| Scenario traceability (`QA_Strategy.md`) | 58 of 58 scenarios of US-01 to US-07 verified: 57 by an automated test, 1 by a manual check (section 3.1) |
 | Response time (NFR-P1 / QM-01) | Local emulator (Sprint 3): p95 = 63.9 ms over 450 requests. Deployed system (Sprint 4): warm medians of 60 to 132 ms, except login with 551 ms; first request 14.8 s (section 6.3) |
 | Concurrency (NFR-C1 / QM-03, NFR-C2) | 100 of 100 rounds with exactly one booking, 0 double bookings (Sprint 3, section 6.2) |
 | Accessibility (NFR-U1 / QM-07) | axe: 0 issues on all 5 screens (Sprint 3). Lighthouse accessibility score 100 on the Student and Instructor pages at desktop width and at 360 px after the US-06/US-07 UI (section 9.1) |
@@ -83,7 +83,7 @@ Examples of scenarios confirmed in the test files:
 
 ### 3.1 Traceability check against `QA_Strategy.md`
 
-Each of the 47 scenarios in the traceability table of [`QA_Strategy.md`](QA_Strategy.md) (section 4) was compared with the test files.
+Each of the 58 scenarios in the traceability table of [`QA_Strategy.md`](QA_Strategy.md) (section 4) was compared with the test files.
 
 | Story | Scenarios | Covered by an automated test |
 |---|---|---|
@@ -92,7 +92,9 @@ Each of the 47 scenarios in the traceability table of [`QA_Strategy.md`](QA_Stra
 | US-03 | 13 | 13 |
 | US-04 | 8 | 7 |
 | US-05 | 8 | 8 |
-| **Total** | **47** | **46** |
+| US-06 | 7 | 7 |
+| US-07 | 4 | 4 |
+| **Total** | **58** | **57** |
 
 The US-04 scenario "Nonexistent instructor" on `GET /availability` was the open finding [#133](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/133): `QA_Strategy.md` and the contract documented `404`, while the implementation returns `403 INSTRUCTOR_NOT_ASSIGNED`. The team decided to keep the implementation (Option B: a student must not be able to discover which instructors exist). The contract was updated in [PR #135](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/135) and the scenario in `QA_Strategy.md` now expects `403 INSTRUCTOR_NOT_ASSIGNED` ([PR #136](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/136)).
 
@@ -103,9 +105,9 @@ No Jest test sends an id that does not exist; the existing test "403 INSTRUCTOR_
 | Student | `GET /availability?instructorId=<nonexistent id>` | `403 INSTRUCTOR_NOT_ASSIGNED` (as expected) |
 | Instructor | `GET /availability?instructorId=<nonexistent id>` | `403 FORBIDDEN` (as expected) |
 
-All 47 scenarios are therefore verified: 46 automatically and 1 manually.
+All 58 scenarios are therefore verified: 57 automatically and 1 manually.
 
-The table of `QA_Strategy.md` covers US-01 to US-05 and was not extended to US-06 and US-07. These two stories are covered by `listAppointments.test.js`, `listAssignments.test.js`, the emulator integration tests (section 3.2), the Vitest tests of the Student and Instructor pages (section 5.1) and the end-to-end tests (section 5.2); they are not counted in the 47 scenarios.
+The table of `QA_Strategy.md` was extended to US-06 and US-07 in Sprint 4 (7 scenarios for `GET /appointments` and 4 for `GET /assignments`). Each of them is covered by an API test in `e2e/tests/04-appointments-and-students.spec.js` (section 5.2). The two stories are also covered by `listAppointments.test.js`, `listAssignments.test.js`, the emulator integration tests (section 3.2) and the Vitest tests of the Student and Instructor pages (section 5.1).
 
 ### 3.2 Emulator integration tests
 
@@ -420,13 +422,13 @@ The booking flow was tried by three testers on 2026-12-06 on the local system (F
 
 Average: 6 s; slowest: 7 s. The times are whole seconds taken by hand, so they are accurate to about one second. The testers are listed from the fastest to the slowest time, not in the order in which they took part. An earlier trial by the QA engineer on the same setup took about 4.5 to 5 seconds. The system was run locally, so network and server start-up time of the deployed system are not included.
 
-### 9.3 Process Quality Measures (QM-08 and QM-09 measured again in Sprint 4; QM-06 is a Sprint 3 value)
+### 9.3 Process Quality Measures (measured again in Sprint 4)
 
-`openapi.yaml` is now v0.4.0 and adds `GET /appointments` and `GET /assignments`; QM-06 below was counted for v0.3.0. QM-06 was not measured again for this report and is checked again before the final tag. QM-08 and QM-09 were measured again on 2026-12-19.
+`openapi.yaml` is now v0.4.0 and adds `GET /appointments` and `GET /assignments`; QM-06 was counted for v0.3.0 in Sprint 3 and was counted again for v0.4.0 on 2026-12-19. QM-08 and QM-09 were also measured again on 2026-12-19.
 
 | ID | Measure | Target | Result |
 |---|---|---|---|
-| QM-06 | Status codes of `openapi.yaml` with a test scenario | 100% | 100% (2026-12-07). All 37 status codes of the 8 operations in `openapi.yaml` v0.3.0 (after PR #135) have a scenario in the `QA_Strategy.md` traceability table (checked against the contract), and each of them has an automated test. The scenario "Nonexistent instructor" on `GET /availability` has no test of its own: its status code (`403`) is covered by the "another instructor" test, and the scenario itself was verified manually (section 3.1) |
+| QM-06 | Status codes of `openapi.yaml` with a test scenario | 100% | **100% (2026-12-19).** All 44 status codes of the 10 operations in `openapi.yaml` v0.4.0 have a scenario in the `QA_Strategy.md` traceability table, and each of them has an automated test. The 44 codes were counted in the contract: the 37 codes of v0.3.0 plus 4 for `GET /appointments` (`200`, `400`, `401`, `403`) and 3 for `GET /assignments` (`200`, `401`, `403`). The scenario "Nonexistent instructor" on `GET /availability` has no test of its own: its status code (`403`) is covered by the "another instructor" test, and the scenario itself was verified manually (section 3.1). Sprint 3 (2026-12-07): 100% for the 37 status codes of v0.3.0 |
 | QM-08 | Merged PRs with red CI | 0 | **Sprint 4 (2026-12-19): 0 by the branch rules, which are the source of this measure in `NFR_Quality_Measures.md`.** The merge into `develop` is allowed only when the three required checks have passed (OpenAPI Lint, Sprint 3 CI Backend Tests, Sprint 3 CI Frontend Lint and Build). Both merged pull requests that the GitHub search `is:pr is:merged status:failure` lists, #182 and #188, were merged under these rules. **Why the search lists them:** each had a check that is not required and failed in the Docker image step before any test ran. **#188** (merged on 2026-12-17 at 00:11): the Playwright E2E check, attempt 1, failed in the step "Build and start isolated Docker Compose stack" after 25 seconds with `401 Unauthorized` from Docker Hub (`auth.docker.io`); no test was run. Attempt 2 was started by the QA engineer on 2026-12-17 at 00:40, 29 minutes after the merge, and passed (2 min 1 s). The Docker Compose Smoke Test also has two attempts (attempt 1 failed, attempt 2 succeeded, both on 2026-12-17; the cause and the time of attempt 1 were not examined). Of its required checks, Sprint 3 CI (run #146) passed in a single attempt and OpenAPI Lint (run #168) passed. **#182** (merged on 2026-12-16 at 23:42): until the new run of 2026-12-19, its Playwright check showed as failed (third attempt) in the same step with `429 Too Many Requests` from Docker Hub; the new run passed (2 min 20 s) and #182 now shows 9/9 checks passed. Since [PR #200](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/200) (merged on 2026-12-17) the base images come from AWS ECR Public, and the Playwright check of [PR #208](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/208) (merged on 2026-12-18) passed together with all other checks (9/9). If every check is counted and not only the required ones, the result is 2 (#182 and #188). Both pull requests are still listed after the new runs (the reason was not investigated). Sprint 3 (2026-12-07): 0 |
 | QM-09 | Open critical defects | 0 | **0 (2026-12-19).** The GitHub search `is:issue is:open label:bug` returns no issue; 5 issues with the label `bug` are closed. Sprint 3 (2026-12-07): the same search returned 2 open bugs, #133 and #134, both Minor (section 7) and resolved since; none was Critical |
 
@@ -464,7 +466,7 @@ Notes for the release decision. Some items below are closed or completed and som
 - The emulator integration tests (section 3.2) are not run by any GitHub workflow; they were run locally.
 - The end-to-end tests run at 1280 px only. The mobile layout is checked by axe and Lighthouse, not by Playwright.
 - The Lighthouse runs of Sprint 4 were made on the local development server with empty pages, and no screenshots of them were saved (section 9.1). The SEO and Agentic Browsing findings come from the development server and were not checked on the deployed site.
-- QM-06 was not measured again for `openapi.yaml` v0.4.0 and the Sprint 4 pull requests (section 9.3). QM-08 and QM-09 were measured again on 2026-12-19: QM-08 is 0 by the branch rules (the GitHub search lists 2 pull requests because of non-required Docker Hub failures) and QM-09 is 0.
+- QM-06, QM-08 and QM-09 were measured again on 2026-12-19 (section 9.3). QM-08 is 0 by the branch rules (the GitHub search lists 2 pull requests because of non-required Docker Hub failures) and QM-09 is 0.
 - The `QA_Strategy.md` traceability table does not contain US-06 and US-07 (section 3.1).
 
 ---
@@ -486,6 +488,8 @@ Notes for the release decision. Some items below are closed or completed and som
 | `npm audit` of the frontend run again: 0 vulnerabilities after PR #166 | Section 5.3 |
 | QM-08 measured again: 0 by the branch rules; the search lists #182 and #188 because of non-required Docker Hub failures | Sections 9.3 and 10 |
 | QM-09 measured again: 0 (no open issue with the label `bug`) | Sections 9.3 and 10 |
+| QM-06 counted again for v0.4.0: 44 status codes, all with a scenario and an automated test | Section 9.3 |
+| Traceability table of `QA_Strategy.md` extended to US-06 and US-07 (58 scenarios) | Sections 3.1 and 9.3 |
 | Known limitations rewritten; measurements that were not repeated are marked | Sections 9, 9.3, 10 and 11 |
 
 **Earlier version (Sprint 3).** The version of 2026-12-07 replaced the report of 2026-12-05. The items that were marked "Not measured" or "partly verified" in that version were measured on 2026-12-06 and are now documented in the sections below. The raw evidence is in [`docs/test-evidence/`](test-evidence/README.md).

@@ -85,15 +85,16 @@ function InfoIcon({ className = 'h-5 w-5' }) {
 }
 
 function normalizeSlots(data) {
-  const raw = Array.isArray(data)
-    ? data
-    : Array.isArray(data?.items)
-      ? data.items
-      : Array.isArray(data?.slots)
-        ? data.slots
-        : Array.isArray(data?.availability)
-          ? data.availability
-          : [];
+  let raw = [];
+  if (Array.isArray(data)) {
+    raw = data;
+  } else if (Array.isArray(data?.items)) {
+    raw = data.items;
+  } else if (Array.isArray(data?.slots)) {
+    raw = data.slots;
+  } else if (Array.isArray(data?.availability)) {
+    raw = data.availability;
+  }
 
   return raw
     .filter(
@@ -104,6 +105,16 @@ function normalizeSlots(data) {
         slot.endTime &&
         (!slot.status || slot.status === 'AVAILABLE'),
     )
+    .sort(
+      (a, b) =>
+        new Date(a.startTime).getTime() - new Date(b.startTime).getTime(),
+    );
+}
+
+function normalizeAppointments(data) {
+  const raw = Array.isArray(data) ? data : [];
+  return raw
+    .filter((item) => item && item.id && item.startTime && item.endTime)
     .sort(
       (a, b) =>
         new Date(a.startTime).getTime() - new Date(b.startTime).getTime(),
@@ -238,6 +249,22 @@ function getMinutesFromMidnight(date) {
   return date.getHours() * 60 + date.getMinutes();
 }
 
+function getSlotPosition(startIso, endIso, startHour) {
+  const start = new Date(startIso);
+  const end = new Date(endIso);
+  const startMins = getMinutesFromMidnight(start);
+  let endMins = getMinutesFromMidnight(end);
+  if (endMins <= startMins) {
+    endMins = Math.min(24 * 60, startMins + 60);
+  }
+  const top = ((startMins - startHour * 60) / 60) * HOUR_HEIGHT + 3;
+  const height = Math.max(
+    ((endMins - startMins) / 60) * HOUR_HEIGHT - 6,
+    24,
+  );
+  return { start, end, top, height };
+}
+
 function getGenericErrorMessage(err) {
   if ((err instanceof ApiError && err.status === 0) || err instanceof TypeError) {
     return 'Cannot reach the server, please try again';
@@ -245,11 +272,107 @@ function getGenericErrorMessage(err) {
   return 'Something went wrong, please try again';
 }
 
+function getAppointmentsErrorMessage(err) {
+  if ((err instanceof ApiError && err.status === 0) || err instanceof TypeError) {
+    return 'Cannot reach the server, please try again';
+  }
+  return 'Could not load your appointments, please refresh the page';
+}
+
+function getAppointmentStatusClass(status) {
+  if (status === 'SCHEDULED') {
+    return 'bg-[#ECFDF5] text-[#047857]';
+  }
+  if (status === 'CANCELLED') {
+    return 'bg-[#FEF2F2] text-[#B91C1C]';
+  }
+  return 'bg-[#EDF1F7] text-slate-600';
+}
+
+function getMobileDayButtonClass(isSelected, hasSlots, hasBookings) {
+  if (isSelected) {
+    return 'bg-[#0F2A4A] font-semibold text-white';
+  }
+  if (hasBookings) {
+    return 'border-2 border-[#047857] font-medium text-[#065F46] hover:bg-[#ECFDF5]';
+  }
+  if (hasSlots) {
+    return 'border-2 border-[#0F2A4A] font-medium text-[#0B1F38] hover:bg-[#EDF1F7]';
+  }
+  return 'text-[#0B1F38] hover:bg-[#EDF1F7]';
+}
+
+function MyAppointmentsCard({ appointments, error }) {
+  return (
+    <section
+      aria-label="My Appointments"
+      className="rounded-2xl border border-[#DCE4EF] bg-white px-6 py-4"
+    >
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="text-base font-semibold text-[#0B1F38]">
+          My Appointments
+        </h2>
+        {!error && (
+          <span className="rounded-full bg-[#EDF1F7] px-2.5 py-0.5 text-xs font-medium text-[#0F2A4A]">
+            {appointments.length}
+          </span>
+        )}
+      </div>
+
+      {error && (
+        <div className="mt-3">
+          <ErrorBox>{error}</ErrorBox>
+        </div>
+      )}
+
+      {!error && appointments.length === 0 && (
+        <p className="mt-3 text-sm text-slate-500">
+          You have no booked appointments yet.
+        </p>
+      )}
+
+      {!error && appointments.length > 0 && (
+        <ul className="mt-3 divide-y divide-[#EDF1F7]">
+          {appointments.map((appt) => (
+            <li
+              key={appt.id}
+              className="flex flex-wrap items-center justify-between gap-2 py-3 first:pt-0 last:pb-0"
+            >
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-[#0B1F38]">
+                  {formatSlotSummary(appt)}
+                </p>
+                {appt.instructorName && (
+                  <p className="mt-0.5 text-xs text-slate-500">
+                    Instructor:{' '}
+                    <span className="font-medium text-slate-700">
+                      {appt.instructorName}
+                    </span>
+                  </p>
+                )}
+              </div>
+
+              <span
+                className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-medium ${getAppointmentStatusClass(
+                  appt.status,
+                )}`}
+              >
+                {appt.status || 'SCHEDULED'}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
 export default function StudentPage() {
   const navigate = useNavigate();
   const { user, logout, callApi } = useAuth();
 
   const [slots, setSlots] = useState([]);
+  const [appointments, setAppointments] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [notAssigned, setNotAssigned] = useState(false);
 
@@ -258,6 +381,7 @@ export default function StudentPage() {
 
   const [successMessage, setSuccessMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
+  const [appointmentsError, setAppointmentsError] = useState('');
 
   const [weekStart, setWeekStart] = useState(() => getMondayOfWeek(new Date()));
   const [selectedDateKey, setSelectedDateKey] = useState(() =>
@@ -271,55 +395,72 @@ export default function StudentPage() {
   useEffect(() => {
     let cancelled = false;
 
-    callApi((token) => api.listAvailability(token))
-      .then((data) => {
+    void Promise.allSettled([
+      callApi((token) => api.listAvailability(token)),
+      callApi((token) => api.listAppointments(token)),
+    ])
+      .then(([availRes, apptsRes]) => {
         if (cancelled) return;
-        const list = normalizeSlots(data);
-        setSlots(list);
-        setNotAssigned(false);
-        setErrorMessage('');
 
-        if (list.length > 0) {
-          const firstSlotDate = new Date(list[0].startTime);
+        let loadedSlots = [];
+        let loadedAppointments = [];
+
+        if (availRes.status === 'fulfilled') {
+          loadedSlots = normalizeSlots(availRes.value);
+          setSlots(loadedSlots);
+          setNotAssigned(false);
+          setErrorMessage('');
+        } else {
+          const err = availRes.reason;
+          if (err instanceof ApiError && err.status === 401) {
+            return;
+          }
+          if (
+            err instanceof ApiError &&
+            err.status === 403 &&
+            err.code === 'INSTRUCTOR_NOT_ASSIGNED'
+          ) {
+            setNotAssigned(true);
+            setSlots([]);
+          } else {
+            setErrorMessage(getGenericErrorMessage(err));
+          }
+        }
+
+        if (apptsRes.status === 'fulfilled') {
+          loadedAppointments = normalizeAppointments(apptsRes.value);
+          setAppointments(loadedAppointments);
+          setAppointmentsError('');
+        } else {
+          const err = apptsRes.reason;
+          if (!(err instanceof ApiError && err.status === 401)) {
+            setAppointmentsError(getAppointmentsErrorMessage(err));
+          }
+        }
+
+        const focusItems =
+          loadedSlots.length > 0 ? loadedSlots : loadedAppointments;
+        if (focusItems.length > 0) {
+          const firstDate = new Date(focusItems[0].startTime);
           const currentWeekStart = getMondayOfWeek(new Date());
-          const hasSlotInCurrentWeek = list.some((slot) =>
-            isDateInWeek(new Date(slot.startTime), currentWeekStart),
+          const hasItemInCurrentWeek = focusItems.some((item) =>
+            isDateInWeek(new Date(item.startTime), currentWeekStart),
           );
-          if (!hasSlotInCurrentWeek) {
-            setWeekStart(getMondayOfWeek(firstSlotDate));
+          if (!hasItemInCurrentWeek) {
+            setWeekStart(getMondayOfWeek(firstDate));
           }
 
           const todayKey = toDateKey(new Date());
-          const hasSlotToday = list.some(
-            (slot) => toDateKey(new Date(slot.startTime)) === todayKey,
+          const hasItemToday = focusItems.some(
+            (item) => toDateKey(new Date(item.startTime)) === todayKey,
           );
-          if (!hasSlotToday) {
-            setSelectedDateKey(toDateKey(firstSlotDate));
+          if (!hasItemToday) {
+            setSelectedDateKey(toDateKey(firstDate));
             setCalendarMonth(
-              new Date(
-                firstSlotDate.getFullYear(),
-                firstSlotDate.getMonth(),
-                1,
-              ),
+              new Date(firstDate.getFullYear(), firstDate.getMonth(), 1),
             );
           }
         }
-      })
-      .catch((err) => {
-        if (cancelled) return;
-        if (err instanceof ApiError && err.status === 401) {
-          return;
-        }
-        if (
-          err instanceof ApiError &&
-          err.status === 403 &&
-          err.code === 'INSTRUCTOR_NOT_ASSIGNED'
-        ) {
-          setNotAssigned(true);
-          setSlots([]);
-          return;
-        }
-        setErrorMessage(getGenericErrorMessage(err));
       })
       .finally(() => {
         if (!cancelled) {
@@ -353,6 +494,37 @@ export default function StudentPage() {
     }
   }, [callApi]);
 
+  const refreshAppointments = useCallback(async () => {
+    try {
+      const data = await callApi((token) => api.listAppointments(token));
+      setAppointments(normalizeAppointments(data));
+      setAppointmentsError('');
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 401) {
+        return;
+      }
+      setAppointmentsError(getAppointmentsErrorMessage(err));
+    }
+  }, [callApi]);
+
+  const activeAppointments = useMemo(
+    () => appointments.filter((appt) => appt.status !== 'CANCELLED'),
+    [appointments],
+  );
+
+  const assignedInstructorName = useMemo(() => {
+    const currentInstructorId = slots.find(
+      (slot) => slot.instructorId,
+    )?.instructorId;
+    if (!currentInstructorId) return '';
+    return (
+      appointments.find(
+        (appt) =>
+          appt.instructorId === currentInstructorId && appt.instructorName,
+      )?.instructorName || ''
+    );
+  }, [slots, appointments]);
+
   const selectedSlot = useMemo(
     () => slots.find((slot) => slot.id === selectedSlotId) || null,
     [slots, selectedSlotId],
@@ -370,18 +542,35 @@ export default function StudentPage() {
     return map;
   }, [slots]);
 
-  const weekSlots = useMemo(
-    () => slots.filter((slot) => isDateInWeek(new Date(slot.startTime), weekStart)),
-    [slots, weekStart],
-  );
+  const appointmentsByDateKey = useMemo(() => {
+    const map = new Map();
+    for (const appt of activeAppointments) {
+      const key = toDateKey(new Date(appt.startTime));
+      if (!map.has(key)) {
+        map.set(key, []);
+      }
+      map.get(key).push(appt);
+    }
+    return map;
+  }, [activeAppointments]);
+
+  const weekCalendarItems = useMemo(() => {
+    const inWeekSlots = slots.filter((slot) =>
+      isDateInWeek(new Date(slot.startTime), weekStart),
+    );
+    const inWeekAppts = activeAppointments.filter((appt) =>
+      isDateInWeek(new Date(appt.startTime), weekStart),
+    );
+    return [...inWeekSlots, ...inWeekAppts];
+  }, [slots, activeAppointments, weekStart]);
 
   const showWeekend = useMemo(
     () =>
-      weekSlots.some((slot) => {
-        const day = new Date(slot.startTime).getDay();
+      weekCalendarItems.some((item) => {
+        const day = new Date(item.startTime).getDay();
         return day === 0 || day === 6;
       }),
-    [weekSlots],
+    [weekCalendarItems],
   );
 
   const weekDays = useMemo(() => {
@@ -393,9 +582,9 @@ export default function StudentPage() {
     let minHour = DEFAULT_START_HOUR;
     let maxHour = DEFAULT_END_HOUR;
 
-    for (const slot of weekSlots) {
-      const start = new Date(slot.startTime);
-      const end = new Date(slot.endTime);
+    for (const item of weekCalendarItems) {
+      const start = new Date(item.startTime);
+      const end = new Date(item.endTime);
       const startMins = getMinutesFromMidnight(start);
       let endMins = getMinutesFromMidnight(end);
       if (endMins <= startMins) {
@@ -409,7 +598,7 @@ export default function StudentPage() {
       startHour: Math.max(0, minHour),
       endHour: Math.min(24, Math.max(minHour + 1, maxHour)),
     };
-  }, [weekSlots]);
+  }, [weekCalendarItems]);
 
   const hourMarks = useMemo(
     () =>
@@ -434,10 +623,12 @@ export default function StudentPage() {
 
   const isBooking = bookingSlotId !== null;
   const gridHeight = (endHour - startHour) * HOUR_HEIGHT;
+  const hasCalendarContent =
+    slots.length > 0 || activeAppointments.length > 0;
 
   function handleLogout() {
     logout();
-    navigate('/login', { replace: true });
+    void navigate('/login', { replace: true });
   }
 
   function handlePrevWeek() {
@@ -480,6 +671,7 @@ export default function StudentPage() {
       setSuccessMessage(`Appointment booked for ${formatSlotSummary(slot)}`);
       setSlots((prev) => prev.filter((item) => item.id !== slot.id));
       setSelectedSlotId(null);
+      await refreshAppointments();
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
         return;
@@ -601,9 +793,16 @@ export default function StudentPage() {
                     <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EDF1F7] text-[#0F2A4A]">
                       <UserIcon className="h-4 w-4" />
                     </div>
-                    <p className="text-sm font-semibold text-[#0B1F38]">
-                      Your assigned instructor
-                    </p>
+                    <div>
+                      <p className="text-sm font-semibold text-[#0B1F38]">
+                        Your assigned instructor
+                      </p>
+                      {assignedInstructorName && (
+                        <p className="text-xs text-slate-500">
+                          {assignedInstructorName}
+                        </p>
+                      )}
+                    </div>
                   </div>
                 </section>
 
@@ -611,26 +810,24 @@ export default function StudentPage() {
                 {(successMessage || errorMessage) && (
                   <div className="space-y-2">
                     {successMessage && (
-                      <SuccessBox message={successMessage}>
-                        {successMessage}
-                      </SuccessBox>
+                      <SuccessBox>{successMessage}</SuccessBox>
                     )}
-                    {errorMessage && (
-                      <ErrorBox message={errorMessage}>{errorMessage}</ErrorBox>
-                    )}
+                    {errorMessage && <ErrorBox>{errorMessage}</ErrorBox>}
                   </div>
                 )}
 
-                {/* 3 & 4. Calendar + Selected Appointment */}
-                {isLoading ? (
+                {/* 3, 4 & 5. Calendar + Selected Appointment + My Appointments */}
+                {isLoading && (
                   <section className="rounded-2xl border border-[#DCE4EF] bg-white px-6 py-5">
                     <p className="text-sm text-slate-500">
                       Loading available slots...
                     </p>
                   </section>
-                ) : notAssigned ? (
-                  notAssignedBox
-                ) : (
+                )}
+
+                {!isLoading && notAssigned && notAssignedBox}
+
+                {!isLoading && !notAssigned && (
                   <>
                     <section className="rounded-2xl border border-[#DCE4EF] bg-white px-6 py-4">
                       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -672,10 +869,14 @@ export default function StudentPage() {
                             <span className="h-2 w-2 rounded-full bg-[#0B1F38] ring-2 ring-[#94A3B8] ring-offset-1" />
                             Selected
                           </span>
+                          <span className="flex items-center gap-1.5">
+                            <span className="h-2 w-2 rounded-full bg-[#047857]" />
+                            My booking
+                          </span>
                         </div>
                       </div>
 
-                      {slots.length === 0 ? (
+                      {!hasCalendarContent ? (
                         <div className="mt-4 rounded-xl border border-dashed border-[#DCE4EF] bg-[#F8FAFC] px-6 py-8 text-center text-sm text-slate-500">
                           Your instructor has no available slots yet. Please
                           check back later.
@@ -737,6 +938,8 @@ export default function StudentPage() {
                                   const dayKey = toDateKey(day);
                                   const daySlots =
                                     slotsByDateKey.get(dayKey) || [];
+                                  const dayBookings =
+                                    appointmentsByDateKey.get(dayKey) || [];
 
                                   return (
                                     <div
@@ -760,29 +963,12 @@ export default function StudentPage() {
 
                                       {/* Positioned available slot buttons */}
                                       {daySlots.map((slot) => {
-                                        const start = new Date(slot.startTime);
-                                        const end = new Date(slot.endTime);
-                                        const startMins =
-                                          getMinutesFromMidnight(start);
-                                        let endMins =
-                                          getMinutesFromMidnight(end);
-                                        if (endMins <= startMins) {
-                                          endMins = Math.min(
-                                            24 * 60,
-                                            startMins + 60,
+                                        const { start, end, top, height } =
+                                          getSlotPosition(
+                                            slot.startTime,
+                                            slot.endTime,
+                                            startHour,
                                           );
-                                        }
-
-                                        const top =
-                                          ((startMins - startHour * 60) / 60) *
-                                            HOUR_HEIGHT +
-                                          3;
-                                        const height = Math.max(
-                                          ((endMins - startMins) / 60) *
-                                            HOUR_HEIGHT -
-                                            6,
-                                          24,
-                                        );
                                         const isSelected =
                                           selectedSlotId === slot.id;
 
@@ -816,6 +1002,39 @@ export default function StudentPage() {
                                               <ChevronRightIcon className="h-3 w-3 shrink-0" />
                                             )}
                                           </button>
+                                        );
+                                      })}
+
+                                      {/* Own-booked slot indicators (US-06) */}
+                                      {dayBookings.map((appt) => {
+                                        const { start, end, top, height } =
+                                          getSlotPosition(
+                                            appt.startTime,
+                                            appt.endTime,
+                                            startHour,
+                                          );
+
+                                        return (
+                                          <div
+                                            key={appt.id}
+                                            data-testid="student-booked-slot"
+                                            title={
+                                              appt.instructorName
+                                                ? `Booked with ${appt.instructorName}`
+                                                : 'Booked appointment'
+                                            }
+                                            style={{
+                                              top: `${top}px`,
+                                              height: `${height}px`,
+                                            }}
+                                            className="absolute inset-x-1.5 flex items-center justify-between gap-1 rounded-full border border-[#6EE7B7] bg-[#ECFDF5] px-2.5 text-[11px] font-medium leading-none text-[#065F46]"
+                                          >
+                                            <span className="truncate">
+                                              {formatTimeRange(start, end)} ·
+                                              Booked
+                                            </span>
+                                            <CheckIcon className="h-3 w-3 shrink-0 text-[#047857]" />
+                                          </div>
                                         );
                                       })}
                                     </div>
@@ -853,6 +1072,13 @@ export default function StudentPage() {
                     </section>
                   </>
                 )}
+
+                {!isLoading && (
+                  <MyAppointmentsCard
+                    appointments={appointments}
+                    error={appointmentsError}
+                  />
+                )}
               </div>
             </div>
           </main>
@@ -884,28 +1110,33 @@ export default function StudentPage() {
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EDF1F7] text-[#0F2A4A]">
                 <UserIcon className="h-4 w-4" />
               </div>
-              <p className="text-sm font-semibold text-[#0B1F38]">
-                Your assigned instructor
-              </p>
+              <div>
+                <p className="text-sm font-semibold text-[#0B1F38]">
+                  Your assigned instructor
+                </p>
+                {assignedInstructorName && (
+                  <p className="text-xs text-slate-500">
+                    {assignedInstructorName}
+                  </p>
+                )}
+              </div>
             </section>
 
             {/* Mobile Messages */}
-            {successMessage && (
-              <SuccessBox message={successMessage}>{successMessage}</SuccessBox>
-            )}
-            {errorMessage && (
-              <ErrorBox message={errorMessage}>{errorMessage}</ErrorBox>
-            )}
+            {successMessage && <SuccessBox>{successMessage}</SuccessBox>}
+            {errorMessage && <ErrorBox>{errorMessage}</ErrorBox>}
 
-            {isLoading ? (
+            {isLoading && (
               <section className="rounded-2xl border border-[#DCE4EF] bg-white p-5">
                 <p className="text-sm text-slate-500">
                   Loading available slots...
                 </p>
               </section>
-            ) : notAssigned ? (
-              notAssignedBox
-            ) : (
+            )}
+
+            {!isLoading && notAssigned && notAssignedBox}
+
+            {!isLoading && !notAssigned && (
               <>
                 {/* 3. Selected Date Box */}
                 <section className="space-y-1.5">
@@ -960,6 +1191,7 @@ export default function StudentPage() {
                       const key = toDateKey(cellDate);
                       const isSelected = key === selectedDateKey;
                       const hasSlots = slotsByDateKey.has(key);
+                      const hasBookings = appointmentsByDateKey.has(key);
 
                       return (
                         <button
@@ -968,13 +1200,11 @@ export default function StudentPage() {
                           onClick={() => setSelectedDateKey(key)}
                           aria-label={formatReadableDate(cellDate)}
                           aria-pressed={isSelected}
-                          className={`mx-auto flex h-8 w-8 items-center justify-center rounded-full text-sm transition-colors ${
-                            isSelected
-                              ? 'bg-[#0F2A4A] font-semibold text-white'
-                              : hasSlots
-                                ? 'border-2 border-[#0F2A4A] font-medium text-[#0B1F38] hover:bg-[#EDF1F7]'
-                                : 'text-[#0B1F38] hover:bg-[#EDF1F7]'
-                          }`}
+                          className={`mx-auto flex h-8 w-8 items-center justify-center rounded-full text-sm transition-colors ${getMobileDayButtonClass(
+                            isSelected,
+                            hasSlots,
+                            hasBookings,
+                          )}`}
                         >
                           {cellDate.getDate()}
                         </button>
@@ -989,16 +1219,20 @@ export default function StudentPage() {
                     Available slots
                   </h2>
 
-                  {slots.length === 0 ? (
+                  {slots.length === 0 && (
                     <div className="rounded-2xl border border-[#DCE4EF] bg-white p-4 text-sm text-slate-500">
                       Your instructor has no available slots yet. Please check
                       back later.
                     </div>
-                  ) : mobileSelectedDaySlots.length === 0 ? (
+                  )}
+
+                  {slots.length > 0 && mobileSelectedDaySlots.length === 0 && (
                     <div className="rounded-2xl border border-[#DCE4EF] bg-white p-4 text-sm text-slate-500">
                       No available slots for this date.
                     </div>
-                  ) : (
+                  )}
+
+                  {slots.length > 0 && mobileSelectedDaySlots.length > 0 && (
                     <div className="space-y-2.5">
                       {mobileSelectedDaySlots.map((slot) => {
                         const start = new Date(slot.startTime);
@@ -1028,6 +1262,13 @@ export default function StudentPage() {
                   )}
                 </section>
               </>
+            )}
+
+            {!isLoading && (
+              <MyAppointmentsCard
+                appointments={appointments}
+                error={appointmentsError}
+              />
             )}
 
             {/* 6. Mobile Logout Button */}

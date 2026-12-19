@@ -39,7 +39,7 @@ export default function LoginPage() {
     setLoading(true)
     try {
       const session = await login(email.trim(), password)
-      navigate(ROLE_HOME[session.role] || '/login', { replace: true })
+      void navigate(ROLE_HOME[session.role] || '/login', { replace: true })
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
         setFormError('Invalid email or password')

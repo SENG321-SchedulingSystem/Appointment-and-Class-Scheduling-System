@@ -4,13 +4,45 @@
 **Project Name:** Appointment and Class Scheduling System  
 **Academic Semester:** Fall 2026  
 **Institution:** Ankara Science University — Department of Computer Engineering  
-**Releases:** [`sprint-1`](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-1) | [`sprint-2`](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-2) | [`sprint-3`](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-3)  
+**Releases:** [`sprint-1`](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-1) | [`sprint-2`](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-2) | [`sprint-3`](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-3) | [`sprint-4`](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-4)  
 
-This document serves as the formal individual contributions record for **Team 4**, documenting each member's student information, assigned engineering roles, completed deliverables, and verifiable audit trails across GitHub Issues, Pull Requests, Commits, and Peer Reviews across **Sprint 1**, **Sprint 2**, and **Sprint 3**.
+This document serves as the formal individual contributions record for **Team 4**, documenting each member's student information, assigned engineering roles, completed deliverables, and verifiable audit trails across GitHub Issues, Pull Requests, Commits, and Peer Reviews across **Sprint 1**, **Sprint 2**, **Sprint 3**, and **Sprint 4**.
 
 ---
 
-# Part 0: Sprint 3 Individual Contributions (MVP, CI/CD & Test Automation)
+# Part 0: Sprint 4 Individual Contributions (Final Submission)
+
+## Sprint 4 Member Contribution Profiles
+
+### 1. Ayşe Nida Yalçınkaya
+- **Student ID:** 230204063
+- **GitHub Username:** [@anykaya06-cloud](https://github.com/anykaya06-cloud)
+- **Assigned Role (Sprint 4):** Scrum Master & Agile Process Coach
+- **Primary Responsibilities:**
+  - Planned Sprint 4 in [Issue #160](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/160) (agenda, task order, internal target date before the December 27 deadline) and posted the async stand-ups #1 and #2 there.
+  - Maintained the GitHub Project board: created the Sprint 4 milestone, completed the missing Sprint 1 (12 issues) and Sprint 2 (17 issues) milestones, and added a Priority field for the user stories and a board view for each sprint.
+  - Authored the Sprint 4 RACI matrix in [`docs/RACI_Matrix.md`](docs/RACI_Matrix.md) for all 17 final deliverables.
+  - Updated the [`README.md`](README.md): instructions for running all four test suites, the current CI checks, and links to the Sprint 4 documents.
+  - Updated the UI/UX Specification ([`docs/UI_UX_Specification.md`](docs/UI_UX_Specification.md)) to `openapi.yaml` v0.4.0 with the "My Appointments" and "My Students" cards, their empty and error states, and screenshots.
+  - Fixed the last three SonarQube Cloud findings (rule S9383, unhandled promise) in `LoginPage.jsx`, `AdminLayout.jsx` and `PageLayout.jsx`.
+  - Reported a defect while reviewing PR #206: after a re-assignment, the student page showed the name of the previous instructor. It was fixed with two regression tests before the merge.
+- **Assigned & Authored Issues (Sprint 4):**
+  - [Issue #160](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/160): `[Scrum] Sprint 4 Planning (Final Submission)` (Author & Assignee)
+  - [Issue #161](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/161): `[Scrum] Update RACI Matrix for Sprint 4` (Author & Assignee)
+  - [Issue #213](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/213): `[Task]: Fix remaining SonarQube Cloud findings in the frontend` (Author & Assignee)
+  - [Issue #215](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/215): `[Task]: Update UI/UX Specification for US-06 and US-07` (Author & Assignee)
+  - [Issue #217](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/217): `[Scrum] Sprint 4 Retrospective and README update` (Author & Assignee)
+  - [Issue #219](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/219): `[Task]: Add Sprint 4 section to CONTRIBUTIONS.md` (Author & Assignee)
+- **Pull Requests (Sprint 4):**
+  - [PR #162](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/162): `docs(raci): add Sprint 4 RACI matrix (#161)` (Merged)
+  - [PR #214](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/214): `fix(frontend): resolve remaining SonarQube Cloud findings (#213)` (Merged)
+  - [PR #216](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/216): `docs(ui-spec): add US-06 and US-07 screens (#215)` (Merged)
+  - [PR #218](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/218): `docs(readme): add test commands and Sprint 4 document links (#217)` (Merged)
+- **Peer Review Activity (Sprint 4):** Formally reviewed and approved 11 pull requests across requirements, architecture, DevOps, frontend and QA: PR #168 (product backlog), PR #171 (`openapi.yaml` v0.4.0), PR #172 (architecture alignment), PR #174 (Sprint 2 release notes), PR #178 (SonarQube Cloud in CI), PR #188 (Vitest unit tests), PR #190 (emulator integration tests), PR #206 (US-06 and US-07 screens), PR #208 (US-06 and US-07 end-to-end tests), PR #210 (final test report) and PR #212 (`QA_Strategy.md` update).
+
+---
+
+# Part 1: Sprint 3 Individual Contributions (MVP, CI/CD & Test Automation)
 
 ## Sprint 3 Member Contribution Profiles
 
@@ -185,7 +217,7 @@ This document serves as the formal individual contributions record for **Team 4*
 
 ---
 
-# Part 1: Sprint 2 Individual Contributions (Requirements & Architecture)
+# Part 2: Sprint 2 Individual Contributions (Requirements & Architecture)
 
 ## Sprint 2 Member Contribution Profiles
 
@@ -335,7 +367,7 @@ This document serves as the formal individual contributions record for **Team 4*
 
 ---
 
-# Part 2: Sprint 1 Individual Contributions Archive
+# Part 3: Sprint 1 Individual Contributions Archive
 
 ## Sprint 1 Member Contribution Profiles
 

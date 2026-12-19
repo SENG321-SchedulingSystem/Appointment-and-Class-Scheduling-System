@@ -2,8 +2,8 @@
 
 This backlog specifies the functional requirements, user stories, sub-tasks, Gherkin (`Given-When-Then`) acceptance criteria, effort estimates, dependencies, and assigned engineering owners for the **Appointment and Class Scheduling System**.
 
-**Document Version:** 3.1 (Sprint 4 – Final Release Acceptance)  
-**SRS Reference:** `docs/SRS.md` (`FR-00` - `FR-09`)  
+**Document Version:** 3.2 (Sprint 4 – Final Release Acceptance)  
+**SRS Reference:** `docs/SRS.md` (`FR-00` - `FR-11`)  
 **API Contract Reference:** `openapi.yaml` (`v0.4.0` — MVP delivered under `v0.3.0`)  
 **Product Owner:** Miraç Burak Esentürk  
 **Last Updated:** December 19, 2026
@@ -30,8 +30,8 @@ The product backlog is organized into two primary architectural epics covering t
 | **3** | **US-03** | `#21` | Epic 2: Availability & Booking | As an **Instructor**, I want to add my available teaching hours, view my own slots, and delete unbooked slots so that my assigned students can book appointments with me. | `FR-01`, `FR-02`, `FR-05`, `FR-06`, `FR-07` | **5** | US-01 | Eren Okat (`@erenokt3`) & Miraç Burak Esentürk (`@mburakesenturk`) | Done |
 | **4** | **US-04** | `#22` | Epic 2: Availability & Booking | As a **Student**, I want to view only the available lesson hours of my single assigned instructor so that I can plan an appointment without seeing other students' private bookings. | `FR-01`, `FR-02`, `FR-07` | **3** | US-02, US-03 | Furkan Çelebi (`@furkancelebi06`) & Miraç Burak Esentürk (`@mburakesenturk`) | Done |
 | **5** | **US-05** | `#23` | Epic 2: Availability & Booking | As a **Student**, I want to book an appointment for an available slot of my assigned instructor so that I can complete my lesson reservation safely. | `FR-01`, `FR-02`, `FR-08` | **8** | US-02, US-03, US-04 | Eren Okat (`@erenokt3`) & Miraç Burak Esentürk (`@mburakesenturk`) | Done |
-| **6** | **US-06** | `#205` / `#221` | Epic 2: Availability & Booking | As a **Student** or **Instructor**, I want to view my scheduled appointments with participant details so that students can track their booked lessons and instructors can see which student booked each slot. | `FR-01`, `FR-02`, `FR-07`, `FR-08` | **3** | US-03, US-05 | Furkan Çelebi (`@furkancelebi06`) & Miraç Burak Esentürk (`@mburakesenturk`) | Done |
-| **7** | **US-07** | `#205` / `#221` | Epic 1: Identity & Provisioning | As an **Instructor** or **Admin**, I want to view existing student-instructor assignments so that instructors can see their assigned students and administrators can review current pairings. | `FR-01`, `FR-02`, `FR-04` | **2** | US-02 | Furkan Çelebi (`@furkancelebi06`) & Miraç Burak Esentürk (`@mburakesenturk`) | Done |
+| **6** | **US-06** | `#205` / `#221` | Epic 2: Availability & Booking | As a **Student** or **Instructor**, I want to view my scheduled appointments with participant details so that students can track their booked lessons and instructors can see which student booked each slot. | `FR-01`, `FR-02`, `FR-10` | **3** | US-03, US-05 | Furkan Çelebi (`@furkancelebi06`) & Miraç Burak Esentürk (`@mburakesenturk`) | Done |
+| **7** | **US-07** | `#205` / `#221` | Epic 1: Identity & Provisioning | As an **Instructor** or **Admin**, I want to view existing student-instructor assignments so that instructors can see their assigned students and administrators can review current pairings. | `FR-01`, `FR-02`, `FR-11` | **2** | US-02 | Furkan Çelebi (`@furkancelebi06`) & Miraç Burak Esentürk (`@mburakesenturk`) | Done |
 
 ---
 
@@ -232,13 +232,13 @@ The product backlog is organized into two primary architectural epics covering t
 
 ### US-06: Role-Based Appointment Visibility (`GET /appointments`) — `Done`
 - **User Story:** As a **Student** or **Instructor**, I want to view my scheduled appointments with participant details so that students can track their booked lessons ("My Appointments") and instructors can identify which student booked each slot.
-- **Mapped SRS & Endpoint:** `FR-01`, `FR-02`, `FR-07`, `FR-08` (`GET /appointments`)
+- **Mapped SRS & Endpoint:** `FR-01`, `FR-02`, `FR-10` (`GET /appointments`)
 
 #### Sub-Tasks
 - [x] **Task 6.1:** Define `GET /appointments` schema and role-based response payloads in `openapi.yaml` (`v0.4.0`) (Owner: Eren `@erenokt3`, PR `#171`).
 - [x] **Task 6.2:** Implement read-only `GET /appointments` for `STUDENT` (own appointments with instructor metadata) and `INSTRUCTOR` (booked slots with student metadata) with automated unit and integration tests (Owner: Furkan `@furkancelebi06`, PR `#180`).
 - [x] **Task 6.3:** Integrate "My Appointments" list and own-booked slot calendar indicator in Screen 4 (`StudentPage.jsx`), display student details on `BOOKED` slots in Screen 3 (`InstructorPage.jsx`), and add Vitest unit test suites (Owner: Miraç `@mburakesenturk`, Issue `#205` / PR `#206`).
-- [x] **Task 6.4:** Cover `GET /appointments` flows in automated tests and live production UAT sign-off (Owners: Merve `@MRVMerve` & Miraç `@mburakesenturk`, Issue `#221`).
+- [x] **Task 6.4:** Cover `GET /appointments` flows in automated E2E tests and live production UAT sign-off (Owners: Merve `@MRVMerve` [PR `#208`] & Miraç `@mburakesenturk` [Issue `#221`]).
 
 #### Acceptance Criteria (Given-When-Then)
     Scenario 1: Student views their own booked appointments
@@ -268,13 +268,13 @@ The product backlog is organized into two primary architectural epics covering t
 
 ### US-07: Role-Based Assignment Listing (`GET /assignments`) — `Done`
 - **User Story:** As an **Instructor** or **Admin**, I want to view existing student-instructor assignments so that instructors can see their assigned students ("My Students") and administrators can review active pairings.
-- **Mapped SRS & Endpoint:** `FR-01`, `FR-02`, `FR-04` (`GET /assignments`)
+- **Mapped SRS & Endpoint:** `FR-01`, `FR-02`, `FR-11` (`GET /assignments`)
 
 #### Sub-Tasks
 - [x] **Task 7.1:** Define `GET /assignments` contract for `INSTRUCTOR` and `ADMIN` roles in `openapi.yaml` (`v0.4.0`) (Owner: Eren `@erenokt3`, PR `#171`).
 - [x] **Task 7.2:** Implement read-only `GET /assignments` endpoint and automated Jest/integration tests (Owner: Furkan `@furkancelebi06`, PR `#180`).
 - [x] **Task 7.3:** Add the "My Students" assigned-student list to Screen 3 (`InstructorPage.jsx`) with Vitest unit tests (Owner: Miraç `@mburakesenturk`, Issue `#205` / PR `#206`).
-- [x] **Task 7.4:** Cover `GET /assignments` in automated tests and live production UAT verification (Owners: Merve `@MRVMerve` & Miraç `@mburakesenturk`, Issue `#221`).
+- [x] **Task 7.4:** Cover `GET /assignments` in automated E2E tests and live production UAT verification (Owners: Merve `@MRVMerve` [PR `#208`] & Miraç `@mburakesenturk` [Issue `#221`]).
 
 #### Acceptance Criteria (Given-When-Then)
     Scenario 1: Instructor views their assigned students
@@ -315,12 +315,12 @@ The product backlog is organized into two primary architectural epics covering t
   2. **System Boundary Alignment:** Introduces a new financial/credit accounting domain outside the approved `docs/SRS.md` and `docs/system-boundary.md` scope.
   3. **Final Submission Priority (December 27, 2026):** Protects delivery quality for high-weight final criteria (E2E and Integration test reports, SonarQube technical debt remediation, one-command Docker recovery, and jury architectural defense).
 - **Appointment Cancellation / Rescheduling:** Canceling or modifying confirmed appointments (`DELETE /appointments/{id}`) is deferred to future releases.
-- **Multi-Instructor Assignment:** Each student remains restricted to a single active instructor in `v1.0`.
+- **Multi-Instructor Assignment:** Each student remains restricted to a single active instructor in `v1.1.0`.
 
 ---
 
 ## 6. Traceability, Quality Assurance & Final Release Sign-Off
-- **SRS & API Contract Mapping:** Every user story maps directly to functional requirements in `docs/SRS.md` (`FR-00` - `FR-09`) and operations in `openapi.yaml` (`v0.4.0`: `POST /auth/login`, `POST /users`, `GET /users`, `POST /assignments`, `GET /assignments`, `POST /availability`, `DELETE /availability/{id}`, `GET /availability`, `POST /appointments`, `GET /appointments`).
-- **Quality Assurance:** Every Gherkin acceptance criterion corresponds directly to automated Jest unit/integration tests, Firestore Emulator integration tests, Vitest frontend unit tests (111 passing tests, 92.15% line coverage), Playwright E2E scenarios, SonarQube quality gates (Grade A), and live production UAT verification (`#139`, `#221`, `docs/Test_Report.md`, `docs/QA_Strategy.md`).
+- **SRS & API Contract Mapping:** Every user story maps directly to functional requirements in `docs/SRS.md` (`FR-00` - `FR-11`) and operations in `openapi.yaml` (`v0.4.0`: `POST /auth/login`, `POST /users`, `GET /users`, `POST /assignments`, `GET /assignments`, `POST /availability`, `DELETE /availability/{id}`, `GET /availability`, `POST /appointments`, `GET /appointments`).
+- **Quality Assurance:** Every Gherkin acceptance criterion corresponds directly to automated Jest unit/integration tests, Firestore Emulator integration tests, Vitest frontend unit tests (111 passing tests, 92.15% line coverage), Playwright E2E scenarios (PR `#208`), SonarQube Cloud checks (Quality Gate Passed, A ratings), and live production UAT verification (`#139`, `#221`, `docs/Test_Report.md`, `docs/QA_Strategy.md`).
 - **Architectural Scope:** Aligns strictly with the system boundary and component definitions documented in `docs/system-boundary.md`, `docs/Architecture.md`, and `docs/Deployment_Architecture.md`.
-- **Final Release Acceptance Sign-Off (Product Owner):** All 7 scoped user stories (`US-01`–`US-07`, 29/29 SP) meet their Gherkin acceptance criteria, OpenAPI `v0.4.0` contract definitions, automated CI/SonarQube quality gates, and live production UAT verification (`#139` & `#221`). Approved for Sprint 4 final release (`v1.0.0`) by **Miraç Burak Esentürk** (`@mburakesenturk`) on **December 19, 2026**.
+- **Final Release Acceptance Sign-Off (Product Owner):** All 7 scoped user stories (`US-01`–`US-07`, 29/29 SP) meet their Gherkin acceptance criteria, OpenAPI `v0.4.0` contract definitions, automated CI and SonarQube Cloud checks (Quality Gate Passed, A ratings), and live production UAT verification (`#139` & `#221`). Approved for Sprint 4 final release (`v1.1.0` / `sprint-4`) by **Miraç Burak Esentürk** (`@mburakesenturk`) on **December 19, 2026**.

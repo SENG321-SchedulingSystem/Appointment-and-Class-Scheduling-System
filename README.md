@@ -50,6 +50,20 @@ docker compose up --build
 
 > **Note:** The local Firestore emulator runs without a persistent volume, so data is cleared on `docker compose down` and demo accounts are automatically re-seeded on the next startup.
 
+## Running Tests
+
+Run `npm ci` in the related folder first.
+
+| Suite | Folder | Command |
+| :--- | :--- | :--- |
+| Backend unit tests (Jest) | `backend/` | `npm test` |
+| Backend integration tests (Firestore Emulator) | `backend/` | `npm run test:integration` |
+| Frontend unit tests (Vitest) | `frontend/` | `npm test` |
+| End-to-end tests (Playwright) | `e2e/` | `npm test` |
+
+* **Integration tests:** start the emulator with `npm run emulator` and set `FIRESTORE_EMULATOR_HOST=localhost:8080` first.
+* **End-to-end tests:** start the system with `docker compose up --build` and run `npx playwright install chromium` once. Details: [e2e/README.md](e2e/README.md)
+
 ## Documentation
 
 | Artifact | Link |
@@ -64,8 +78,11 @@ docker compose up --build
 | API Contract | [openapi.yaml](openapi.yaml) |
 | API Integration Strategy | [docs/API_Integration_Strategy.md](docs/API_Integration_Strategy.md) |
 | QA & Test Strategy | [docs/QA_Strategy.md](docs/QA_Strategy.md) |
-| Sprint 3 Test Report | [docs/Test_Report.md](docs/Test_Report.md) |
-| Sprint 3 Test Evidence | [docs/test-evidence/README.md](docs/test-evidence/README.md) |
+| Test Report | [docs/Test_Report.md](docs/Test_Report.md) |
+| Test Evidence | [docs/test-evidence/README.md](docs/test-evidence/README.md) |
+| End-to-End Tests (Playwright) | [e2e/README.md](e2e/README.md) |
+| SonarQube & Technical Debt Report | [docs/SonarQube_Technical_Debt_Report.md](docs/SonarQube_Technical_Debt_Report.md) |
+| Live Demo Scenario | [docs/Demo_Scenario.md](docs/Demo_Scenario.md) |
 | UML Sequence & Domain Diagrams | [docs/UML_Diagrams.md](docs/UML_Diagrams.md) |
 | Backend API (setup & run) | [backend/README.md](backend/README.md) |
 | Software Requirements Specification | [docs/SRS.md](docs/SRS.md) |
@@ -76,9 +93,11 @@ docker compose up --build
 | Git Workflow & Release Process | [docs/Git_Workflow.md](docs/Git_Workflow.md) |
 | Sprint 2 Release Notes | [docs/Sprint_2_Release_Notes.md](docs/Sprint_2_Release_Notes.md) |
 | Sprint 3 Release Notes | [docs/Sprint_3_Release_Notes.md](docs/Sprint_3_Release_Notes.md) |
+| Sprint 4 Release Notes | [docs/Sprint_4_Release_Notes.md](docs/Sprint_4_Release_Notes.md) |
 | Sprint 1 Retrospective | [docs/sprint-1-retrospective.md](docs/sprint-1-retrospective.md) |
 | Sprint 2 Retrospective | [docs/sprint-2-retrospective.md](docs/sprint-2-retrospective.md) |
 | Sprint 3 Retrospective | [docs/sprint-3-retrospective.md](docs/sprint-3-retrospective.md) |
+| Sprint 4 Retrospective | [docs/sprint-4-retrospective.md](docs/sprint-4-retrospective.md) |
 
 ## Team Roles
 For the detailed responsibility distribution, see the [RACI Matrix](docs/RACI_Matrix.md).
@@ -100,7 +119,7 @@ Full branching, review and release rules: [Git Workflow](docs/Git_Workflow.md)
 ## Team Rules
 * **Issue First:** Every change starts with a GitHub Issue, and the PR references it.
 * **Pull Requests:** Direct pushes to main and develop are blocked.
-* **Merge Requirements:** Every PR needs at least **1 peer review** and **green CI checks** (OpenAPI lint and Markdown/YAML validation) before merging.
+* **Merge Requirements:** Every PR needs at least **1 peer review** and **green CI checks** before merging. The backend tests, the frontend lint and build, and the OpenAPI lint are required by the branch rules. SonarQube Cloud, Playwright E2E, the Docker Compose smoke test and Markdown/YAML validation also run when they apply to the change.
 
 ## License
 This project is licensed under the [MIT License](LICENSE). The rationale is given in the [Project Proposal](docs/project-proposal.md).

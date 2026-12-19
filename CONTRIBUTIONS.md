@@ -40,6 +40,27 @@ This document serves as the formal individual contributions record for **Team 4*
   - [PR #218](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/218): `docs(readme): add test commands and Sprint 4 document links (#217)` (Merged)
 - **Peer Review Activity (Sprint 4):** Formally reviewed and approved 11 pull requests across requirements, architecture, DevOps, frontend and QA: PR #168 (product backlog), PR #171 (`openapi.yaml` v0.4.0), PR #172 (architecture alignment), PR #174 (Sprint 2 release notes), PR #178 (SonarQube Cloud in CI), PR #188 (Vitest unit tests), PR #190 (emulator integration tests), PR #206 (US-06 and US-07 screens), PR #208 (US-06 and US-07 end-to-end tests), PR #210 (final test report) and PR #212 (`QA_Strategy.md` update).
 
+### 2. Eren Okat
+- **Student ID:** 230204008
+- **GitHub Username:** [@erenokt3](https://github.com/erenokt3)
+- **Assigned Role (Sprint 4):** Lead Software Architect & Technical Lead
+- **Primary Responsibilities:**
+  - Upgraded the API contract [`openapi.yaml`](openapi.yaml) from `v0.3.0` to `v0.4.0` ([Issue #169](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/169) / [PR #171](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/171)): added `GET /appointments` (`US-06`, role-scoped for `STUDENT` and `INSTRUCTOR`) and `GET /assignments` (`US-07`, role-scoped for `INSTRUCTOR` and `ADMIN`), defined `AppointmentDetail` and `AssignmentDetail` schemas, added missing `400` error codes (`PAST_START_TIME`, `INVALID_TIME_RANGE`, `SLOT_OVERLAP`, `ROLE_MISMATCH`, `VALIDATION_ERROR`), and added the Render production URL under `servers`.
+  - Aligned the architecture and design documentation with the deployed `v0.4.0` codebase ([Issue #170](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/170) / [PR #172](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/172)):
+    - Updated [`docs/Architecture.md`](docs/Architecture.md) to remove the unused Ajv validator and Prism references from the runtime architecture and document the actual layered backend structure.
+    - Updated [`docs/Deployment_Architecture.md`](docs/Deployment_Architecture.md) to reflect the live Vercel + Render + Cloud Firestore topology instead of the initial Firebase Hosting / Cloud Run draft.
+    - Updated [`docs/UML_Diagrams.md`](docs/UML_Diagrams.md) to remove the Sprint 2 title tag, align sequence/domain diagrams with `v0.4.0`, and resolve outdated open points (`SLOT_IN_PAST` to `PAST_START_TIME`).
+    - Consolidated the five-collection Firestore schema (`users`, `userEmails`, `assignments`, `availabilities`, `appointments`) and standardized the Prism mock server port to `4010` across documentation.
+  - Led technical code reviews across Sprint 4 backend, quality, QA, and documentation PRs, including the `US-06`/`US-07` backend implementation, SonarQube Cloud fixes and technical debt report, and final documentation updates.
+- **Assigned & Authored Issues (Sprint 4):**
+  - [Issue #169](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/169): `[API Contract]: Upgrade openapi.yaml to v0.4.0 (US-06, US-07, 400 error codes, Render URL)` (Author & Assignee)
+  - [Issue #170](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/170): `[Architecture]: Align C4, Deployment, UML, DB schema, and Prism port with v0.4.0` (Author & Assignee)
+  - [Issue #223](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/223): `[Task]: Add Eren Okat Sprint 4 profile to CONTRIBUTIONS.md` (Author & Assignee)
+- **Pull Requests (Sprint 4):**
+  - [PR #171](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/171): `docs(openapi): upgrade contract to v0.4.0 with GET /appointments and GET /assignments (#169)` (Merged)
+  - [PR #172](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/172): `docs(architecture): align C4, Deployment, UML, DB schema, and Prism port with v0.4.0 (#170)` (Merged)
+- **Peer Review Activity (Sprint 4):** Formally reviewed and approved 12 pull requests across architecture, backend, security, quality, QA, and documentation: PR #162 (Sprint 4 RACI matrix), PR #164 (Playwright E2E tests), PR #166 (frontend `npm audit` fixes), PR #180 (`GET /appointments` and `GET /assignments` backend), PR #182 (SonarQube Cloud findings fixes), PR #194 (live response time measurements), PR #196 (360 px Lighthouse audit and `<main>` root cause), PR #198 (SonarQube & Technical Debt Report), PR #214 (remaining frontend SonarQube fixes), PR #216 (`UI_UX_Specification.md` update for US-06/US-07), PR #218 (`README.md` test commands and Sprint 4 links), and PR #220 (`CONTRIBUTIONS.md` Sprint 4 section).
+
 ---
 
 # Part 1: Sprint 3 Individual Contributions (MVP, CI/CD & Test Automation)

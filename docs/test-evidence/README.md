@@ -1,6 +1,6 @@
 # Test Evidence (Sprint 3 & Sprint 4)
 
-This folder holds the raw evidence behind the measurements in [`docs/Test_Report.md`](../Test_Report.md). Everything here was produced on a **local** setup (Firestore emulator, backend, frontend on the developer's machine). No live system or real user data was used.
+This folder holds the raw evidence behind the measurements in [`docs/Test_Report.md`](../Test_Report.md). Most of it was produced on a **local** setup (Firestore emulator, backend, frontend on the developer's machine). The exception is the response-time measurement of the deployed system (`live_measure.mjs` and `live_results.md`, Sprint 4): it ran against the live deployment with read-only requests and one login, created or changed no data, and its result file contains only response times.
 
 ## Files
 

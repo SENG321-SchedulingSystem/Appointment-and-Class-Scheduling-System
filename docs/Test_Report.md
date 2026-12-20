@@ -491,6 +491,7 @@ Notes for the release decision. Some items below are closed or completed and som
 | QM-06 counted again for v0.4.0: 44 status codes, all with a scenario and an automated test | Section 9.3 |
 | Traceability table of `QA_Strategy.md` extended to US-06 and US-07 (58 scenarios) | Sections 3.1 and 9.3 |
 | Known limitations rewritten; measurements that were not repeated are marked | Sections 9, 9.3, 10 and 11 |
+| Acceptance of US-06 and US-07 by the Product Owner (Issue #221) added | Section 10 |
 
 **Earlier version (Sprint 3).** The version of 2026-12-07 replaced the report of 2026-12-05. The items that were marked "Not measured" or "partly verified" in that version were measured on 2026-12-06 and are now documented in the sections below. The raw evidence is in [`docs/test-evidence/`](test-evidence/README.md).
 
@@ -509,6 +510,6 @@ Notes for the release decision. Some items below are closed or completed and som
 | QM-08 and QM-09 measured again | Sections 9.3 and 10 |
 | Release Readiness section | Section 10 |
 | Tested version, date and CI run updated to the latest `develop` | Header and section 8 |
-| Acceptance of US-01 to US-05 (Issue #139) and of US-06 and US-07 (Issue #221) by the Product Owner | Section 10 |
+| Acceptance test of US-01 to US-05 | Section 10 |
 | `npm audit` result of the frontend analyzed | Section 5.3 |
 | Evidence folder linked | Header and sections 6 and 9 |

@@ -1,6 +1,6 @@
 # Sprint 4 Live Jury Demo Scenario
 
-This document defines the step-by-step live demonstration script for the **SENG 321 – Appointment and Class Scheduling System** final jury presentation (Issue `#175`, Sprint 4 Final Submission). Every URL, credential, UI label, HTTP status/error code, Firestore collection name, and Docker command is aligned with `README.md`, `docker-compose.yml`, `backend/scripts/seed.js`, `backend/src/config/collections.js`, `docs/product-backlog.md`, `openapi.yaml` (`v0.4.0`), and the current React frontend on `develop`.
+This document defines the step-by-step live demonstration script for the **SENG 321 – Appointment and Class Scheduling System** final jury presentation (Issue `#175`, Sprint 4 Final Release `v1.1.0` / `sprint-4`). Every URL, credential, UI label, HTTP status/error code, Firestore collection name, and Docker command is aligned with `README.md`, `docker-compose.yml`, `backend/scripts/seed.js`, `backend/src/config/collections.js`, `docs/product-backlog.md`, `docs/Deployment_Architecture.md`, `docs/Test_Report.md`, `openapi.yaml` (`v0.4.0`), and the React frontend on `develop` (including PR `#206`).
 
 ## 1. Environments and Pre-Demo Setup Checklist
 
@@ -19,10 +19,10 @@ This document defines the step-by-step live demonstration script for the **SENG 
 ### 1.2 Pre-Demo Checklist (T-15 Minutes)
 
 1. **Wake up Render production backend:** Open [https://appointment-and-class-scheduling-system.onrender.com/health/ready](https://appointment-and-class-scheduling-system.onrender.com/health/ready) in a browser tab and confirm a `200 OK` response before entering the jury room.
-2. **Prepare two browser profiles (or one normal + one Incognito window):** Needed to demonstrate concurrent double-booking protection (`409 SLOT_UNAVAILABLE`) with two students side-by-side without logging out.
-3. **Keep a terminal (`curl`) ready for Sprint 4 read-only API verification:** `GET /appointments` (`US-06`) and `GET /assignments` (`US-07`) are live on the backend and exposed in `frontend/src/api/client.js`; until dedicated UI panels are merged, these two endpoints are demonstrated directly via `curl` (or browser DevTools) using the logged-in JWT.
-4. **Pre-pull and verify local Docker stack (for DevOps & Recovery section):** Confirm Docker Desktop is running and images are built so `docker compose up --build` executes smoothly during the live recovery segment.
-5. **Keep Firestore Emulator UI (`http://localhost:4000`) ready in a background tab** when running locally to inspect real-time database writes across `users`, `userEmails`, `assignments`, `availabilities`, and `appointments` if the jury asks.
+2. **Prepare two browser profiles (or one normal + one Incognito window):** Needed to demonstrate live concurrent double-booking protection (`409 SLOT_UNAVAILABLE`) with two students side-by-side without logging out.
+3. **Confirm Sprint 4 UI deployment (PR `#206`):** Hard-refresh `https://seng321-scheduling.vercel.app` (`Ctrl + Shift + R`) so **My Appointments**, own-booked calendar slot indicators (`US-06`), **My Students** (`US-07`), and instructor `Booked` student details are demonstrated directly in the live React UI. *(Keep a terminal ready only if the jury requests raw `curl` inspection for Admin-scope `GET /assignments` or RBAC `403` responses.)*
+4. **Pre-pull and verify local Docker stack (for DevOps & Recovery section):** Confirm Docker Desktop is running and images are built so `docker compose up --build -d` executes smoothly during the live recovery segment.
+5. **Open evidence tabs in background:** GitHub Actions CI status, SonarQube Cloud dashboard (**Quality Gate Passed, A ratings**), UAT Issues (`#139`, `#221`), and Firestore Emulator UI (`http://localhost:4000`) when running locally.
 
 ## 2. Demo Accounts and Seed Data
 
@@ -35,7 +35,7 @@ In `development` mode (local Docker Compose), the `backend-seed` service automat
 | `STUDENT` | Demo Student | `student@example.com` | `Student123` | Auto-seeded (unassigned initially) |
 | `STUDENT` (created live) | Second Student | `student2@example.com` | `Student234` | Created during Step 3.2 |
 
-> **Why initial assignments and slots are empty:** `seed.js` intentionally seeds only base user accounts so the jury sees every end-to-end state transition—including unassigned student protection (`403 INSTRUCTOR_NOT_ASSIGNED`), 1-to-1 assignment, slot publishing, booking, and concurrency conflict—happen live from a clean state.
+> **Why initial assignments and slots are empty:** `seed.js` intentionally seeds only base user accounts so the jury sees every end-to-end state transition—including unassigned student protection (`403 INSTRUCTOR_NOT_ASSIGNED`), 1-to-1 assignment, **My Students** population, slot publishing, booking, **My Appointments** tracking, and live concurrency conflict—happen from a clean state.
 
 ## 3. End-to-End Live Walkthrough (`US-01` – `US-07`)
 
@@ -60,7 +60,7 @@ In `development` mode (local Docker Compose), the `backend-seed` service automat
 
 ### 3.3 Admin: 1-to-1 Student–Instructor Assignment (`US-02`, `US-07`, Screen 2b)
 
-- **Goal:** Assign both demo students to `Demo Instructor` (`POST /assignments`) and verify the persisted 1-to-1 pairings via `GET /assignments` (`US-07`).
+- **Goal:** Assign both demo students to `Demo Instructor` (`POST /assignments`) and establish the active pairings shown in `GET /assignments` (`US-07`).
 - **Steps:**
   1. Click **Pairings** in the left sidebar (`/admin/pairings`, heading **Assign student**).
   2. Point out the on-screen business rule note: `A student has one instructor. Assigning again replaces the current instructor.`
@@ -68,81 +68,61 @@ In `development` mode (local Docker Compose), the `backend-seed` service automat
   4. **Expected Result (`201 Created`):** Green banner displays `Demo Student is now assigned to Demo Instructor`.
   5. Repeat for `Second Student (student2@example.com)` → `Demo Instructor (instructor@example.com)` and click **Assign**.
   6. **Expected Result (`201 Created`):** Green banner displays `Second Student is now assigned to Demo Instructor`.
-  7. **Verify Sprint 4 Read-Only API (`US-07` – Admin scope):** Call `GET /assignments` with the Admin JWT:
-
-     ```bash
-     curl -s -H "Authorization: Bearer $ADMIN_TOKEN" "$API_URL/assignments"
-     ```
-
-     **Expected Result (`200 OK`):** Returns both `AssignmentDetail` records (`studentName`, `studentEmail`, `instructorName`, `instructorEmail`) stored in the `assignments` collection (keyed by `studentId`).
+  7. *(Optional Admin-scope API verification for `US-07`)* If requested by the jury, query `GET /assignments` with the Admin JWT to show all active `AssignmentDetail` records (`studentName`, `studentEmail`, `instructorName`, `instructorEmail`) stored in the `assignments` collection (keyed by `studentId`).
   8. Click **Logout** in the sidebar.
 
-### 3.4 Instructor: Assigned Students API & Availability Management (`US-03`, `US-07`, Screen 3)
+### 3.4 Instructor: "My Students" UI & Availability Management (`US-03`, `US-07`, Screen 3)
 
-- **Goal:** Verify instructor-scoped student listings via `GET /assignments` (`US-07`), publish availability slots (`POST /availability`), test validation guards (`PAST_START_TIME` / `INVALID_TIME_RANGE` / `SLOT_OVERLAP`), and delete an unbooked slot (`DELETE /availability/{id}`).
+- **Goal:** Demonstrate the live **My Students** panel (`GET /assignments`, `US-07`, PR `#206`), publish availability slots (`POST /availability`), test validation guards (`PAST_START_TIME` / `INVALID_TIME_RANGE` / `SLOT_OVERLAP`), and delete an unbooked slot (`DELETE /availability/{id}`).
 - **Steps:**
   1. Sign in as **Instructor** (`instructor@example.com` / `Instructor123`). Verify redirect to `Instructor workspace` (**My availability**).
-  2. **Verify Sprint 4 Read-Only API (`US-07` – Instructor scope):** Call `GET /assignments` with the Instructor JWT:
-
-     ```bash
-     curl -s -H "Authorization: Bearer $INSTRUCTOR_TOKEN" "$API_URL/assignments"
-     ```
-
-     **Expected Result (`200 OK`):** Returns only the students assigned to `Demo Instructor` (`Demo Student` and `Second Student`, with `studentId`, `studentName`, and `studentEmail`). Calling the same endpoint with a `STUDENT` token returns `403 Forbidden`.
+  2. **Verify Sprint 4 UI (`US-07` – Instructor scope):** Direct attention to the **My Students** card on the right panel (powered by `GET /assignments`).
+     - **Expected Result (`200 OK`):** Displays count badge **`2`** and lists both assigned students with full name and email: `Demo Student (student@example.com)` and `Second Student (student2@example.com)`. *(Before assignments are created, this card renders count `0` and `No students assigned yet.`)*
   3. **Validation check (negative test):** In the **Add availability** card on the right, pick a past date/time (or set **End time** before **Start time**) and click **Add slot**.
   4. **Expected Result:** Client-side guard displays `Start time cannot be in the past` (or `End time must be after start time`); the backend also enforces `400 Bad Request` (`PAST_START_TIME`, `INVALID_TIME_RANGE`, and `SLOT_OVERLAP` for overlapping slots).
-  5. **Publish Slot 1 (for live booking):** Select tomorrow's date, **Start time** `10:00`, **End time** `11:00`, and click **Add slot**.
+  5. **Publish Slot 1 (for live booking):** Select tomorrow's date (or the next weekday), **Start time** `10:00`, **End time** `11:00`, and click **Add slot**. *(Rehearsal note: if the selected date falls in next week—for example, when demoing on a weekend and choosing next Monday—use the calendar **Next** button to switch to next week.)*
   6. **Expected Result (`201 Created`):** Banner displays `Slot added` and a dark-navy `Available` card (`10:00–11:00`) appears on the weekly calendar.
-  7. **Publish Slot 2 (for deletion demo):** Select tomorrow's date, **Start time** `14:00`, **End time** `15:00`, and click **Add slot**.
+  7. **Publish Slot 2 (for deletion demo):** Select the same date, **Start time** `14:00`, **End time** `15:00`, and click **Add slot**.
   8. **Delete unbooked slot:** Click the trash icon (`Delete slot`) on the `14:00–15:00` `Available` card.
   9. **Expected Result (`204 No Content`):** Banner displays `Slot deleted` and the `14:00–15:00` slot disappears from the calendar, leaving `10:00–11:00` ready for students.
   10. Click **Logout**.
 
-### 3.5 Student: Booking, Appointments API & Concurrency Conflict (`US-04`, `US-05`, `US-06`, Screen 4)
+### 3.5 Student: Booking, "My Appointments" UI & Live Concurrency Conflict (`US-04`, `US-05`, `US-06`, Screen 4)
 
-- **Goal:** Prove atomic double-booking prevention (`409 SLOT_UNAVAILABLE` via Firestore transaction) and verify Sprint 4's read-only student appointments query via `GET /appointments` (`US-06`).
+- **Goal:** Prove atomic double-booking prevention (`409 SLOT_UNAVAILABLE` via Firestore transaction) across two simultaneous student sessions and demonstrate real-time **My Appointments** and calendar `Booked` visibility (`GET /appointments`, `US-06`, PR `#206`).
 - **Steps:**
   1. **Window A (Normal browser):** Sign in as `student@example.com` / `Student123` (`Demo Student`).
   2. **Window B (Incognito browser):** Sign in as `student2@example.com` / `Student234` (`Second Student`).
-  3. **Verify visibility in both windows (`US-04`):** Both students see the **Your assigned instructor** card and the `10:00–11:00` `Available` slot on tomorrow's date via `GET /availability` (and no other instructor's slots).
-  4. **Select the same slot in both windows:** Click the `10:00–11:00` slot in **Window A** and in **Window B** so both **Selected appointment** cards show tomorrow's `10:00–11:00` slot.
-  5. **Window A books first (`US-05`):** Click **Book appointment** in **Window A**.
-  6. **Expected Result (`201 Created`):**
+  3. **Verify initial state in both windows (`US-04` & `US-06`):**
+     - Both students see the **Your assigned instructor** card and the `10:00–11:00` `Available` slot via `GET /availability` (and no other instructor's slots). *(If the slot is in next week, click **Next** on the calendar.)*
+     - Both **My Appointments** cards show count badge **`0`** and the empty state `You have no booked appointments yet.`
+  4. **Select the same slot in both windows:** Click the `10:00–11:00` slot in **Window A** and in **Window B** so both **Selected appointment** cards show the `10:00–11:00` slot.
+  5. **Window A books first (`US-05` & `US-06`):** Click **Book appointment** in **Window A**.
+  6. **Expected Result (`201 Created` + Live `GET /appointments` refresh):**
      - Green banner displays `Appointment booked for <Day Date Mon>, 10:00–11:00`.
-     - The slot is immediately removed from the available slots calendar in `StudentPage.jsx`.
-  7. **Verify Sprint 4 Read-Only API (`US-06` – Student scope):** Call `GET /appointments` with `Demo Student`'s JWT:
-
-     ```bash
-     curl -s -H "Authorization: Bearer $STUDENT_TOKEN" "$API_URL/appointments"
-     ```
-
-     **Expected Result (`200 OK`):** Returns `Demo Student`'s `SCHEDULED` `AppointmentDetail` record with `instructorId`, `instructorName`, `startTime`, and `endTime` (chronologically ordered).
-  8. **Window B attempts to book the same stale slot:** Click **Book appointment** in **Window B** (without refreshing first).
-  9. **Expected Result (`409 Conflict` – `SLOT_UNAVAILABLE`):**
+     - Even with zero open slots remaining, the calendar stays visible and transitions `10:00–11:00` into a non-interactive green **`10:00–11:00 · Booked ✓`** indicator.
+     - **My Appointments** updates immediately with badge **`1`**, date/time (`10:00–11:00`), `Instructor: Demo Instructor`, and the **`SCHEDULED`** status badge.
+     - *(Optional persistence check)* Press **`F5`** in Window A to prove SPA routing (`vercel.json`) avoids `404` and Firestore persistence retains both **My Appointments** and the calendar **`Booked`** indicator.
+  7. **Window B attempts to book the same stale slot (`409 Conflict`):** Click **Book appointment** in **Window B** (without refreshing first).
+  8. **Expected Result (`409 Conflict` – `SLOT_UNAVAILABLE`):**
      - Backend Firestore transaction rejects the second write atomically.
      - Red error banner displays: `This slot has just been taken by another student. The calendar has been refreshed.`
-     - Window B automatically refreshes and displays `Your instructor has no available slots yet. Please check back later.`
-  10. Click **Logout** in both windows.
+     - Window B automatically refreshes and displays `Your instructor has no available slots yet. Please check back later.`, while its **My Appointments** card remains at **`0`**.
+  9. Click **Logout** in both windows.
 
-### 3.6 Instructor Verification & Booked Slot Protection (`US-03`, `US-06`, Screen 3)
+### 3.6 Instructor Verification: Booked Student Details & Booked Slot Protection (`US-03`, `US-06`, Screen 3)
 
-- **Goal:** Confirm the booked slot updates to `Booked` on the instructor's calendar, verify participant details via `GET /appointments` (`US-06`), and prove a `BOOKED` slot cannot be deleted (`409 Conflict` – `SLOT_ALREADY_BOOKED`).
+- **Goal:** Confirm the booked slot displays the booking student's identity directly on the instructor's calendar (`GET /appointments`, `US-06`, PR `#206`) and prove a `BOOKED` slot cannot be deleted (`409 Conflict` – `SLOT_ALREADY_BOOKED`).
 - **Steps:**
   1. Sign in again as **Instructor** (`instructor@example.com` / `Instructor123`).
-  2. **Verify UI slot state (`US-03`):** On tomorrow's weekly calendar, the `10:00–11:00` slot now renders in slate/grey with status label **Booked**.
-  3. **Verify Sprint 4 Read-Only API (`US-06` – Instructor scope):** Call `GET /appointments` with the Instructor JWT:
-
-     ```bash
-     curl -s -H "Authorization: Bearer $INSTRUCTOR_TOKEN" "$API_URL/appointments"
-     ```
-
-     **Expected Result (`200 OK`):** Returns the `SCHEDULED` booking with `studentName` (`Demo Student`), `studentEmail` (`student@example.com`), `startTime`, and `endTime`. Calling the same endpoint with an `ADMIN` token returns `403 Forbidden`.
-  4. **Booked-slot deletion guard:** Click the trash icon (`Delete slot`) on the `10:00–11:00` **Booked** card.
-  5. **Expected Result (`409 Conflict` – `SLOT_ALREADY_BOOKED`):** Red error banner displays `This slot has already been booked and cannot be deleted` (enforced by both the `InstructorPage.jsx` UI guard and the backend `409 SLOT_ALREADY_BOOKED` contract response in `openapi.yaml`).
+  2. **Verify UI slot state & participant details (`US-03` & `US-06`):** On the weekly calendar, the `10:00–11:00` slot now renders in slate/grey as **`Booked · Demo Student`**.
+     - Hover over the desktop slot card to display the tooltip with the booking student's full name and email (`Demo Student (student@example.com)`). *(On mobile screens, both name and email appear directly inside the card.)*
+  3. **Booked-slot deletion guard:** Click the trash icon (`Delete slot`) on the `10:00–11:00` **Booked** card.
+  4. **Expected Result (`409 Conflict` – `SLOT_ALREADY_BOOKED`):** Red error banner displays `This slot has already been booked and cannot be deleted` (enforced by both the `InstructorPage.jsx` UI guard and the backend `409 SLOT_ALREADY_BOOKED` contract response in `openapi.yaml`).
 
 ## 4. DevOps & Recovery Demo (Docker Compose)
 
-This segment proves one-command clean deployment, fault recovery without data loss, and idempotent re-seeding using `docker-compose.yml`.
+This segment proves one-command clean deployment, fault recovery without data loss, and idempotent re-seeding using `docker-compose.yml` (aligned with `docs/Deployment_Architecture.md` and `docs/test-evidence/docker-recovery-log.txt`).
 
 ### 4.1 One-Command Startup & Startup Chain
 
@@ -161,21 +141,22 @@ docker compose ps
 
 ### 4.2 Fault Injection & Zero-Data-Loss Recovery
 
-1. **Simulate backend API crash:**
+1. **Create a verifiable record before fault injection:** Sign in on `http://localhost:5173` (or create a user/slot/appointment in the local stack) so there is live state in Firestore Emulator to verify after recovery.
+2. **Simulate backend API crash:**
 
    ```bash
    docker compose stop backend
    ```
 
-2. **Show graceful UI handling:** Perform an action in the frontend (e.g., login or load availability). The UI displays `Cannot reach the server, please try again` without crashing the SPA.
-3. **Recover the backend container:**
+3. **Show graceful UI handling:** Perform an action in the frontend (e.g., login or load availability). The UI displays `Cannot reach the server, please try again` without crashing the SPA.
+4. **Recover the backend container:**
 
    ```bash
    docker compose start backend
    curl -i http://localhost:3000/health/ready
    ```
 
-4. **Expected Result:** `/health/ready` returns `200 OK`. Refreshing the browser restores normal operation, and previously created users/slots/appointments remain intact because `firebase-emulator` stayed running on `scheduling-net`.
+5. **Verify zero data loss:** `/health/ready` returns `200 OK`. Refresh the browser (`http://localhost:5173`) and confirm the record created in Step 1 (users, assignments, slots, and appointments) is still present and operational because `firebase-emulator` stayed running on `scheduling-net`.
 
 ### 4.3 Idempotent Re-Seed & Clean Reset
 
@@ -199,24 +180,24 @@ docker compose ps
 
 | Time | Segment | Lead Speaker | Key Artifact / Screen Shown |
 | :--- | :--- | :--- | :--- |
-| `00:00 – 01:30` | Problem Vision, Scope & Sprint 4 Finalization | **Miraç Burak Esentürk** (PO) | `docs/system-vision.md`, `docs/product-backlog.md` |
+| `00:00 – 01:30` | Problem Vision, Scope & Sprint 4 Finalization (`v1.1.0` / `sprint-4`) | **Miraç Burak Esentürk** (PO) | `docs/system-vision.md`, `docs/product-backlog.md` |
 | `01:30 – 03:30` | Architecture, OpenAPI Contract & Concurrency Design | **Eren Okat** (Architect) | `docs/Architecture.md`, `openapi.yaml` (`v0.4.0`) |
-| `03:30 – 07:30` | Live End-to-End Demo (Steps 3.1 – 3.6) | **Furkan Çelebi** (Dev) & **Miraç** | Live Vercel app (2 browser windows) + API `curl` checks |
-| `07:30 – 09:30` | QA Strategy, Automated Tests & Evidence | **Merve Öksüz** (QA) | Jest, Playwright E2E, `docs/Test_Report.md` |
-| `09:30 – 11:30` | CI/CD, SonarCloud & Docker Recovery Demo (Section 4) | **Şükrü Kağan Demir** (DevOps) | GitHub Actions, SonarCloud, local Docker CLI |
-| `11:30 – 12:30` | Agile Process, Sprint Velocity & Retrospectives | **Ayşe Nida Yalçınkaya** (SM) | Project Board, Sprint 1–4 release progression |
+| `03:30 – 07:30` | Live End-to-End Demo (Steps 3.1 – 3.6) | **Furkan Çelebi** (Dev) & **Miraç Burak Esentürk** | Live Vercel app (2 browser windows, `US-01`–`US-07` React UI) |
+| `07:30 – 09:30` | QA Strategy, Automated Tests & Evidence | **Merve Öksüz** (QA) | Jest, Vitest, Playwright E2E, `docs/Test_Report.md` |
+| `09:30 – 11:30` | CI/CD, SonarQube Cloud & Docker Recovery Demo (Section 4) | **Şükrü Kağan Demir** (DevOps) | GitHub Actions, SonarQube Cloud (Quality Gate Passed, A ratings), local Docker CLI |
+| `11:30 – 12:30` | Agile Process, Sprint Velocity & Retrospectives | **Ayşe Nida Yalçınkaya** (SM) | Project Board, Sprint 1–4 (`sprint-4`) release progression |
 | `12:30 – 15:00` | Jury Q&A & Architectural Defense | **All Team Members** | Live Firestore Emulator UI / OpenAPI / Codebase |
 
 ## 6. Jury Q&A Defense Notes
 
-- **Why is the lesson credit / quota system not implemented in this release?**
-  Per Section 5 (*Out of Scope & Future Work*) of `docs/product-backlog.md` and `docs/system-boundary.md`, lesson credits/quotas are explicitly deferred to **Future Work**. Sprint 4 prioritized architectural reliability, read-only visibility (`US-06` `GET /appointments`, `US-07` `GET /assignments`), automated E2E/integration test coverage, SonarCloud quality gates, and one-command Docker recovery over introducing multi-document transaction risk to the verified `US-05` booking path right before final submission.
-- **How do you guarantee no two students can book the same slot simultaneously?**
-  `POST /appointments` executes inside a Firestore transaction on the `availabilities` and `appointments` collections that atomically verifies `slot.status === 'AVAILABLE'`, transitions it to `'BOOKED'`, and writes the appointment record (`status: 'SCHEDULED'`). Any concurrent second request receives `409 Conflict` (`SLOT_UNAVAILABLE`), and `StudentPage` automatically refreshes the calendar.
+- **Why is the lesson credit / quota system not implemented in release `v1.1.0` (`sprint-4`)?**
+  Per Section 5 (*Out of Scope & Future Work*) of `docs/product-backlog.md` and `docs/system-boundary.md`, lesson credits/quotas are explicitly deferred to **Future Work**. Sprint 4 prioritized architectural reliability, read-only visibility (`US-06` `GET /appointments`, `US-07` `GET /assignments`), automated E2E/unit/integration test coverage, SonarQube Cloud (**Quality Gate Passed, A ratings**), and one-command Docker recovery over introducing multi-document transaction risk to the verified `US-05` booking path right before final submission.
+- **How do you guarantee no two students can book the same slot simultaneously, and how is it proven?**
+  `POST /appointments` executes inside a Firestore transaction on the `availabilities` and `appointments` collections that atomically verifies `slot.status === 'AVAILABLE'`, transitions it to `'BOOKED'`, and writes the appointment record (`status: 'SCHEDULED'`). Any competing request receives `409 Conflict` (`SLOT_UNAVAILABLE`), and `StudentPage` automatically refreshes the calendar. Beyond the live 2-window demo, `docs/Test_Report.md` records automated load/concurrency verification via `qa_measure.mjs` running **100 rounds of 10 concurrent booking requests**, where every round deterministically produced exactly **1 × `201 Created`** and **9 × `409 Conflict`**.
 - **How is role-based access control (RBAC) enforced on `GET /assignments`, `GET /appointments`, and `GET /availability`?**
   Per `openapi.yaml` (`v0.4.0`), least-privilege authorization is enforced server-side from the signed JWT:
   - `GET /assignments` (`US-07`) is restricted to `ADMIN` (all active pairings) and `INSTRUCTOR` (only their own assigned students); calling it as a `STUDENT` is explicitly rejected with `403 Forbidden`.
   - `GET /appointments` (`US-06`) is restricted to `STUDENT` (own booked lessons with instructor details) and `INSTRUCTOR` (bookings on their own slots with student details); calling it as an `ADMIN` is explicitly rejected with `403 Forbidden`.
-  - `GET /availability` (`US-04`) returns only `AVAILABLE` slots of the student's single assigned instructor (or `403 INSTRUCTOR_NOT_ASSIGNED` if unassigned or querying another/nonexistent `instructorId`, preventing user enumeration).
+  - `GET /availability` (`US-04`) returns only `AVAILABLE` slots of the student's single assigned instructor; if the student is unassigned or queries another/nonexistent `instructorId`, the backend returns `403 INSTRUCTOR_NOT_ASSIGNED` in both cases to prevent user enumeration.
 - **How is production seeding secured compared to local development?**
   In `backend/scripts/seed.js`, `NODE_ENV=production` refuses to seed default demo credentials (`instructor@example.com`, `student@example.com`) and requires explicit `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` environment variables.

@@ -41,7 +41,7 @@ This document serves as the formal individual contributions record for **Team 4*
 - **Peer Review Activity (Sprint 4):** Formally reviewed and approved 11 pull requests across requirements, architecture, DevOps, frontend and QA: PR #168 (product backlog), PR #171 (`openapi.yaml` v0.4.0), PR #172 (architecture alignment), PR #174 (Sprint 2 release notes), PR #178 (SonarQube Cloud in CI), PR #188 (Vitest unit tests), PR #190 (emulator integration tests), PR #206 (US-06 and US-07 screens), PR #208 (US-06 and US-07 end-to-end tests), PR #210 (final test report) and PR #212 (`QA_Strategy.md` update).
 
 
-### 3. Miraç Burak Esentürk
+### 2. Miraç Burak Esentürk
 - **Student ID:** 230205001
 - **GitHub Username:** [@mburakesenturk](https://github.com/mburakesenturk)
 - **Assigned Role (Sprint 4):** Product Owner & Frontend Developer (`US-06` / `US-07` UI, Vitest Suites, SRS/Backlog/Demo Scenario & Final Release UAT)
@@ -68,7 +68,7 @@ This document serves as the formal individual contributions record for **Team 4*
 - **Peer Review Activity (Sprint 4):** Formally reviewed and approved [PR #186](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/186) and [PR #202](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/202) (and executed merge on PR #202). Also conducted Sprint 4 backlog/contract alignment checks and issued formal Product Owner live production UAT and final release acceptance sign-off across `US-01`–`US-07` (`#221`).
 
 
-### 2. Eren Okat
+### 3. Eren Okat
 - **Student ID:** 230204008
 - **GitHub Username:** [@erenokt3](https://github.com/erenokt3)
 - **Assigned Role (Sprint 4):** Lead Software Architect & Technical Lead

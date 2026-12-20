@@ -143,3 +143,15 @@ This project is licensed under the [MIT License](LICENSE). The rationale is give
 * **Live Deployment:** [Web App](https://seng321-scheduling.vercel.app) and [Backend API](https://appointment-and-class-scheduling-system.onrender.com)
 * **CI Pipeline:** [GitHub Actions](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/actions)
 * **Project Board (Issues):** [SENG 321 Project Board](https://github.com/orgs/SENG321-SchedulingSystem/projects/2)
+
+## Sprint 4 (Final) Submission
+* **Release Tag:** [sprint-4](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-4)
+* **Release Notes:** [Sprint 4 Release Notes](docs/Sprint_4_Release_Notes.md)
+* **Retrospective:** [Sprint 4 Retrospective](docs/sprint-4-retrospective.md)
+* **Test Report:** [Final Test Report](docs/Test_Report.md)
+* **SonarQube & Technical Debt Report:** [SonarQube & Technical Debt Report](docs/SonarQube_Technical_Debt_Report.md)
+* **Live Demo Scenario:** [Demo Scenario](docs/Demo_Scenario.md)
+* **Individual Contributions:** [CONTRIBUTIONS.md](CONTRIBUTIONS.md)
+* **Live Deployment:** [Web App](https://seng321-scheduling.vercel.app) and [Backend API](https://appointment-and-class-scheduling-system.onrender.com)
+* **CI Pipeline:** [GitHub Actions](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/actions)
+* **Project Board (Issues):** [SENG 321 Project Board](https://github.com/orgs/SENG321-SchedulingSystem/projects/2)

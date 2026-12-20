@@ -19,10 +19,11 @@ This document serves as the formal individual contributions record for **Team 4*
 - **GitHub Username:** [@anykaya06-cloud](https://github.com/anykaya06-cloud)
 - **Assigned Role (Sprint 4):** Scrum Master & Agile Process Coach
 - **Primary Responsibilities:**
-  - Planned Sprint 4 in [Issue #160](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/160) (agenda, task order, internal target date before the December 27 deadline) and posted the async stand-ups #1 and #2 there.
+  - Planned Sprint 4 in [Issue #160](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/160) (agenda, task order, internal target date before the December 27 deadline) and posted the async stand-ups #1, #2 and #3 there.
   - Maintained the GitHub Project board: created the Sprint 4 milestone, completed the missing Sprint 1 (12 issues) and Sprint 2 (17 issues) milestones, and added a Priority field for the user stories and a board view for each sprint.
   - Authored the Sprint 4 RACI matrix in [`docs/RACI_Matrix.md`](docs/RACI_Matrix.md) for all 17 final deliverables.
-  - Updated the [`README.md`](README.md): instructions for running all four test suites, the current CI checks, and links to the Sprint 4 documents.
+  - Updated the [`README.md`](README.md): instructions for running all four test suites, the current CI checks, links to the Sprint 4 documents, and the Sprint 4 (Final) Submission section.
+  - Wrote the Sprint 4 retrospective ([`docs/sprint-4-retrospective.md`](docs/sprint-4-retrospective.md)): deliverables, sprint numbers, impediments, and the status of the Sprint 3 action items.
   - Updated the UI/UX Specification ([`docs/UI_UX_Specification.md`](docs/UI_UX_Specification.md)) to `openapi.yaml` v0.4.0 with the "My Appointments" and "My Students" cards, their empty and error states, and screenshots.
   - Fixed the last three SonarQube Cloud findings (rule S9383, unhandled promise) in `LoginPage.jsx`, `AdminLayout.jsx` and `PageLayout.jsx`.
   - Reported a defect while reviewing PR #206: after a re-assignment, the student page showed the name of the previous instructor. It was fixed with two regression tests before the merge.
@@ -38,7 +39,8 @@ This document serves as the formal individual contributions record for **Team 4*
   - [PR #214](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/214): `fix(frontend): resolve remaining SonarQube Cloud findings (#213)` (Merged)
   - [PR #216](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/216): `docs(ui-spec): add US-06 and US-07 screens (#215)` (Merged)
   - [PR #218](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/218): `docs(readme): add test commands and Sprint 4 document links (#217)` (Merged)
-- **Peer Review Activity (Sprint 4):** Formally reviewed and approved 11 pull requests across requirements, architecture, DevOps, frontend and QA: PR #168 (product backlog), PR #171 (`openapi.yaml` v0.4.0), PR #172 (architecture alignment), PR #174 (Sprint 2 release notes), PR #178 (SonarQube Cloud in CI), PR #188 (Vitest unit tests), PR #190 (emulator integration tests), PR #206 (US-06 and US-07 screens), PR #208 (US-06 and US-07 end-to-end tests), PR #210 (final test report) and PR #212 (`QA_Strategy.md` update).
+  - [PR #220](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/220): `docs(contributions): add Sprint 4 profile for Ayşe Nida Yalçınkaya (#219)` (Merged)
+- **Peer Review Activity (Sprint 4):** Formally reviewed and approved 13 pull requests across requirements, architecture, DevOps, frontend, QA and documentation: PR #168 (product backlog), PR #171 (`openapi.yaml` v0.4.0), PR #172 (architecture alignment), PR #174 (Sprint 2 release notes), PR #178 (SonarQube Cloud in CI), PR #188 (Vitest unit tests), PR #190 (emulator integration tests), PR #206 (US-06 and US-07 screens), PR #208 (US-06 and US-07 end-to-end tests), PR #210 (final test report), PR #212 (`QA_Strategy.md` update), PR #224 (contribution profile of Eren Okat) and PR #232 (Sprint 4 release notes).
 
 ### 2. Miraç Burak Esentürk
 - **Student ID:** 230205001

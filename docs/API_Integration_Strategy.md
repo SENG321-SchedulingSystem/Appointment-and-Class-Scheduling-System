@@ -122,5 +122,5 @@ Points found while integrating the mock server with v0.1.0 and subsequent peer r
 | Missing Problem schema bodies on `Unauthorized` and `Forbidden` | Resolved in v0.2.1 (PR #31 peer review) |
 | Missing 404 and specific 403 on `GET /availability` | Resolved in v0.2.1 (PR #31 peer review) |
 | Missing `info.license` in OpenAPI metadata | Resolved in v0.2.1 (PR #31 peer review, added MIT) |
-| `201` responses of `POST /users`, `POST /assignments` and `POST /availability` have no body, so the client does not receive the created `id` | Open (found in the v0.2.1 verification, to be raised with the architect) |
-| `BadRequest` has no example, so the mock returns the placeholder `code: ERROR_CODE` for every `400` | Open (found in the v0.2.1 verification, to be raised with the architect) |
+| `201` responses of `POST /users`, `POST /assignments` and `POST /availability` have no body, so the client does not receive the created `id` | Resolved in v0.4.0 (PR #171) |
+| `BadRequest` has no example, so the mock returns the placeholder `code: ERROR_CODE` for every `400` | Resolved in v0.4.0 (PR #171) |

@@ -87,6 +87,37 @@ This document serves as the formal individual contributions record for **Team 4*
   - [PR #172](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/172): `docs(architecture): align C4, Deployment, UML, DB schema, and Prism port with v0.4.0 (#170)` (Merged)
 - **Peer Review Activity (Sprint 4):** Formally reviewed and approved 12 pull requests across architecture, backend, security, quality, QA, and documentation: PR #162 (Sprint 4 RACI matrix), PR #164 (Playwright E2E tests), PR #166 (frontend `npm audit` fixes), PR #180 (`GET /appointments` and `GET /assignments` backend), PR #182 (SonarQube Cloud findings fixes), PR #194 (live response time measurements), PR #196 (360 px Lighthouse audit and `<main>` root cause), PR #198 (SonarQube & Technical Debt Report), PR #214 (remaining frontend SonarQube fixes), PR #216 (`UI_UX_Specification.md` update for US-06/US-07), PR #218 (`README.md` test commands and Sprint 4 links), and PR #220 (`CONTRIBUTIONS.md` Sprint 4 section).
 
+### 4. Furkan Çelebi
+- **Student ID:** 230204301
+- **GitHub Username:** [@furkancelebi06](https://github.com/furkancelebi06)
+- **Assigned Role (Sprint 4):** Implementation & Integration Engineer (Backend for `US-06` / `US-07`, SonarQube Fixes & Technical-Debt Report)
+- **Primary Responsibilities:**
+  - Implemented the two read-only endpoints from the `openapi.yaml` `v0.4.0` contract (Issue #179 / PR #180), without changing `POST /appointments` or its booking transaction:
+    - **`GET /appointments` (`US-06`, `FR-10`):** students get only their own bookings, instructors get only bookings on their own slots, and `ADMIN` gets `403`. Optional `from` / `to` filters (ISO-8601 with offsets; a malformed or repeated value returns `400 VALIDATION_ERROR`) and results sorted by `startTime`. Each item is an `AppointmentDetail` with the instructor's and student's names and emails.
+    - **`GET /assignments` (`US-07`, `FR-11`):** instructors get only their own students, `ADMIN` gets every active pairing, and `STUDENT` gets `403`. Each item is an `AssignmentDetail`, sorted by instructor name and then student name.
+    - Added `appointmentRepository.listByAvailabilityIds` (Firestore `in` queries in chunks of 30, Firestore's limit), `assignmentRepository.list` / `listByInstructorId`, a shared `services/userLookup.js` that loads each referenced user once and never returns password hashes, and `validateAppointmentQuery` sharing the `from` / `to` check with `GET /availability`.
+    - Added `api.listAppointments` and `api.listAssignments` to `frontend/src/api/client.js`, which Miraç's Screen 3 and Screen 4 panels use (PR #206).
+    - Backend suite at 15 suites and 190 passing tests after the change, with 100% line coverage on the new services and repositories (`listAppointments.test.js`, `listAssignments.test.js` and the repository tests cover `200`, `400`, `401` and `403`).
+  - Fixed all 8 open SonarQube Cloud findings in `backend/src` and `frontend/src` (Issue #181 / PR #182) without changing business logic or the contract:
+    - **2 bugs** (floating promises, `javascript:S9383`) in `InstructorPage.jsx` and `AssignStudentPage.jsx`.
+    - **1 vulnerability** (CORS injection, `jssecurity:S8348`): `Access-Control-Allow-Origin` is now read from the configured allowlist instead of echoing the request's `Origin`.
+    - **5 code smells** (super-linear regex, `javascript:S8786`): replaced with linear helpers (`stripTrailingSlashes`, `isEmail`). Checked the new email check against the old regex with a 200k random-input comparison (0 mismatches) and moved the frontend check into a shared `frontend/src/utils/email.js` that follows the same rule as the backend.
+    - Added 5 tests (email edge cases and `CORS_ORIGINS` parsing), bringing the backend to 195 passing tests.
+  - Wrote the **SonarQube Fixes & Technical-Debt Report** ([`docs/SonarQube_Technical_Debt_Report.md`](docs/SonarQube_Technical_Debt_Report.md), Issue #197 / PR #198): analysis scope and Quality Gate setup, the `develop` baseline, how each finding was fixed, before/after metrics (findings 8 → 0, technical debt 1h 40min → 0min, ratings C/B/A → A/A/A, 100% coverage on new code) and the remaining technical debt with follow-ups. All numbers come from the SonarQube Cloud Web API.
+  - Resolved the frontend `npm audit` findings (Issue #165 / PR #166): updated `cross-spawn` (critical) and `minimatch` (low) in `frontend/package-lock.json`, leaving `npm audit` at 0 vulnerabilities. Both are dev dependencies, so the production bundle was unaffected.
+- **Assigned & Authored Issues (Sprint 4):**
+  - [Issue #165](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/165): `chore(frontend): resolve npm audit vulnerabilities` (Author & Assignee)
+  - [Issue #179](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/179): `[Backend]: Implement GET /appointments (US-06) and GET /assignments (US-07) with client.js methods` (Author & Assignee)
+  - [Issue #181](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/181): `[Code Quality]: Fix SonarQube Cloud findings in backend/src and frontend/src` (Author & Assignee)
+  - [Issue #197](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/197): `[Task]: docs(quality): add SonarQube & Technical Debt Report for Sprint 4` (Author & Assignee)
+  - [Issue #225](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/225): `[Task]: Add Furkan Çelebi Sprint 4 profile to CONTRIBUTIONS.md` (Author & Assignee)
+- **Pull Requests (Sprint 4):**
+  - [PR #166](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/166): `chore(frontend): resolve npm audit vulnerabilities (#165)` (Merged)
+  - [PR #180](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/180): `feat(api): implement GET /appointments (US-06) and GET /assignments (US-07) (#179)` (Merged)
+  - [PR #182](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/182): `fix(quality): resolve SonarQube Cloud findings in backend and frontend` (Merged)
+  - [PR #198](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/198): `docs(quality): add SonarQube & Technical Debt Report for Sprint 4 (#197)` (Merged)
+- **Peer Review Activity (Sprint 4):** Formally reviewed and approved 3 pull requests across CI/DevOps and documentation: PR #184 (SonarQube Cloud coverage exclusion until Vitest LCOV is added), PR #200 (Docker base images moved to AWS ECR Public) and PR #222 (Sprint 4 product backlog, SRS, Demo Scenario and Product Owner final release sign-off). For PR #222, checked the Demo Scenario UI labels against the frontend code and the test figures against `docs/Test_Report.md`.
+
 ---
 
 # Part 1: Sprint 3 Individual Contributions (MVP, CI/CD & Test Automation)

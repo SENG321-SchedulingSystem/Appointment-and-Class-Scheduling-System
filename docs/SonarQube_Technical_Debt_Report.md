@@ -2,12 +2,14 @@
 
 **Project:** Appointment and Class Scheduling System
 **Role Owner:** Furkan Çelebi (Implementation & Integration Engineer)
-**Report Date:** 2026-12-16
+**Report Date:** 2026-12-16 (updated 2026-12-20, see section 7)
 **Analysed Versions:** baseline = `develop` at commit `afdea30` (SonarQube Cloud analysis 2026-12-16 18:10 UTC); after = [PR #182](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/182) (`fix/issue-181-sonarcloud-findings` at `64938d0`, merged with `develop` at `afdea30`)
 **Dashboard:** [SonarQube Cloud Overview](https://sonarcloud.io/project/overview?id=SENG321-SchedulingSystem_Appointment-and-Class-Scheduling-System)
 **Related Documents:** [`NFR_Quality_Measures.md`](NFR_Quality_Measures.md), [`QA_Strategy.md`](QA_Strategy.md), [`Test_Report.md`](Test_Report.md), [`RACI_Matrix.md`](RACI_Matrix.md)
 
 This report documents the static analysis setup, the findings of the first full SonarQube Cloud analysis, how each finding was fixed, and the technical debt that remains. All numbers come from the SonarQube Cloud Web API (`api/measures/component`, `api/issues/search`, `api/qualitygates/project_status`) for the analyses named above.
+
+Sections 1 to 6 are the 2026-12-16 snapshot. The changes made after it, the frontend coverage report (PR #202) and the last three findings (PR #214), are described in section 7 with the current `develop` metrics.
 
 ---
 
@@ -136,15 +138,65 @@ SonarQube reports no open issues after PR #182. The items below are not SonarQub
 
 | # | Item | Why it matters | Follow-up |
 |---|---|---|---|
-| 1 | Frontend coverage is not reported to SonarQube. | `frontend/src/**` is excluded from coverage, so frontend changes are not checked by the 80% coverage condition. | PR #188 adds Vitest with an LCOV report. After it is merged, add `frontend/coverage/lcov.info` to `sonar.javascript.lcov.reportPaths` and remove `frontend/src/**` from `sonar.coverage.exclusions`. |
+| 1 | Frontend coverage is not reported to SonarQube. | `frontend/src/**` is excluded from coverage, so frontend changes are not checked by the 80% coverage condition. | **Resolved** by PR #202 (issue #201), see section 7.1. |
 | 2 | High cognitive complexity in the two main screens. | `StudentPage.jsx` (135, 974 lines) and `InstructorPage.jsx` (103, 878 lines) hold data loading, calendar logic and rendering in one component. No rule is broken, but they are the hardest files to change safely. | Possible future refactor: move calendar and list logic into hooks or smaller components. Not planned for Sprint 4 to avoid risk before the final demo. |
 | 3 | `backend/src/config` coverage is 62.9%. | Most uncovered lines are Firebase Admin / Firestore initialisation, which only runs against a real project or the emulator. | Partly covered by the Firestore Emulator integration tests in PR #190. |
 | 4 | `main` still shows the older analysis (2026-12-14). | It was analysed before #178's scope settings, so it also counts 19 findings outside `sonar.sources` (Dockerfiles, workflows, `scripts/seed.js`, `docs/test-evidence`). | Resolved automatically by the final `develop` → `main` release merge. |
 
 ---
 
-## 7. Revision Notes
+## 7. Updates After the First Report
+
+### 7.1 Frontend coverage (PR #202)
+
+PR #202 (issue #201) closed follow-up 1 of section 6. The frontend Vitest suite from PR #188 now sends its LCOV report to SonarQube Cloud.
+
+| Setting | 2026-12-16 | Now |
+|---|---|---|
+| Coverage source (`sonar.javascript.lcov.reportPaths`) | `backend/coverage/lcov.info` | `backend/coverage/lcov.info`, `frontend/coverage/lcov.info` |
+| Excluded from coverage (`sonar.coverage.exclusions`) | `backend/src/server.js`, `frontend/src/**` | `backend/src/server.js`, `frontend/src/main.jsx` (entry points only) |
+| Excluded from analysis (`sonar.exclusions`) | `node_modules`, `dist`, `coverage`, `*.test.js`, `*.spec.js` | Same, plus `*.test.jsx`, `*.spec.jsx` and `frontend/src/test/**` |
+| CI | Backend tests only | The SonarQube Cloud Scan workflow also runs `npm run test:coverage` in `frontend/` before the scan |
+
+Frontend changes are now checked by the `≥ 80%` coverage on new code condition of the Quality Gate.
+
+### 7.2 Last three findings (PR #214)
+
+After this report, SonarQube Cloud showed 3 more open findings on `develop` (issue #213). They used the same rule as findings 1 and 2 in section 3 and were fixed in the same way in PR #214.
+
+| # | Type | Severity | Rule | Location | Effort | Fix |
+|---|---|---|---|---|---|---|
+| 9 | Bug | Major | `javascript:S9383` floating promise | `frontend/src/components/AdminLayout.jsx:12` (logout) | 5min | `navigate()` marked with `void` |
+| 10 | Bug | Major | `javascript:S9383` floating promise | `frontend/src/components/PageLayout.jsx:11` (logout) | 5min | `navigate()` marked with `void` |
+| 11 | Bug | Major | `javascript:S9383` floating promise | `frontend/src/pages/LoginPage.jsx:42` (redirect after login) | 5min | `navigate()` marked with `void` |
+
+The behaviour of the pages did not change. PR #214 reports 111/111 Vitest tests and 38/38 Playwright E2E tests passing.
+
+### 7.3 Current metrics (`develop`, 2026-12-20)
+
+SonarQube Cloud analysis of `develop` at commit `d84a766` (2026-12-20 19:22 UTC):
+
+| Metric | Value |
+|---|---|
+| Open findings (Bugs / Vulnerabilities / Code Smells) | **0** (0 / 0 / 0) |
+| Technical debt | **0min** |
+| Reliability / Security / Maintainability rating | **A / A / A** |
+| Security Hotspots | 0 |
+| Coverage (overall) | **89.8%** |
+| Line / condition coverage | 92.9% / 84.9% |
+| `backend/src` coverage | 91.5% (36 of 543 lines uncovered) |
+| `frontend/src` coverage | 88.9% (72 of 984 lines uncovered) |
+| Duplicated lines | 0.0% |
+| Code size | 4,036 lines of code |
+| Quality Gate | Passed |
+
+The overall coverage is lower than the 91.5% in section 5 because the frontend is now part of the calculation, not because backend coverage dropped.
+
+---
+
+## 8. Revision Notes
 
 | Date | Change |
 |---|---|
 | 2026-12-16 | First version (issue #197). |
+| 2026-12-20 | Added section 7: frontend coverage (PR #202), the three findings fixed in PR #214, and the current `develop` metrics. Marked follow-up 1 in section 6 as resolved. |

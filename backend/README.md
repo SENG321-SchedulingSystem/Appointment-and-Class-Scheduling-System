@@ -88,7 +88,7 @@ docker run -p 3000:3000 \
   scheduling-backend
 ```
 
-The image uses `node:22-alpine`, runs as the non-root `node` user and has a `HEALTHCHECK` on `/health`.
+The image uses `public.ecr.aws/docker/library/node:22-alpine`, runs as the non-root `node` user and has a `HEALTHCHECK` on `/health`.
 
 ## Folder structure
 

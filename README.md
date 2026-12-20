@@ -139,7 +139,7 @@ This project is licensed under the [MIT License](LICENSE). The rationale is give
 * **Release Tag:** [sprint-3](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-3)
 * **Release Notes:** [Sprint 3 Release Notes](docs/Sprint_3_Release_Notes.md)
 * **Retrospective:** [Sprint 3 Retrospective](docs/sprint-3-retrospective.md)
-* **Test Report:** [Sprint 3 Test Report](docs/Test_Report.md)
+* **Test Report:** [Sprint 3 Test Report](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/blob/sprint-3/docs/Test_Report.md)
 * **Live Deployment:** [Web App](https://seng321-scheduling.vercel.app) and [Backend API](https://appointment-and-class-scheduling-system.onrender.com)
 * **CI Pipeline:** [GitHub Actions](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/actions)
 * **Project Board (Issues):** [SENG 321 Project Board](https://github.com/orgs/SENG321-SchedulingSystem/projects/2)

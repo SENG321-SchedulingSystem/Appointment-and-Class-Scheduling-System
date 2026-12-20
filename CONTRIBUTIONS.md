@@ -154,6 +154,35 @@ This document serves as the formal individual contributions record for **Team 4*
   - [PR #228](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/228): `docs(qa): update NFR and quality measures for Sprint 4 (#227)` (Merged)
 - **Peer Review Activity (Sprint 4):** Formally reviewed and approved 3 pull requests: PR #192 (Docker Compose recovery and idempotent seed evidence), PR #202 (frontend Vitest coverage in SonarQube Cloud) and PR #206 (US-06 and US-07 UI and tests).
 
+### 6. Şükrü Kağan Demir
+- **Student ID:** 230201027
+- **GitHub Username:** [@kagandemir03](https://github.com/kagandemir03)
+- **Assigned Role (Sprint 4):** DevOps & CI/CD Infrastructure Engineer (SonarQube Cloud, Playwright E2E CI, Docker Hardening & Final Release)
+- **Primary Responsibilities:**
+  - Integrated SonarQube Cloud static code analysis into GitHub Actions (`.github/workflows/sonarcloud.yml`, `sonar-project.properties`) with backend Jest LCOV coverage ingestion (Issue #177 / PR #178), configured `develop` as a long-lived branch and temporarily scoped frontend coverage exclusions until Vitest LCOV was ready (Issue #183 / PR #184), and subsequently wired frontend Vitest LCOV reporting (`frontend/coverage/lcov.info`) into SonarQube Cloud with zero scanner warnings (Issue #201 / PR #202).
+  - Automated end-to-end verification in CI by creating the Playwright E2E GitHub Actions workflow (`.github/workflows/e2e.yml`) executing against the isolated full-stack Docker Compose environment on pull requests and pushes (Issue #185 / PR #186).
+  - Executed and archived clean-environment Docker Compose fault-recovery (`stop`/`start` backend without data loss) and idempotent `backend-seed` verification logs in [`docs/test-evidence/docker-recovery-log.txt`](docs/test-evidence/docker-recovery-log.txt) (Issue #191 / PR #192).
+  - Resolved recurring CI `401 Unauthorized` / `429 Too Many Requests` Docker Hub pull failures by migrating all three container base images (`backend/Dockerfile`, `frontend/Dockerfile`, `docker/firebase-emulator/Dockerfile`) to official AWS ECR Public images (`public.ecr.aws/docker/library/node:22-alpine` and `public.ecr.aws/nginx/nginx-unprivileged:1.27-alpine`) (Issue #199 / PR #200).
+  - Cleaned up Sprint 2 release notes metadata (Issue #173 / PR #174), authored the Sprint 4 Final Delivery Release Notes ([`docs/Sprint_4_Release_Notes.md`](docs/Sprint_4_Release_Notes.md)), synchronized Docker base image documentation in `docs/Architecture.md` and `backend/README.md` with AWS ECR Public, and managed repository hygiene ahead of the final `sprint-4` (`develop` -> `main`) release (Issue #231).
+- **Assigned & Authored Issues (Sprint 4):**
+  - [Issue #173](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/173): `[Docs]: Remove "Template" label from Sprint 2 Release Notes title` (Author & Assignee)
+  - [Issue #177](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/177): `[CI/CD]: Integrate SonarQube Cloud static code analysis and Jest coverage reporting` (Author & Assignee)
+  - [Issue #183](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/183): `[CI/CD]: Exclude frontend/src from SonarCloud coverage until Vitest LCOV is added` (Author & Assignee)
+  - [Issue #185](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/185): `[CI/CD]: Add Playwright E2E GitHub Actions workflow against Docker Compose stack` (Author & Assignee)
+  - [Issue #191](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/191): `docs: verify and archive Sprint 4 Docker Compose recovery and idempotent seed evidence` (Author & Assignee)
+  - [Issue #199](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/199): `[Bug]: Playwright E2E and Docker workflows fail with Docker Hub 429/401 rate-limit errors` (Author & Assignee)
+  - [Issue #201](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/201): `ci(sonar): integrate frontend Vitest LCOV coverage into SonarQube Cloud` (Author & Assignee)
+  - [Issue #231](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/231): `docs: add Sprint 4 Release Notes, Kağan Sprint 4 profile, and sync ECR Public image refs` (Author & Assignee)
+- **Pull Requests (Sprint 4):**
+  - [PR #174](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/174): `docs(release): remove Template label from Sprint 2 release notes title` (Merged)
+  - [PR #178](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/178): `ci(sonar): integrate SonarQube Cloud static analysis with backend coverage` (Merged)
+  - [PR #184](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/184): `ci(sonar): exclude frontend/src from coverage until Vitest LCOV is added` (Merged)
+  - [PR #186](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/186): `ci(e2e): add Playwright E2E workflow against Docker Compose stack` (Merged)
+  - [PR #192](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/192): `docs: add Sprint 4 Docker Compose recovery and idempotent seed evidence` (Merged)
+  - [PR #200](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/200): `ci(docker): switch base images to official AWS ECR Public (#199)` (Merged)
+  - [PR #202](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/202): `ci(sonar): integrate frontend Vitest LCOV coverage into SonarQube Cloud (#201)` (Merged)
+- **Peer Review Activity (Sprint 4):** Formally reviewed 3 pull requests across documentation and backlog governance: reviewed PR #176 (`docs/Demo_Scenario.md`), and formally approved PR #204 (`docs/product-backlog.md` US-06/US-07 task sync) and PR #230 (`CONTRIBUTIONS.md` Sprint 4 profile for Merve Öksüz).
+
 ---
 
 # Part 1: Sprint 3 Individual Contributions (MVP, CI/CD & Test Automation)

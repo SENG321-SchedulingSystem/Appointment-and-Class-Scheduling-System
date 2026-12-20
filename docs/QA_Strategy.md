@@ -26,7 +26,7 @@ A user story is considered "Ready" for implementation and testing only if it mee
 - **409 Conflict:** The resource already exists or is already taken (occupied time slot, duplicate email, deleting an already booked slot).
 
 ## 4. Story-to-Test Traceability
-Stories refer to the backlog issues (US-01 = #19 ... US-05 = #23). US-06 and US-07 were added in Sprint 4 and have no issue number in the backlog yet. Endpoints and status codes follow the API contract in `openapi.yaml` (v0.4.0). Login (`POST /auth/login`) is traced to US-01, user listing (`GET /users`) to US-02, slot deletion to US-03, listing of appointments (`GET /appointments`) to US-06 and listing of assignments (`GET /assignments`) to US-07, as in the product backlog.
+Stories refer to the backlog issues (US-01 = #19 ... US-05 = #23). US-06 and US-07 were added in Sprint 4; their backlog issues are #205 and #221. Endpoints and status codes follow the API contract in `openapi.yaml` (v0.4.0). Login (`POST /auth/login`) is traced to US-01, user listing (`GET /users`) to US-02, slot deletion to US-03, listing of appointments (`GET /appointments`) to US-06 and listing of assignments (`GET /assignments`) to US-07, as in the product backlog.
 
 | Story | Scenario | Endpoint | Expected |
 |-------|----------|----------|----------|

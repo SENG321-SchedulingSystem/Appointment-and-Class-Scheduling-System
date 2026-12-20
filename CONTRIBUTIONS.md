@@ -118,6 +118,42 @@ This document serves as the formal individual contributions record for **Team 4*
   - [PR #198](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/198): `docs(quality): add SonarQube & Technical Debt Report for Sprint 4 (#197)` (Merged)
 - **Peer Review Activity (Sprint 4):** Formally reviewed and approved 3 pull requests across CI/DevOps and documentation: PR #184 (SonarQube Cloud coverage exclusion until Vitest LCOV is added), PR #200 (Docker base images moved to AWS ECR Public) and PR #222 (Sprint 4 product backlog, SRS, Demo Scenario and Product Owner final release sign-off). For PR #222, checked the Demo Scenario UI labels against the frontend code and the test figures against `docs/Test_Report.md`.
 
+### 5. Merve Öksüz
+- **Student ID:** 230204051
+- **GitHub Username:** [@MRVMerve](https://github.com/MRVMerve)
+- **Assigned Role (Sprint 4):** QA & Test Automation Engineer (Playwright E2E, Vitest and Emulator Integration Tests, Live Measurements, Final Test Report & Quality Gate)
+- **Primary Responsibilities:**
+  - Wrote the Playwright end-to-end tests for the MVP flows (Issue #163 / PR #164) and extended them to the two new endpoints, `GET /appointments` (US-06) and `GET /assignments` (US-07) (Issue #207 / PR #208, 18 new tests in `e2e/tests/04-appointments-and-students.spec.js`). The full suite has 38 tests in 4 spec files; the Playwright E2E check passed on PR #208.
+  - Added the first frontend unit tests: Vitest with React Testing Library and an LCOV report (Issue #187 / PR #188). The frontend now has 10 test files and 111 passing tests with 92.15% line coverage.
+  - Added Jest integration tests that run the real Express application against the Firestore Emulator, so the booking transaction and the Firestore queries are tested too (Issue #189 / PR #190): 3 suites and 38 tests.
+  - Measured the deployed system with a read-only script that only sends `GET` requests and one login, with credentials read from environment variables only (Issue #193 / PR #194), and reported the results as measured, including the start-up time of the idle free-tier backend and the requests that did not meet the 200 ms target.
+  - Ran Lighthouse at 360 px and documented the root cause of the `<main>` landmark finding (Issue #195 / PR #196); the Student and Instructor pages score 100 for accessibility.
+  - Wrote the final Sprint 4 Integration and E2E Test Report ([`docs/Test_Report.md`](docs/Test_Report.md), Issue #209 / PR #210): backend 195 tests with 94.93% line coverage, the emulator, Vitest and Playwright results, the live measurements, `npm audit` for the frontend (0 vulnerabilities), and the release gate (QM-08 and QM-09 both 0). After the Scrum Master's reviews, corrected the report where a statement could not be proven (the audit status, the QM-08 definition and the CI re-run history).
+  - Extended the traceability table of [`docs/QA_Strategy.md`](docs/QA_Strategy.md) to US-06 and US-07 and moved it to contract `v0.4.0` (Issue #211 / PR #212): 58 of 58 scenarios are verified, 57 by an automated test and 1 manually, and 44 of 44 status codes of `openapi.yaml` have a test scenario (QM-06).
+  - Updated [`docs/NFR_Quality_Measures.md`](docs/NFR_Quality_Measures.md) to the final Sprint 4 state: test tools, role rules of the two new endpoints, US-06 and US-07 in the story-to-NFR table, and the scope notes (Issue #227 / PR #228).
+- **Assigned & Authored Issues (Sprint 4):**
+  - [Issue #163](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/163): `[Task]: test(e2e): add Playwright end-to-end tests for the MVP flows` (Author & Assignee)
+  - [Issue #187](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/187): `[Task]: test(frontend): add Vitest unit tests with LCOV coverage` (Author & Assignee)
+  - [Issue #189](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/189): `[Task]: test(backend): add Firestore Emulator integration tests` (Author & Assignee)
+  - [Issue #193](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/193): `[Task]: test(live): measure live system response times (Vercel/Render)` (Author & Assignee)
+  - [Issue #195](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/195): `[Task]: test(a11y): Lighthouse 360 px mobile run and root cause of the "main landmark" finding` (Author & Assignee)
+  - [Issue #207](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/207): `[Task]: test(e2e): cover US-06 and US-07 flows` (Author & Assignee)
+  - [Issue #209](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/209): `[Task]: docs(qa): final Sprint 4 integration and E2E test report` (Author & Assignee)
+  - [Issue #211](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/211): `docs(qa): extend QA_Strategy traceability table to US-06 and US-07` (Author & Assignee)
+  - [Issue #227](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/227): `docs(qa): Update NFR and Quality Measures document for Sprint 4` (Author & Assignee)
+  - [Issue #229](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/229): `docs(contributions): add Sprint 4 profile for Merve Öksüz` (Author & Assignee)
+- **Pull Requests (Sprint 4):**
+  - [PR #164](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/164): `test(e2e): add Playwright end-to-end tests for the MVP flows (#163)` (Merged)
+  - [PR #188](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/188): `test(frontend): add Vitest unit tests with LCOV coverage (#187)` (Merged)
+  - [PR #190](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/190): `test(backend): add Firestore Emulator integration tests (#189)` (Merged)
+  - [PR #194](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/194): `test(live): add read-only live system response time measurement (#193)` (Merged)
+  - [PR #196](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/196): `docs(a11y): add 360 px Lighthouse results and root cause of the main landmark finding (#195)` (Merged)
+  - [PR #208](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/208): `test(e2e): cover US-06 and US-07 flows (#207)` (Merged)
+  - [PR #210](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/210): `docs(qa): add final Sprint 4 integration and E2E test report (#209)` (Merged)
+  - [PR #212](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/212): `docs(qa): extend QA_Strategy traceability table to US-06 and US-07 (#211)` (Merged)
+  - [PR #228](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/228): `docs(qa): update NFR and quality measures for Sprint 4 (#227)` (Merged)
+- **Peer Review Activity (Sprint 4):** Formally reviewed and approved 3 pull requests: PR #192 (Docker Compose recovery and idempotent seed evidence), PR #202 (frontend Vitest coverage in SonarQube Cloud) and PR #206 (US-06 and US-07 UI and tests).
+
 ---
 
 # Part 1: Sprint 3 Individual Contributions (MVP, CI/CD & Test Automation)

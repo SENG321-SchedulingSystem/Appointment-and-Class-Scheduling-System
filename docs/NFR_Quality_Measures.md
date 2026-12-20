@@ -89,8 +89,8 @@ Shows which NFRs protect each user story of the backlog (`product-backlog.md`).
 | US-03 Instructor availability and slot deletion | #21 | NFR-S1, NFR-S2, NFR-R1, NFR-R2, NFR-R3, NFR-P1, NFR-U1, NFR-U2 |
 | US-04 Student views instructor availability | #22 | NFR-S1, NFR-S2, NFR-R1, NFR-P1, NFR-U1, NFR-U2 |
 | US-05 Concurrency-safe appointment booking | #23 | NFR-C1, NFR-C2, NFR-S1, NFR-S2, NFR-S3, NFR-R1, NFR-R2, NFR-P1, NFR-P2, NFR-U1, NFR-U2, NFR-U3 |
-| US-06 Role-based appointment visibility | - | NFR-S1, NFR-S2, NFR-R1, NFR-R2, NFR-P1, NFR-U1, NFR-U2 |
-| US-07 Role-based assignment listing | - | NFR-S1, NFR-S2, NFR-R1, NFR-P1, NFR-U1, NFR-U2 |
+| US-06 Role-based appointment visibility | #205, #221 | NFR-S1, NFR-S2, NFR-R1, NFR-R2, NFR-P1, NFR-U1, NFR-U2 |
+| US-07 Role-based assignment listing | #205, #221 | NFR-S1, NFR-S2, NFR-R1, NFR-P1, NFR-U1, NFR-U2 |
 | All stories (project level) | - | NFR-M1, NFR-M2, NFR-M3 |
 
 ---

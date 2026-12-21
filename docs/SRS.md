@@ -169,6 +169,7 @@ The system follows an **API-First**, three-tier cloud architecture:
   3. If a student has already booked the slot (`status == "BOOKED"`), direct deletion is prohibited to preserve appointment integrity.
 - **Expected Responses:**
   - `204 No Content`: Slot successfully removed.
+  - `400 Bad Request`: Missing or malformed availability `id` path parameter.
   - `401 Unauthorized`: Missing or invalid JWT.
   - `403 Forbidden`: Slot belongs to another instructor or requester is not an `INSTRUCTOR`.
   - `404 Not Found`: Availability `id` does not exist.
@@ -189,6 +190,7 @@ The system follows an **API-First**, three-tier cloud architecture:
   3. **Admin Access (`ADMIN`):** Not permitted to use this scheduling view (`403 Forbidden`).
 - **Expected Responses:**
   - `200 OK`: Returns an array of availability objects (`id`, `instructorId`, `startTime`, `endTime`, `status`). Returns an empty array `[]` if the assigned instructor has no matching open slots.
+  - `400 Bad Request`: Malformed `from` or `to` ISO-8601 query parameter or invalid `instructorId` parameter format.
   - `401 Unauthorized`: Missing or invalid JWT.
   - `403 Forbidden`: `INSTRUCTOR_NOT_ASSIGNED` (unassigned student or unauthorized/nonexistent `instructorId` queried by a student), or requester is an `ADMIN`, or an `INSTRUCTOR` attempting to view another instructor's slots.
 
@@ -211,15 +213,16 @@ The system follows an **API-First**, three-tier cloud architecture:
   - `409 Conflict`: `SLOT_UNAVAILABLE` - the slot was already booked by another student.
 
 #### FR-10: View Scheduled Appointments (`GET /appointments` - Maps to `US-06`)
-- **Description:** Provides read-only visibility into scheduled appointments with participant metadata, scoped strictly by the authenticated user's role (`STUDENT` or `INSTRUCTOR`).
-- **Inputs:** None (caller identity and role are derived from the JWT).
+- **Description:** Provides read-only visibility into scheduled appointments with participant metadata, scoped strictly by the authenticated user's role (`STUDENT` or `INSTRUCTOR`) and optionally filtered by a time range (`from`, `to`).
+- **Inputs:** Optional query parameters `from` (ISO-8601 timestamp), `to` (ISO-8601 timestamp). Caller identity and role are derived from the JWT.
 - **Business Rules:**
-  1. **Student Access (`STUDENT`):** Returns only the authenticated student's own scheduled appointments (`id`, `availabilityId`, `startTime`, `endTime`, `instructorId`, `instructorName`, `status`), chronologically ordered. Rendered in Screen 4 under **My Appointments** and as non-interactive own-booked indicators on the student calendar.
-  2. **Instructor Access (`INSTRUCTOR`):** Returns only booked appointments on the authenticated instructor's own slots (`id`, `availabilityId`, `startTime`, `endTime`, `studentId`, `studentName`, `studentEmail`, `status`). Rendered on `BOOKED` slots in Screen 3 so the instructor can identify the booking student.
+  1. **Student Access (`STUDENT`):** Returns only the authenticated student's own scheduled appointments (`id`, `availabilityId`, `startTime`, `endTime`, `instructorId`, `instructorName`, `status`), chronologically ordered and filtered by optional `from` / `to` bounds. Rendered in Screen 4 under **My Appointments** and as non-interactive own-booked indicators on the student calendar.
+  2. **Instructor Access (`INSTRUCTOR`):** Returns only booked appointments on the authenticated instructor's own slots (`id`, `availabilityId`, `startTime`, `endTime`, `studentId`, `studentName`, `studentEmail`, `status`), filtered by optional `from` / `to` bounds. Rendered on `BOOKED` slots in Screen 3 so the instructor can identify the booking student.
   3. **Admin Access (`ADMIN`):** Not permitted to query appointment listings (`403 Forbidden`).
-  4. If no scheduled appointments exist for the caller, the system shall return an empty array `[]`.
+  4. If no scheduled appointments match the caller's scope and optional time filter, the system shall return an empty array `[]`.
 - **Expected Responses:**
-  - `200 OK`: Returns an array of `AppointmentDetail` objects matching the caller's role scope (or `[]` if none exist).
+  - `200 OK`: Returns an array of `AppointmentDetail` objects matching the caller's role scope and optional `from`/`to` bounds (or `[]` if none exist).
+  - `400 Bad Request`: Malformed `from` or `to` ISO-8601 query parameter.
   - `401 Unauthorized`: Missing or invalid JWT.
   - `403 Forbidden`: Requester has role `ADMIN`.
 

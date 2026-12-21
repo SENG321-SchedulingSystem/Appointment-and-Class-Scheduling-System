@@ -190,7 +190,7 @@ The system follows an **API-First**, three-tier cloud architecture:
   3. **Admin Access (`ADMIN`):** Not permitted to use this scheduling view (`403 Forbidden`).
 - **Expected Responses:**
   - `200 OK`: Returns an array of availability objects (`id`, `instructorId`, `startTime`, `endTime`, `status`). Returns an empty array `[]` if the assigned instructor has no matching open slots.
-  - `400 Bad Request`: Malformed `from` or `to` ISO-8601 query parameter, invalid date range (`from > to`), or invalid `instructorId` parameter format.
+  - `400 Bad Request`: Malformed `from` or `to` ISO-8601 query parameter or invalid `instructorId` parameter format.
   - `401 Unauthorized`: Missing or invalid JWT.
   - `403 Forbidden`: `INSTRUCTOR_NOT_ASSIGNED` (unassigned student or unauthorized/nonexistent `instructorId` queried by a student), or requester is an `ADMIN`, or an `INSTRUCTOR` attempting to view another instructor's slots.
 
@@ -222,7 +222,7 @@ The system follows an **API-First**, three-tier cloud architecture:
   4. If no scheduled appointments match the caller's scope and optional time filter, the system shall return an empty array `[]`.
 - **Expected Responses:**
   - `200 OK`: Returns an array of `AppointmentDetail` objects matching the caller's role scope and optional `from`/`to` bounds (or `[]` if none exist).
-  - `400 Bad Request`: Malformed `from` or `to` ISO-8601 query parameter or invalid date range (`from > to`).
+  - `400 Bad Request`: Malformed `from` or `to` ISO-8601 query parameter.
   - `401 Unauthorized`: Missing or invalid JWT.
   - `403 Forbidden`: Requester has role `ADMIN`.
 

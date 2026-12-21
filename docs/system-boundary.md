@@ -55,7 +55,7 @@ graph TD
 - **Calendar & Availability Management (`US-03`, `US-04`):**
   - Forward-looking availability slot creation by instructors (`POST /availability`) with strict validation disallowing past start times, invalid date ranges, or overlapping intervals (`400 Bad Request`).
   - Deletion of unbooked (`AVAILABLE`) slots (`DELETE /availability/{id}` returning `204 No Content`), while protecting `BOOKED` slots (`409 Conflict` – `SLOT_ALREADY_BOOKED`).
-  - Role-scoped availability queries (`GET /availability`) supporting optional `from`/`to` time bounds (`400` on invalid range), hiding booked slots from students, and returning `403 INSTRUCTOR_NOT_ASSIGNED` for unassigned students or unauthorized `instructorId` queries.
+  - Role-scoped availability queries (`GET /availability`) supporting optional `from`/`to` time bounds (`400` on malformed dates), hiding booked slots from students, and returning `403 INSTRUCTOR_NOT_ASSIGNED` for unassigned students or unauthorized `instructorId` queries.
 - **Appointment Booking & Visibility (`US-05`, `US-06`):**
   - Atomic booking of available slots (`POST /appointments`) returning `201 Created` (`SCHEDULED`) and deterministic race-condition handling returning `409 Conflict` (`SLOT_UNAVAILABLE`).
   - Role-scoped read-only appointment visibility (`GET /appointments`) with optional `from`/`to` filtering: students view their own booked lessons (**My Appointments** and own-booked calendar indicators), instructors see booking student details on their `BOOKED` slots, and administrators receive `403 Forbidden`.
@@ -78,7 +78,7 @@ The following capabilities are deliberately excluded from release `v1.1.0` (`spr
 
 ### Constraints
 - **Architectural Constraint (API-First):** All client-server communication must strictly conform to `openapi.yaml` (`v0.4.0`); backend endpoints and client services cannot deviate from the defined schema.
-- **Security Constraint:** Except for `POST /auth/login` and health probes (`/health/live`, `/health/ready`), all routes require a valid Bearer JWT. User roles are validated server-side on every protected request.
+- **Security Constraint:** Except for `POST /auth/login` and health probes (`/health`, `/health/ready`), all routes require a valid Bearer JWT. User roles are validated server-side on every protected request.
 - **Temporal Constraint:** All timestamps must be represented in ISO-8601 UTC format (`YYYY-MM-DDTHH:mm:ssZ`) to prevent timezone inconsistencies across clients.
 - **Platform Constraint:** Release `v1.1.0` targets responsive modern desktop and mobile web browsers; native mobile wrappers are not supported.
 

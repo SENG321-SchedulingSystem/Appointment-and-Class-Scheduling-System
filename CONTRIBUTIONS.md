@@ -43,7 +43,7 @@ This document serves as the formal individual contributions record for **Team 4*
   - [PR #220](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/220): `docs(contributions): add Sprint 4 profile for Ayşe Nida Yalçınkaya (#219)` (Merged)
   - [PR #233](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/233): `docs(retro): add Sprint 4 retrospective and final submission section (#217)` (Merged)
   - [PR #247](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/247): `docs: final corrections in README, UI/UX Specification, RACI Matrix and CONTRIBUTIONS.md (#246)` (Merged)
-- **Peer Review Activity (Sprint 4):** Formally reviewed and approved 16 pull requests across requirements, architecture, DevOps, frontend, QA and documentation: PR #168 (product backlog), PR #171 (`openapi.yaml` v0.4.0), PR #172 (architecture alignment), PR #174 (Sprint 2 release notes), PR #178 (SonarQube Cloud in CI), PR #188 (Vitest unit tests), PR #190 (emulator integration tests), PR #206 (US-06 and US-07 screens), PR #208 (US-06 and US-07 end-to-end tests), PR #210 (final test report), PR #212 (`QA_Strategy.md` update), PR #224 (contribution profile of Eren Okat), PR #232 (Sprint 4 release notes), PR #239 (acceptance result of US-06 and US-07 in the test report), PR #245 (contribution profile update of Eren Okat) and PR #249 (Demo Scenario, SRS, `REQUIREMENTS.md` and system boundary alignment).
+- **Peer Review Activity (Sprint 4):** Formally reviewed and approved 17 pull requests across requirements, architecture, DevOps, frontend, QA and documentation: PR #168 (product backlog), PR #171 (`openapi.yaml` v0.4.0), PR #172 (architecture alignment), PR #174 (Sprint 2 release notes), PR #178 (SonarQube Cloud in CI), PR #188 (Vitest unit tests), PR #190 (emulator integration tests), PR #206 (US-06 and US-07 screens), PR #208 (US-06 and US-07 end-to-end tests), PR #210 (final test report), PR #212 (`QA_Strategy.md` update), PR #224 (contribution profile of Eren Okat), PR #232 (Sprint 4 release notes), PR #239 (acceptance result of US-06 and US-07 in the test report), PR #245 (contribution profile update of Eren Okat), PR #249 (Demo Scenario, SRS, `REQUIREMENTS.md` and system boundary alignment) and PR #254 (CI workflow name and `Git_Workflow.md` update).
 
 ### 2. Miraç Burak Esentürk
 - **Student ID:** 230205001
@@ -197,6 +197,7 @@ This document serves as the formal individual contributions record for **Team 4*
   - [Issue #199](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/199): `[Bug]: Playwright E2E and Docker workflows fail with Docker Hub 429/401 rate-limit errors` (Author & Assignee)
   - [Issue #201](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/201): `ci(sonar): integrate frontend Vitest LCOV coverage into SonarQube Cloud` (Author & Assignee)
   - [Issue #231](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/231): `docs: add Sprint 4 Release Notes, Kağan Sprint 4 profile, and sync ECR Public image refs` (Author & Assignee)
+  - [Issue #252](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/252): `ci(docs): generalize ci.yml workflow name and add frontend coverage to Git_Workflow.md` (Author & Assignee)
 - **Pull Requests (Sprint 4):**
   - [PR #174](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/174): `docs(release): remove Template label from Sprint 2 release notes title` (Merged)
   - [PR #178](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/178): `ci(sonar): integrate SonarQube Cloud static analysis with backend coverage` (Merged)
@@ -205,7 +206,9 @@ This document serves as the formal individual contributions record for **Team 4*
   - [PR #192](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/192): `docs: add Sprint 4 Docker Compose recovery and idempotent seed evidence` (Merged)
   - [PR #200](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/200): `ci(docker): switch base images to official AWS ECR Public (#199)` (Merged)
   - [PR #202](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/202): `ci(sonar): integrate frontend Vitest LCOV coverage into SonarQube Cloud (#201)` (Merged)
-- **Peer Review Activity (Sprint 4):** Formally reviewed 3 pull requests across documentation and backlog governance: reviewed PR #176 (`docs/Demo_Scenario.md`), and formally approved PR #204 (`docs/product-backlog.md` US-06/US-07 task sync) and PR #230 (`CONTRIBUTIONS.md` Sprint 4 profile for Merve Öksüz).
+  - [PR #232](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/232): `docs: add Sprint 4 Release Notes, Kağan Sprint 4 profile, and sync ECR Public image refs (#231)` (Merged)
+  - [PR #254](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/254): `ci(docs): generalize ci.yml workflow name and add frontend coverage to Git_Workflow.md (#252)` (Merged)
+- **Peer Review Activity (Sprint 4):** Formally reviewed and approved 4 pull requests across documentation and backlog governance: PR #176 (`docs/Demo_Scenario.md`), PR #204 (`docs/product-backlog.md` US-06/US-07 task sync), PR #230 (`CONTRIBUTIONS.md` Sprint 4 profile for Merve Öksüz) and PR #250 (`CONTRIBUTIONS.md` update for Miraç Burak Esentürk).
 
 ## Sprint 4 Contribution Summary Matrix
 
@@ -216,7 +219,7 @@ This document serves as the formal individual contributions record for **Team 4*
 | **Furkan Çelebi** | 230204301 | Implementation & Integration | #166, #180, #182, #198, #226, #235, #237, #241, #243 | #165, #179, #181, #197, #225, #234, #236, #240, #242 | `GET /appointments` and `GET /assignments`, SonarQube Cloud fixes, `docs/SonarQube_Technical_Debt_Report.md`, `npm audit` fixes |
 | **Ayşe Nida Yalçınkaya** | 230204063 | Scrum Master & UI/UX | #162, #214, #216, #218, #220, #233, #247 | #160, #161, #213, #215, #217, #219, #246 | Sprint 4 planning, stand-ups and RACI matrix, `docs/UI_UX_Specification.md`, last three SonarQube Cloud fixes, `README.md`, `sprint-4-retrospective.md` |
 | **Merve Öksüz** | 230204051 | QA & Test Automation | #164, #188, #190, #194, #196, #208, #210, #212, #228, #230, #239 | #163, #187, #189, #193, #195, #207, #209, #211, #227, #229, #238 | Playwright E2E, Vitest and Firestore Emulator integration tests, live measurements, final `docs/Test_Report.md`, `docs/QA_Strategy.md`, `docs/NFR_Quality_Measures.md` |
-| **Şükrü Kağan Demir** | 230201027 | DevOps & CI/CD | #174, #178, #184, #186, #192, #200, #202, #232 | #173, #177, #183, #185, #191, #199, #201, #231, #252 | SonarQube Cloud in CI, Playwright E2E workflow, Docker recovery evidence, AWS ECR Public base images, `docs/Sprint_4_Release_Notes.md` |
+| **Şükrü Kağan Demir** | 230201027 | DevOps & CI/CD | #174, #178, #184, #186, #192, #200, #202, #232, #254 | #173, #177, #183, #185, #191, #199, #201, #231, #252 | SonarQube Cloud in CI, Playwright E2E workflow, Docker recovery evidence, AWS ECR Public base images, `docs/Sprint_4_Release_Notes.md` |
 
 ---
 

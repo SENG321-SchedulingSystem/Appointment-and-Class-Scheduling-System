@@ -454,6 +454,7 @@ Notes for the release decision. Some items below are closed or completed and som
 - NFR-U1: in Sprint 3 Lighthouse scores were measured at 1280 px only; numeric scores at 360 px and on the Sprint 4 screens were added in Sprint 4 (section 9.1).
 - NFR-P1 was measured on the local emulator in Sprint 3. The deployed system was measured in Sprint 4 (section 6.3); three API requests have a p95 of 200 ms or more there, and that measurement is not comparable with the local target.
 - Acceptance of US-01 to US-05 by the Product Owner: completed. The Product Owner tested all five user stories on the live deployment (`https://seng321-scheduling.vercel.app`) on 2026-12-07 and recorded the result with screenshots in [Issue #139](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/139): all five stories PASS, with the sign-off "verified end-to-end on the live deployment without blocking defects and officially accepted". This acceptance test was carried out by the Product Owner, not by QA; QA did not repeat it.
+- Acceptance of US-06 and US-07 by the Product Owner: completed. The Product Owner tested both user stories on the live deployment (`https://seng321-scheduling.vercel.app`) on 2026-12-19, after the merge of PR #206, and recorded the result with screenshots in [Issue #221](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/221). The summary table of the issue lists five checks and all of them are PASS: the "My Students" list of an instructor (empty and filled, US-07), the "My Appointments" list and the calendar indicator of a student (US-06), the name and e-mail of the booking student on a `BOOKED` slot of an instructor (US-06), a regression check for a student who is moved to another instructor, and a hard page reload. All items of the detailed acceptance checklist of the issue are ticked. This acceptance test was also carried out by the Product Owner, not by QA; QA did not repeat it.
 
 ---
 
@@ -490,6 +491,7 @@ Notes for the release decision. Some items below are closed or completed and som
 | QM-06 counted again for v0.4.0: 44 status codes, all with a scenario and an automated test | Section 9.3 |
 | Traceability table of `QA_Strategy.md` extended to US-06 and US-07 (58 scenarios) | Sections 3.1 and 9.3 |
 | Known limitations rewritten; measurements that were not repeated are marked | Sections 9, 9.3, 10 and 11 |
+| Acceptance of US-06 and US-07 by the Product Owner (Issue #221) added | Section 10 |
 
 **Earlier version (Sprint 3).** The version of 2026-12-07 replaced the report of 2026-12-05. The items that were marked "Not measured" or "partly verified" in that version were measured on 2026-12-06 and are now documented in the sections below. The raw evidence is in [`docs/test-evidence/`](test-evidence/README.md).
 

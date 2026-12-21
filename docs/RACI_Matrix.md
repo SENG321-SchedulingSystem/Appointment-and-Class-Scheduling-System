@@ -1,6 +1,6 @@
 # RACI Matrix - SENG 321 Appointment Scheduling System
 
-This document defines the roles and responsibilities of the team members for Sprint 1 and the overall development lifecycle using the RACI framework.
+This document defines the roles and responsibilities of the team members using the RACI framework. The first matrix covers Sprint 1 and the overall development lifecycle; Sprints 2, 3 and 4 each have their own matrix below.
 
 ### Team Roles
 * **Miraç Burak Esentürk:** Product Owner (PO) & Requirements Engineer

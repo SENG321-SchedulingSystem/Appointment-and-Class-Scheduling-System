@@ -12,7 +12,7 @@
 
 ## 1. Purpose
 
-This document describes the screens, user flows and visual rules for the MVP. It connects every screen to the API endpoint it uses, so the frontend can be built against the Prism mock before the backend is ready.
+This document describes the screens, user flows and visual rules of the application and connects every screen to the API endpoint it uses. It was written in Sprint 2, before the frontend was built, and updated in Sprint 4 to match the delivered screens.
 
 ---
 
@@ -53,24 +53,26 @@ Scope rules that affect the UI:
 
 | Role | Hex | Used for |
 |---|---|---|
-| Primary (deep navy) | `#0F2A4A` | Buttons, login side panel, selected day, role badges |
+| Primary (deep navy) | `#0F2A4A` | Buttons, login side panel, selected day, role badges, available slots on the weekly calendar |
 | Primary dark | `#0B1F38` | Headings and emphasized text |
 | Primary light | `#EDF1F7` | Selected menu item, light backgrounds |
 | Primary border | `#DCE4EF` | Card and input borders |
 | Muted navy | `#8FA3BF` | Secondary icons, illustration |
 | Soft navy | `#C9D4E3` | Dividers, disabled states |
-| Success | `#047857` | Available slots, own bookings, success messages |
-| Error | `#B91C1C` | Error text, Delete button |
+| Success | `#047857` | Own bookings, success messages, "Available" label on the instructor mobile list |
+| Error | `#B91C1C` | Error text |
+| Delete | `#DC2626` | Delete button on mobile |
 | Error background | `#FEF2F2` | Error message box |
 | Error border | `#FCA5A5` | Error message box border |
 
-Green and red are used only for meaning (available / success and error / delete), never for decoration.
+Green and red are used only for meaning (green: own booking, success or available; red: error or delete), never for decoration.
 
 ### 3.2 Components
 
 - **Buttons:** primary buttons use the deep navy fill with white text. Destructive actions (Delete) use red.
 - **Inputs:** label above the field, error text below the field in red.
-- **Slot cards:** show time range and status. AVAILABLE in green. BOOKED in grey, without actions.
+- **Slots on the weekly calendar (desktop):** AVAILABLE slots are deep navy with white text. On the instructor calendar, BOOKED slots are light grey and their delete icon is greyed out.
+- **Slots on mobile:** white cards with the time range. The instructor sees the status as text ("Available" in green, "Booked" in grey) and a Delete button on available slots. The student sees only available slots, each with a Book button.
 - **Own bookings (student calendar):** light green with the text "Booked" and a check mark. They cannot be selected.
 - **List cards ("My Appointments", "My Students"):** white card with a title, a count badge and one row per item. An empty list shows a short text instead.
 - **Messages:** errors appear inline next to the related field or at the top of the form, never as pop-up alerts.

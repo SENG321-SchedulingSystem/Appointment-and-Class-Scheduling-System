@@ -8,21 +8,21 @@ This document defines the step-by-step live demonstration script for the **SENG 
 
 | Environment | Component | URL | Health / Verification Endpoint |
 | :--- | :--- | :--- | :--- |
-| **Production (Primary)** | Frontend (Vercel) | [https://seng321-scheduling.vercel.app](https://seng321-scheduling.vercel.app) | Login screen renders (`Sign in`) |
-| **Production (Primary)** | Backend API (Render) | [https://appointment-and-class-scheduling-system.onrender.com](https://appointment-and-class-scheduling-system.onrender.com) | [/health/ready](https://appointment-and-class-scheduling-system.onrender.com/health/ready) returns `200 OK` |
-| **Local Docker (Fallback & Recovery)** | Frontend (SPA) | `http://localhost:5173` | `http://localhost:5173/healthz` |
-| **Local Docker (Fallback & Recovery)** | Backend API | `http://localhost:3000` | `http://localhost:3000/health/ready` |
-| **Local Docker (Fallback & Recovery)** | Firestore Emulator UI | `http://localhost:4000` | Collections (`users`, `userEmails`, `assignments`, `availabilities`, `appointments`) visible |
+| **Local Docker (Primary Live Demo & Recovery)** | Frontend (SPA) | `http://localhost:5173` | `http://localhost:5173/healthz` |
+| **Local Docker (Primary Live Demo & Recovery)** | Backend API | `http://localhost:3000` | `http://localhost:3000/health/ready` |
+| **Local Docker (Primary Live Demo & Recovery)** | Firestore Emulator UI | `http://localhost:4000` | Collections (`users`, `userEmails`, `assignments`, `availabilities`, `appointments`) visible |
+| **Production (Cloud Deployment Showcase)** | Frontend (Vercel) | [https://seng321-scheduling.vercel.app](https://seng321-scheduling.vercel.app) | Login screen renders (`Sign in`) |
+| **Production (Cloud Deployment Showcase)** | Backend API (Render) | [https://appointment-and-class-scheduling-system.onrender.com](https://appointment-and-class-scheduling-system.onrender.com) | [/health/ready](https://appointment-and-class-scheduling-system.onrender.com/health/ready) returns `200 OK` |
 
-> **Render Cold-Start Note:** The production backend runs on Render's free tier and spins down after 15 minutes of inactivity (first request may take up to 50 seconds). Visiting the API root URL directly returns a standard JSON `404` (`ROUTE_NOT_FOUND`), which is expected behavior.
+> **Demo Environment Strategy & Render Cold-Start Note:** Because `backend/scripts/seed.js` auto-seeds all three demo roles (`ADMIN`, `INSTRUCTOR`, `STUDENT`) only in `development` mode (local Docker Compose) while `production` intentionally seeds only the `ADMIN` account, the end-to-end interactive walkthrough (Section 3) and fault-recovery steps (Section 4) run on the **Local Docker** stack (`http://localhost:5173`). The live **Vercel + Render** deployment is showcased directly to verify production availability and `/health/ready`. Note that Render's free tier spins down after 15 minutes of inactivity (first request may take up to 50 seconds), and visiting the API root URL directly returns a standard JSON `404` (`ROUTE_NOT_FOUND`).
 
 ### 1.2 Pre-Demo Checklist (T-15 Minutes)
 
-1. **Wake up Render production backend:** Open [https://appointment-and-class-scheduling-system.onrender.com/health/ready](https://appointment-and-class-scheduling-system.onrender.com/health/ready) in a browser tab and confirm a `200 OK` response before entering the jury room.
-2. **Prepare two browser profiles (or one normal + one Incognito window):** Needed to demonstrate live concurrent double-booking protection (`409 SLOT_UNAVAILABLE`) with two students side-by-side without logging out.
-3. **Confirm Sprint 4 UI deployment (PR `#206`):** Hard-refresh `https://seng321-scheduling.vercel.app` (`Ctrl + Shift + R`) so **My Appointments**, own-booked calendar slot indicators (`US-06`), **My Students** (`US-07`), and instructor `Booked` student details are demonstrated directly in the live React UI. *(Keep a terminal ready only if the jury requests raw `curl` inspection for Admin-scope `GET /assignments` or RBAC `403` responses.)*
-4. **Pre-pull and verify local Docker stack (for DevOps & Recovery section):** Confirm Docker Desktop is running and images are built so `docker compose up --build -d` executes smoothly during the live recovery segment.
-5. **Open evidence tabs in background:** GitHub Actions CI status, SonarQube Cloud dashboard (**Quality Gate Passed, A ratings**), UAT Issues (`#139`, `#221`), and Firestore Emulator UI (`http://localhost:4000`) when running locally.
+1. **Start and verify the local Docker stack (Primary demo environment):** Run `docker compose up --build -d` and confirm `firebase-emulator`, `backend-seed` (exited `0`), `backend` (`http://localhost:3000/health/ready` → `200 OK`), and `frontend` (`http://localhost:5173/healthz`) are all healthy.
+2. **Prepare two browser profiles (or one normal + one Incognito window) on `http://localhost:5173`:** Needed to demonstrate live concurrent double-booking protection (`409 SLOT_UNAVAILABLE`) with two students side-by-side without logging out, plus Sprint 4 UI features (**My Appointments**, own-booked calendar indicators, **My Students**, and instructor `Booked` student details from PR `#206`).
+3. **Wake up and open the live production deployment (Cloud showcase):** Open [https://appointment-and-class-scheduling-system.onrender.com/health/ready](https://appointment-and-class-scheduling-system.onrender.com/health/ready) (confirm `200 OK`) and keep [https://seng321-scheduling.vercel.app](https://seng321-scheduling.vercel.app) open in a dedicated tab to showcase the live cloud deployment to the jury.
+4. **Keep Firestore Emulator UI (`http://localhost:4000`) ready in a background tab** to inspect real-time database writes across `users`, `userEmails`, `assignments`, `availabilities`, and `appointments` during the local Docker demo if the jury asks.
+5. **Open evidence tabs in background:** GitHub Actions CI status, SonarQube Cloud dashboard (**Quality Gate Passed, A ratings**), and UAT Issues (`#139`, `#221`). *(Keep a terminal ready only if the jury requests raw `curl` inspection for Admin-scope `GET /assignments` or RBAC `403` responses.)*
 
 ## 2. Demo Accounts and Seed Data
 
@@ -102,7 +102,7 @@ In `development` mode (local Docker Compose), the `backend-seed` service automat
      - Green banner displays `Appointment booked for <Day Date Mon>, 10:00–11:00`.
      - Even with zero open slots remaining, the calendar stays visible and transitions `10:00–11:00` into a non-interactive green **`10:00–11:00 · Booked ✓`** indicator.
      - **My Appointments** updates immediately with badge **`1`**, date/time (`10:00–11:00`), `Instructor: Demo Instructor`, and the **`SCHEDULED`** status badge.
-     - *(Optional persistence check)* Press **`F5`** in Window A to prove SPA routing (`vercel.json`) avoids `404` and Firestore persistence retains both **My Appointments** and the calendar **`Booked`** indicator.
+     - *(Optional persistence check)* Press **`F5`** in Window A to prove SPA fallback routing avoids `404` (local container routing in Docker; `vercel.json` on Vercel) and Firestore persistence retains both **My Appointments** and the calendar **`Booked`** indicator.
   7. **Window B attempts to book the same stale slot (`409 Conflict`):** Click **Book appointment** in **Window B** (without refreshing first).
   8. **Expected Result (`409 Conflict` – `SLOT_UNAVAILABLE`):**
      - Backend Firestore transaction rejects the second write atomically.
@@ -182,7 +182,7 @@ docker compose ps
 | :--- | :--- | :--- | :--- |
 | `00:00 – 01:30` | Problem Vision, Scope & Sprint 4 Finalization (`v1.1.0` / `sprint-4`) | **Miraç Burak Esentürk** (PO) | `docs/system-vision.md`, `docs/product-backlog.md` |
 | `01:30 – 03:30` | Architecture, OpenAPI Contract & Concurrency Design | **Eren Okat** (Architect) | `docs/Architecture.md`, `openapi.yaml` (`v0.4.0`) |
-| `03:30 – 07:30` | Live End-to-End Demo (Steps 3.1 – 3.6) | **Furkan Çelebi** (Dev) & **Miraç Burak Esentürk** | Live Vercel app (2 browser windows, `US-01`–`US-07` React UI) |
+| `03:30 – 07:30` | Live End-to-End Demo (Steps 3.1 – 3.6) & Cloud Deployment Showcase | **Furkan Çelebi** (Dev) & **Miraç Burak Esentürk** | Local Docker (`http://localhost:5173`, 2 browser windows, `US-01`–`US-07`) + live Vercel/Render showcase |
 | `07:30 – 09:30` | QA Strategy, Automated Tests & Evidence | **Merve Öksüz** (QA) | Jest, Vitest, Playwright E2E, `docs/Test_Report.md` |
 | `09:30 – 11:30` | CI/CD, SonarQube Cloud & Docker Recovery Demo (Section 4) | **Şükrü Kağan Demir** (DevOps) | GitHub Actions, SonarQube Cloud (Quality Gate Passed, A ratings), local Docker CLI |
 | `11:30 – 12:30` | Agile Process, Sprint Velocity & Retrospectives | **Ayşe Nida Yalçınkaya** (SM) | Project Board, Sprint 1–4 (`sprint-4`) release progression |

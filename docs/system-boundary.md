@@ -1,11 +1,15 @@
 # System Boundary Specification
 
-This document defines the architectural boundary, operational context, external interfaces, in-scope MVP deliverables, and explicit out-of-scope exclusions for the Appointment and Class Scheduling System.
+This document defines the architectural boundary, operational context, external interfaces, in-scope deliverables, and explicit out-of-scope exclusions for the **Appointment and Class Scheduling System**.
+
+**Release Version:** Sprint 4 – Final Release (`v1.1.0` / `sprint-4`)  
+**API Contract Reference:** `openapi.yaml` (`v0.4.0`)  
+**Last Updated:** December 21, 2026
 
 ---
 
 ## 1. System Context & External Interactions
-The scheduling system acts as a centralized application layer interacting with internal users and external infrastructure services.
+The scheduling system acts as a centralized application layer interacting with internal users and cloud/local infrastructure services.
 
 ### Context Diagram
 ```mermaid
@@ -21,10 +25,9 @@ graph TD
     APIServer[Node.js / Express Backend]
   end
 
-  subgraph ExternalServices [External Systems & Infrastructure]
-    FirebaseDB[(Firebase Database / Firestore)]
+  subgraph ExternalServices [External Infrastructure & Tooling]
+    FirebaseDB[(Firebase Firestore / Local Emulator)]
     PrismMock[Prism Contract Mock Server]
-    ExtVideo[External Meeting Tools: Zoom / Google Meet]
   end
 
   Admin -->|HTTPS / REST API| WebApp
@@ -32,40 +35,41 @@ graph TD
   Student -->|HTTPS / REST API| WebApp
 
   WebApp -->|OpenAPI 3.1 Contract Requests| APIServer
-  WebApp -.->|Development / Testing| PrismMock
+  WebApp -.->|Development / Contract Testing| PrismMock
 
-  APIServer -->|JWT Authentication & Atomic Transactions| FirebaseDB
-  APIServer -.->|Static Meeting Links Only| ExtVideo
+  APIServer -->|JWT Validation & Atomic Transactions| FirebaseDB
 ```
 
 ### External System Interactions
-- **Database Engine (Firebase / Firestore):** The backend interacts with Firebase for persistent document storage and relies on atomic transactions to prevent race conditions during booking. The frontend **never** connects directly to the database.
-- **Contract Mocking Tooling (Prism):** During sprint development, the frontend consumes mock endpoints generated directly from `openapi.yaml` to ensure zero dependency on backend availability.
-- **External Video Conferencing (Out of Boundary):** Live lesson environments (Zoom, Google Meet, Microsoft Teams) operate strictly outside system boundaries; the platform only facilitates static link passing without active API integrations.
+- **Database Engine (Firebase Firestore / Firestore Emulator):** The backend interacts with Firestore for persistent document storage (`users`, `userEmails`, `assignments`, `availabilities`, `appointments`) and relies on atomic transactions to prevent race conditions during booking. The frontend **never** connects directly to the database.
+- **Contract Mocking Tooling (Prism):** During development and contract verification, mock endpoints can be served directly from `openapi.yaml` (`v0.4.0`) to keep frontend and backend workflows decoupled.
 
 ---
 
-## 2. In-Scope Features (Sprint 1 / MVP)
-- **User and Role Management:**
-  - Role-based account definitions: `ADMIN`, `INSTRUCTOR`, and `STUDENT`.
-  - Admin creation of users with duplicate email checks returning `409 Conflict` (`EMAIL_ALREADY_EXISTS`).
-  - Admin-managed student-to-instructor pairings persisted in the database.
-- **Calendar and Availability Management:**
-  - Forward-looking availability slot creation by instructors.
-  - Strict validation disallowing slot creation in the past or with invalid date ranges.
-- **Appointment and Reservation Flow:**
-  - Student filtering and retrieval of availability slots strictly belonging to their assigned instructor.
-  - Atomic booking of available slots returning `201 Created`.
-  - Deterministic race condition handling returning `409 Conflict` (`SLOT_UNAVAILABLE`) when a slot is simultaneously booked by another peer.
-  - Automatic identity derivation from JWT claims (students cannot spoof caller ID in request bodies).
+## 2. In-Scope Features (Sprint 4 / Release `v1.1.0`)
+- **User, Role & Assignment Management (`US-01`, `US-02`, `US-07`):**
+  - Role-based account definitions (`ADMIN`, `INSTRUCTOR`, `STUDENT`) and JWT authentication (`POST /auth/login`).
+  - Admin user provisioning (`POST /users`) with duplicate email checks returning `409 Conflict` (`EMAIL_ALREADY_EXISTS`) and role-filtered user listing (`GET /users`).
+  - Exclusive 1-to-1 student-to-instructor assignment (`POST /assignments`) persisted in the database.
+  - Role-scoped read-only assignment listing (`GET /assignments`): instructors view their assigned students (**My Students**), administrators review all active pairings, and students receive `403 Forbidden`.
+- **Calendar & Availability Management (`US-03`, `US-04`):**
+  - Forward-looking availability slot creation by instructors (`POST /availability`) with strict validation disallowing past start times, invalid date ranges, or overlapping intervals (`400 Bad Request`).
+  - Deletion of unbooked (`AVAILABLE`) slots (`DELETE /availability/{id}` returning `204 No Content`), while protecting `BOOKED` slots (`409 Conflict` – `SLOT_ALREADY_BOOKED`).
+  - Role-scoped availability queries (`GET /availability`) supporting optional `from`/`to` time bounds (`400` on invalid range), hiding booked slots from students, and returning `403 INSTRUCTOR_NOT_ASSIGNED` for unassigned students or unauthorized `instructorId` queries.
+- **Appointment Booking & Visibility (`US-05`, `US-06`):**
+  - Atomic booking of available slots (`POST /appointments`) returning `201 Created` (`SCHEDULED`) and deterministic race-condition handling returning `409 Conflict` (`SLOT_UNAVAILABLE`).
+  - Role-scoped read-only appointment visibility (`GET /appointments`) with optional `from`/`to` filtering: students view their own booked lessons (**My Appointments** and own-booked calendar indicators), instructors see booking student details on their `BOOKED` slots, and administrators receive `403 Forbidden`.
+  - Automatic identity and role derivation from JWT claims (callers cannot spoof user IDs in request bodies).
 
 ---
 
-## 3. Out-of-Scope / Deferred Features
-The following capabilities are deliberately excluded from the MVP scope to maintain architectural focus and meet semester delivery timelines:
-- **Automated Messaging & SMS Gateways:** No direct integration with WhatsApp Business API, Telegram bots, or SMS carriers; notifications remain client-side and HTTP response-based.
-- **Payment Processing & Invoicing:** No integration with external payment gateways (Stripe, Iyzico, etc.) or credit balance purchasing mechanisms.
-- **Live Video Streaming & Whiteboards:** No proprietary WebRTC or live audio/video streaming infrastructure; external meeting links will be shared statically.
+## 3. Out-of-Scope / Deferred Features (Future Work)
+The following capabilities are deliberately excluded from release `v1.1.0` (`sprint-4`) to maintain architectural focus, protect atomic booking integrity, and meet semester delivery timelines:
+- **Lesson Credit / Quota Management & Payment Processing:** No lesson credit balances, quota enforcement during booking, invoicing, or external payment gateways (Stripe, Iyzico, etc.).
+- **Appointment Cancellation & Rescheduling:** No cancellation or rescheduling endpoints (`DELETE /appointments/{id}`) for confirmed bookings.
+- **Multi-Instructor Assignment:** Each student remains limited to a single active instructor in `v1.1.0`.
+- **Automated Messaging & Notification Gateways:** No direct integration with WhatsApp Business API, Telegram bots, email, or SMS carriers; feedback remains client-side and HTTP response-based.
+- **Live Video Conferencing, Online Meeting Links & Whiteboards:** No proprietary WebRTC, video/audio streaming, virtual whiteboards, or external meeting link storage/sharing.
 - **File Management & Assignment Submissions:** No cloud bucket storage for homework uploads, lecture notes, or syllabus distribution.
 
 ---
@@ -73,12 +77,12 @@ The following capabilities are deliberately excluded from the MVP scope to maint
 ## 4. System Constraints & Assumptions
 
 ### Constraints
-- **Architectural Constraint (API-First):** All client-server communication must strictly conform to `openapi.yaml` (v0.2.1); backend endpoints and client services cannot deviate from the defined schema.
-- **Security Constraint:** Except for `POST /auth/login`, all routes require a valid Bearer JWT. User roles must be validated on every backend transaction.
-- **Temporal Constraint:** All timestamps must be represented in ISO 8601 UTC format (`YYYY-MM-DDTHH:mm:ssZ`) to prevent timezone inconsistencies across clients.
-- **Platform Constraint:** The initial release targets responsive modern web desktop and mobile browsers; native mobile wrappers are not supported.
+- **Architectural Constraint (API-First):** All client-server communication must strictly conform to `openapi.yaml` (`v0.4.0`); backend endpoints and client services cannot deviate from the defined schema.
+- **Security Constraint:** Except for `POST /auth/login` and health probes (`/health/live`, `/health/ready`), all routes require a valid Bearer JWT. User roles are validated server-side on every protected request.
+- **Temporal Constraint:** All timestamps must be represented in ISO-8601 UTC format (`YYYY-MM-DDTHH:mm:ssZ`) to prevent timezone inconsistencies across clients.
+- **Platform Constraint:** Release `v1.1.0` targets responsive modern desktop and mobile web browsers; native mobile wrappers are not supported.
 
 ### Assumptions
-- Instructors and students are provisioned by the Admin prior to entering the scheduling workflow.
-- Both parties maintain reliable internet connectivity during scheduling actions.
+- Instructors and students are provisioned by an Admin (or the local development seed script) prior to entering the scheduling workflow.
+- Users maintain reliable internet connectivity (or access to the local Docker Compose stack) during scheduling actions.
 - Each private lesson appointment occupies exactly one contiguous availability slot created by the instructor.

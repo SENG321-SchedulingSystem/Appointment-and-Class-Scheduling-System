@@ -80,7 +80,7 @@ sequenceDiagram
   FS-->>PR: {instructorId: inst_123}
   PR-->>TX: pairing matches slot.instructorId
 
-  Note over TX: Tx A: slot exists, pairing ok, status == AVAILABLE
+  Note over TX: Tx A: slot exists, not started yet, pairing ok, status == AVAILABLE
 
   TX->>APR: Tx A: create(appointments/apt_321, {availabilityId, studentId: stu_A, status: SCHEDULED})
   TX->>AR: Tx A: update(availabilities/avail_789, {status: BOOKED})
@@ -113,11 +113,12 @@ The transaction function checks the following, in this order. The first rule tha
 | 2 | `role == STUDENT` | `403 FORBIDDEN` (before the transaction) |
 | 3 | Body has `availabilityId` (string) | `400` (before the transaction) |
 | 4 | `availabilities/{availabilityId}` exists | `404 SLOT_NOT_FOUND` |
-| 5 | `assignments/{callerId}.instructorId == slot.instructorId` | `403 INSTRUCTOR_NOT_ASSIGNED` |
-| 6 | `slot.status == AVAILABLE` | `409 SLOT_UNAVAILABLE` |
-| 7 | Create the appointment and set the slot to `BOOKED` in one commit | `201 Created` |
+| 5 | `slot.startTime > now` (the slot has not started yet) | `400 PAST_START_TIME` |
+| 6 | `assignments/{callerId}.instructorId == slot.instructorId` | `403 INSTRUCTOR_NOT_ASSIGNED` |
+| 7 | `slot.status == AVAILABLE` | `409 SLOT_UNAVAILABLE` |
+| 8 | Create the appointment and set the slot to `BOOKED` in one commit | `201 Created` |
 
-Steps 4 to 6 read inside the transaction, so a pairing change or a competing booking that commits first is always seen.
+Steps 4 to 7 read inside the transaction, so a pairing change or a competing booking that commits first is always seen.
 
 ---
 

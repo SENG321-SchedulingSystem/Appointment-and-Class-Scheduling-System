@@ -61,12 +61,14 @@ This document serves as the formal individual contributions record for **Team 4*
   - [Issue #203](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/203): `Docs: Update product-backlog.md for completed Task (#180, #171)` (Author & Assignee)
   - [Issue #205](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/205): `feat(frontend): implement US-06 appointment visibility and US-07 assigned students UI (Tasks 6.3 & 7.3)` (Author & Assignee)
   - [Issue #221](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/221): `Sprint 4: User Story Acceptance Testing (US-06, US-07) & Final Release Sign-Off` (Author & Assignee)
+  - [Issue #248](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/248): `Docs: Align Demo Scenario, SRS, REQUIREMENTS, and system-boundary with v0.4.0` (Author & Assignee)
 - **Pull Requests (Sprint 4):**
   - [PR #168](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/168): `docs: update product-backlog.md for Sprint 4 final scope (#167)` (Merged)
   - [PR #176](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/176): `docs: add Sprint 4 live jury demo scenario` (Merged)
   - [PR #204](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/204): `docs: sync US-06 and US-07 completed tasks (6.1, 6.2, 7.1, 7.2) in product backlog (#203)` (Merged)
   - [PR #206](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/206): `feat(frontend): implement US-06 appointment visibility and US-07 My Students UI (#205)` (Merged)
-  - [PR #222](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/222): `docs: finalize Sprint 4 product backlog (US-06/US-07 Done), Demo Scenario UI flows, and PO contributions (#221)`
+  - [PR #222](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/222): `docs: finalize Sprint 4 product backlog (US-06/US-07 Done), Demo Scenario UI flows, and PO contributions (#221)` (Merged)
+  - [PR #249](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/249): `docs: align Demo Scenario, SRS, REQUIREMENTS, and system-boundary with v0.4.0` (Merged)
 - **Peer Review Activity (Sprint 4):** Formally reviewed and approved [PR #186](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/186) and [PR #202](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/202) (and executed merge on PR #202). Also conducted Sprint 4 backlog/contract alignment checks and issued formal Product Owner live production UAT and final release acceptance sign-off across `US-01`–`US-07` (`#221`).
 
 ### 3. Eren Okat

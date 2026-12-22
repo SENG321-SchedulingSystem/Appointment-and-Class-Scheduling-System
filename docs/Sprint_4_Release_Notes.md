@@ -40,4 +40,4 @@ Sprint 4 completes the final production-ready release of the **Appointment and C
 - [x] Automated test suites (233 backend tests: 195 unit + 38 Firestore Emulator integration, 111 frontend Vitest tests, 38 Playwright E2E tests) and SonarQube Cloud quality gates pass on `develop`.
 - [x] Live production deployment (Vercel + Render + Cloud Firestore) and Docker Compose recovery/idempotent seed flows are verified.
 - [x] All closing Sprint 4 governance documents (`docs/sprint-4-retrospective.md`, complete `CONTRIBUTIONS.md` profiles, and `README.md` links) are merged into `develop`.
-- [ ] All GitHub Actions CI checks pass on the final `develop` to `main` Release PR, and annotated Git tag `sprint-4` (`v1.1.0`) is pushed to `main` and published under GitHub Releases.
+- [x] All GitHub Actions CI checks pass on the final `develop` to `main` Release PR, and annotated Git tag `sprint-4` (`v1.1.0`) is pushed to `main` and published under GitHub Releases.

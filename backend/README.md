@@ -2,10 +2,10 @@
 
 REST API skeleton for the Appointment and Class Scheduling System. It implements the routing, security and error-handling layers from [`docs/Architecture.md`](../docs/Architecture.md) §2.3 and is connected to Cloud Firestore through the Firebase Admin SDK.
 
-**Contract:** [`openapi.yaml`](../openapi.yaml) v0.3.0
+**Contract:** [`openapi.yaml`](../openapi.yaml) v0.4.0
 **Design:** [`docs/UML_Diagrams.md`](../docs/UML_Diagrams.md)
 
-## Status (Sprint 3)
+## Status (Sprint 4)
 
 | Layer | State |
 | :--- | :--- |
@@ -18,6 +18,8 @@ REST API skeleton for the Appointment and Class Scheduling System. It implements
 | `POST /assignments` (US-02, #20) | Done. One instructor per student (`assignments/{studentId}`), `404` for unknown users, `400 ROLE_MISMATCH` |
 | Availability (US-03 #21, US-04 #22) | Done. Instructors manage their own slots; students see only the future `AVAILABLE` slots of their assigned instructor (`403 INSTRUCTOR_NOT_ASSIGNED` otherwise) |
 | `POST /appointments` (US-05, #23) | Done. Transactional booking with atomic concurrency protection, `409 SLOT_UNAVAILABLE` on race conditions, appointment status `SCHEDULED`, slot status `BOOKED` |
+| `GET /appointments` (US-06, #179) | Done. Students see their own appointments, instructors the ones booked on their slots (admin `403`); optional `from` / `to` bounds (`400` if malformed); sorted by `startTime`, with participant names and slot times |
+| `GET /assignments` (US-07, #179) | Done. Instructors see their own students, admins every pairing (student `403`), with names and emails of both sides |
 
 ## Requirements
 
@@ -53,7 +55,7 @@ curl http://localhost:3000/health         # {"status":"ok","firestore":{"mode":"
 curl http://localhost:3000/health/ready   # {"status":"ready","firestore":"reachable"}
 ```
 
-The Prism mock server from [`docs/API_Integration_Strategy.md`](../docs/API_Integration_Strategy.md) also uses port 3000. Run it on another port (`--port 4010`) or set `PORT` in `.env` when both are needed.
+The optional Prism mock server from [`docs/API_Integration_Strategy.md`](../docs/API_Integration_Strategy.md) runs on port `4010` (`--port 4010`), leaving port `3000` dedicated to the real Express backend.
 
 ## Tests
 
@@ -86,7 +88,7 @@ docker run -p 3000:3000 \
   scheduling-backend
 ```
 
-The image uses `node:22-alpine`, runs as the non-root `node` user and has a `HEALTHCHECK` on `/health`.
+The image uses `public.ecr.aws/docker/library/node:22-alpine`, runs as the non-root `node` user and has a `HEALTHCHECK` on `/health`.
 
 ## Folder structure
 
@@ -104,11 +106,16 @@ backend/
 │   ├── services/
 │   │   ├── authService.js      # POST /auth/login: verify password, sign JWT
 │   │   ├── userService.js      # POST/GET /users, hides password hashes
-│   │   ├── assignmentService.js # POST /assignments: existence and role checks
+│   │   ├── assignmentService.js # GET/POST /assignments: existence and role checks, listing
+│   │   ├── availabilityService.js # GET/POST/DELETE /availability
+│   │   ├── appointmentService.js # POST /appointments booking, GET /appointments listing
+│   │   ├── userLookup.js       # Joins user names/emails into list responses
 │   │   └── password.js         # bcrypt hash / verify
 │   ├── repositories/
 │   │   ├── userRepository.js   # Firestore users + userEmails uniqueness index
-│   │   └── assignmentRepository.js # assignments/{studentId}
+│   │   ├── assignmentRepository.js # assignments/{studentId}
+│   │   ├── availabilityRepository.js # availabilities
+│   │   └── appointmentRepository.js # appointments, transactional booking
 │   ├── middleware/
 │   │   ├── auth.js             # authenticate (JWT) and requireRole (RBAC)
 │   │   ├── cors.js             # CORS for the allowed frontend origins
@@ -120,4 +127,4 @@ backend/
 └── tests/                      # Jest + Supertest
 ```
 
-All core domain services and repositories now implement openapi.yaml v0.3.0 completely with transactional consistency and concurrency protection.
+All core domain services and repositories now implement openapi.yaml v0.4.0 completely with transactional consistency and concurrency protection.

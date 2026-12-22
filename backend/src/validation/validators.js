@@ -1,12 +1,18 @@
 'use strict';
 
-// Small request validators for the openapi.yaml v0.3.0 schemas.
+// Small request validators for the openapi.yaml v0.4.0 schemas.
 // Each returns a list of problems; an empty list means the input is valid.
 
 const { ROLES } = require('../middleware/auth');
 
 // Pragmatic email check: one "@", no spaces, a dot in the domain part.
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Same result as /^[^\s@]+@[^\s@]+\.[^\s@]+$/ but linear-time (no backtracking).
+function isEmail(value) {
+  if (/\s/.test(value)) return false;
+  const at = value.indexOf('@');
+  if (at < 1 || at !== value.lastIndexOf('@')) return false;
+  return value.slice(at + 2, -1).includes('.');
+}
 const PASSWORD_MIN_LENGTH = 8; // SRS FR-03
 
 // Firestore document ids: the generated ones are 20 alphanumerics; the contract
@@ -34,7 +40,7 @@ function validateLogin(body) {
   if (!isObject(body)) return ['Request body must be a JSON object.'];
   const errors = [];
   if (!isNonEmptyString(body.email)) errors.push('email is required.');
-  else if (!EMAIL_RE.test(body.email.trim())) errors.push('email must be a valid email address.');
+  else if (!isEmail(body.email.trim())) errors.push('email must be a valid email address.');
   if (!isNonEmptyString(body.password)) errors.push('password is required.');
   return errors;
 }
@@ -44,7 +50,7 @@ function validateNewUser(body) {
   const errors = [];
   if (!isNonEmptyString(body.name)) errors.push('name is required.');
   if (!isNonEmptyString(body.email)) errors.push('email is required.');
-  else if (!EMAIL_RE.test(body.email.trim())) errors.push('email must be a valid email address.');
+  else if (!isEmail(body.email.trim())) errors.push('email must be a valid email address.');
   if (typeof body.password !== 'string' || body.password.length === 0) errors.push('password is required.');
   else if (body.password.length < PASSWORD_MIN_LENGTH) {
     errors.push(`password must be at least ${PASSWORD_MIN_LENGTH} characters.`);
@@ -80,6 +86,17 @@ function validateNewAvailability(body) {
   return errors;
 }
 
+// Optional `from` / `to` query bounds shared by the list endpoints.
+function validateDateRange(query) {
+  const errors = [];
+  for (const field of ['from', 'to']) {
+    if (query[field] !== undefined && !isValidIsoDateTime(query[field])) {
+      errors.push(`${field} must be a valid ISO-8601 date-time string.`);
+    }
+  }
+  return errors;
+}
+
 function validateAvailabilityQuery(query = {}) {
   if (!isObject(query)) return ['Query parameters must be an object.'];
   const errors = [];
@@ -88,17 +105,14 @@ function validateAvailabilityQuery(query = {}) {
       errors.push('instructorId is not a valid id.');
     }
   }
-  if (query.from !== undefined) {
-    if (!isNonEmptyString(query.from) || !isValidIsoDateTime(query.from)) {
-      errors.push('from must be a valid ISO-8601 date-time string.');
-    }
-  }
-  if (query.to !== undefined) {
-    if (!isNonEmptyString(query.to) || !isValidIsoDateTime(query.to)) {
-      errors.push('to must be a valid ISO-8601 date-time string.');
-    }
-  }
+  errors.push(...validateDateRange(query));
   return errors;
+}
+
+// GET /appointments (US-06): only the optional from / to bounds.
+function validateAppointmentQuery(query = {}) {
+  if (!isObject(query)) return ['Query parameters must be an object.'];
+  return validateDateRange(query);
 }
 
 function validateSlotId(id) {
@@ -129,6 +143,7 @@ module.exports = {
   validateAssignment,
   validateNewAvailability,
   validateAvailabilityQuery,
+  validateAppointmentQuery,
   validateSlotId,
   validateNewAppointment,
 };

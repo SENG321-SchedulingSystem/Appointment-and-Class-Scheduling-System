@@ -163,6 +163,24 @@ function getListErrorMessage(err) {
   return 'Could not load availability slots, please refresh the page'
 }
 
+function getAssignmentsErrorMessage(err) {
+  if (err instanceof ApiError && err.status === 0) {
+    return 'Cannot reach the server, please try again'
+  }
+  if (err instanceof ApiError && err.status === 403) {
+    return 'You do not have permission to view assigned students'
+  }
+  return 'Could not load assigned students, please refresh the page'
+}
+
+function getStudentTooltip(bookedAppointment) {
+  if (!bookedAppointment?.studentName) return undefined
+  if (bookedAppointment.studentEmail) {
+    return `${bookedAppointment.studentName} (${bookedAppointment.studentEmail})`
+  }
+  return bookedAppointment.studentName
+}
+
 function openNativePicker(input) {
   try {
     if (typeof input?.showPicker === 'function') {
@@ -208,7 +226,63 @@ function DateField({ id, label, value, onChange, error }) {
   )
 }
 
-// Screen 3 (Figma 3a / 3b / 3m) - Instructor availability management (FR-05 add, FR-06 delete, FR-07 view).
+function MyStudentsCard({ assignments, loading, error }) {
+  return (
+    <section
+      aria-label="My Students"
+      className="rounded-2xl border border-[#DCE4EF] bg-white p-5"
+    >
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="text-base font-semibold text-[#0B1F38]">My Students</h2>
+        {!loading && !error && (
+          <span className="rounded-full bg-[#EDF1F7] px-2.5 py-0.5 text-xs font-medium text-[#0F2A4A]">
+            {assignments.length}
+          </span>
+        )}
+      </div>
+
+      {loading && (
+        <p className="mt-3 text-sm text-slate-500">Loading assigned students...</p>
+      )}
+
+      {!loading && error && (
+        <div className="mt-3">
+          <ErrorBox>{error}</ErrorBox>
+        </div>
+      )}
+
+      {!loading && !error && assignments.length === 0 && (
+        <p className="mt-3 text-sm text-slate-500">No students assigned yet.</p>
+      )}
+
+      {!loading && !error && assignments.length > 0 && (
+        <ul className="mt-3 divide-y divide-[#EDF1F7]">
+          {assignments.map((assignment) => (
+            <li
+              key={assignment.studentId}
+              className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0"
+            >
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EDF1F7] text-[#0F2A4A]">
+                <UserIcon className="h-4 w-4" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-medium text-[#0B1F38]">
+                  {assignment.studentName}
+                </p>
+                <p className="truncate text-xs text-slate-500">
+                  {assignment.studentEmail}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )
+}
+
+// Screen 3 (Figma 3a / 3b / 3m) - Instructor availability management (FR-05 add, FR-06 delete, FR-07 view)
+// plus US-06 booked student metadata and US-07 My Students listing.
 export default function InstructorPage() {
   const { user, callApi, logout } = useAuth()
   const navigate = useNavigate()
@@ -217,8 +291,11 @@ export default function InstructorPage() {
   const todayKey = toLocalDateKey(new Date())
 
   const [slots, setSlots] = useState([])
+  const [appointments, setAppointments] = useState([])
+  const [assignments, setAssignments] = useState([])
   const [loading, setLoading] = useState(Boolean(instructorId))
   const [listError, setListError] = useState('')
+  const [assignmentsError, setAssignmentsError] = useState('')
   const [bannerSuccess, setBannerSuccess] = useState('')
   const [bannerError, setBannerError] = useState('')
   const [deletingId, setDeletingId] = useState(null)
@@ -242,16 +319,33 @@ export default function InstructorPage() {
     if (!instructorId) return
     let cancelled = false
 
-    callApi((token) => api.listAvailability(token, { instructorId }))
-      .then((data) => {
-        if (!cancelled) {
-          setSlots(sortByStartTime(Array.isArray(data) ? data : []))
+    void Promise.allSettled([
+      callApi((token) => api.listAvailability(token, { instructorId })),
+      callApi((token) => api.listAppointments(token)),
+      callApi((token) => api.listAssignments(token)),
+    ])
+      .then(([slotsRes, apptsRes, assignmentsRes]) => {
+        if (cancelled) return
+
+        if (slotsRes.status === 'fulfilled') {
+          setSlots(sortByStartTime(Array.isArray(slotsRes.value) ? slotsRes.value : []))
           setListError('')
+        } else if (!(slotsRes.reason instanceof ApiError && slotsRes.reason.status === 401)) {
+          setListError(getListErrorMessage(slotsRes.reason))
         }
-      })
-      .catch((err) => {
-        if (cancelled || (err instanceof ApiError && err.status === 401)) return
-        setListError(getListErrorMessage(err))
+
+        if (apptsRes.status === 'fulfilled') {
+          setAppointments(Array.isArray(apptsRes.value) ? apptsRes.value : [])
+        }
+
+        if (assignmentsRes.status === 'fulfilled') {
+          setAssignments(Array.isArray(assignmentsRes.value) ? assignmentsRes.value : [])
+          setAssignmentsError('')
+        } else if (
+          !(assignmentsRes.reason instanceof ApiError && assignmentsRes.reason.status === 401)
+        ) {
+          setAssignmentsError(getAssignmentsErrorMessage(assignmentsRes.reason))
+        }
       })
       .finally(() => {
         if (!cancelled) setLoading(false)
@@ -267,11 +361,20 @@ export default function InstructorPage() {
     setLoading(true)
     setListError('')
     try {
-      const data = await callApi((token) => api.listAvailability(token, { instructorId }))
-      setSlots(sortByStartTime(Array.isArray(data) ? data : []))
-    } catch (err) {
-      if (err instanceof ApiError && err.status === 401) return
-      setListError(getListErrorMessage(err))
+      const [slotsRes, apptsRes] = await Promise.allSettled([
+        callApi((token) => api.listAvailability(token, { instructorId })),
+        callApi((token) => api.listAppointments(token)),
+      ])
+
+      if (slotsRes.status === 'fulfilled') {
+        setSlots(sortByStartTime(Array.isArray(slotsRes.value) ? slotsRes.value : []))
+      } else if (!(slotsRes.reason instanceof ApiError && slotsRes.reason.status === 401)) {
+        setListError(getListErrorMessage(slotsRes.reason))
+      }
+
+      if (apptsRes.status === 'fulfilled') {
+        setAppointments(Array.isArray(apptsRes.value) ? apptsRes.value : [])
+      }
     } finally {
       setLoading(false)
     }
@@ -279,7 +382,7 @@ export default function InstructorPage() {
 
   function handleLogout() {
     logout()
-    navigate('/login', { replace: true })
+    void navigate('/login', { replace: true })
   }
 
   function handleSelectMobileDate(nextKey) {
@@ -383,7 +486,7 @@ export default function InstructorPage() {
         setBannerError('Could not delete slot, please try again')
       } else if (err.status === 409) {
         setBannerError('This slot has already been booked and cannot be deleted')
-        refreshSlots()
+        void refreshSlots()
       } else if (err.status === 404) {
         setBannerError('This slot no longer exists')
         setSlots((prev) => prev.filter((item) => item.id !== slot.id))
@@ -398,6 +501,16 @@ export default function InstructorPage() {
       setDeletingId(null)
     }
   }
+
+  const appointmentsBySlotId = useMemo(() => {
+    const map = new Map()
+    for (const appt of appointments) {
+      if (appt?.availabilityId && appt.status !== 'CANCELLED') {
+        map.set(appt.availabilityId, appt)
+      }
+    }
+    return map
+  }, [appointments])
 
   const slotsByDate = useMemo(() => {
     const map = new Map()
@@ -677,11 +790,16 @@ export default function InstructorPage() {
 
                                   const isBooked = slot.status === 'BOOKED'
                                   const isDeleting = deletingId === slot.id
+                                  const bookedAppt = isBooked
+                                    ? appointmentsBySlotId.get(slot.id)
+                                    : null
+                                  const studentTooltip = getStudentTooltip(bookedAppt)
 
                                   return (
                                     <div
                                       key={slot.id}
                                       style={{ top: `${top}px`, height: `${height}px` }}
+                                      title={studentTooltip}
                                       className={`absolute right-1 left-1 flex flex-col justify-between overflow-hidden rounded-lg px-2 py-1 ${
                                         isBooked
                                           ? 'border border-[#CBD5E1] bg-[#EDF1F7] text-[#334155]'
@@ -693,13 +811,23 @@ export default function InstructorPage() {
                                       </p>
 
                                       <div className="flex items-center justify-between gap-1">
-                                        <span
-                                          className={`truncate text-[10px] leading-tight ${
-                                            isBooked ? 'text-slate-500' : 'text-slate-200'
-                                          }`}
-                                        >
-                                          {isBooked ? 'Booked' : 'Available'}
-                                        </span>
+                                        {isBooked && bookedAppt?.studentName ? (
+                                          <span className="truncate text-[10px] leading-tight text-slate-500">
+                                            <span>Booked</span>
+                                            {' · '}
+                                            <span className="font-medium text-[#0B1F38]">
+                                              {bookedAppt.studentName}
+                                            </span>
+                                          </span>
+                                        ) : (
+                                          <span
+                                            className={`truncate text-[10px] leading-tight ${
+                                              isBooked ? 'text-slate-500' : 'text-slate-200'
+                                            }`}
+                                          >
+                                            {isBooked ? 'Booked' : 'Available'}
+                                          </span>
+                                        )}
 
                                         <button
                                           type="button"
@@ -707,7 +835,7 @@ export default function InstructorPage() {
                                           disabled={isDeleting}
                                           aria-label={`Delete slot ${formatTime(slot.startTime)} to ${formatTime(slot.endTime)}`}
                                           title="Delete slot"
-                                          className={`rounded p-0.5 disabled:opacity-50 ${
+                                          className={`shrink-0 rounded p-0.5 disabled:opacity-50 ${
                                             isBooked
                                               ? 'text-slate-400 hover:bg-slate-200/70 hover:text-slate-600'
                                               : 'text-slate-200 hover:bg-white/15 hover:text-white'
@@ -728,10 +856,18 @@ export default function InstructorPage() {
                   )}
                 </div>
 
-                {/* Right add availability card */}
-                <div className="rounded-2xl border border-[#DCE4EF] bg-white p-5">
-                  <h2 className="text-lg font-semibold text-[#0B1F38]">Add availability</h2>
-                  {renderAddForm('desktop')}
+                {/* Right column: Add availability + My Students */}
+                <div className="space-y-5">
+                  <div className="rounded-2xl border border-[#DCE4EF] bg-white p-5">
+                    <h2 className="text-lg font-semibold text-[#0B1F38]">Add availability</h2>
+                    {renderAddForm('desktop')}
+                  </div>
+
+                  <MyStudentsCard
+                    assignments={assignments}
+                    loading={loading}
+                    error={assignmentsError}
+                  />
                 </div>
               </div>
             </section>
@@ -889,23 +1025,32 @@ export default function InstructorPage() {
                 selectedDaySlots.map((slot) => {
                   const isBooked = slot.status === 'BOOKED'
                   const isDeleting = deletingId === slot.id
+                  const bookedAppt = isBooked ? appointmentsBySlotId.get(slot.id) : null
 
                   return (
                     <div
                       key={slot.id}
-                      className="flex items-center justify-between rounded-2xl border border-[#DCE4EF] bg-white px-5 py-4"
+                      className="flex items-center justify-between gap-3 rounded-2xl border border-[#DCE4EF] bg-white px-5 py-4"
                     >
-                      <div>
+                      <div className="min-w-0">
                         <p className="text-base font-semibold text-[#0B1F38]">
                           {formatTime(slot.startTime)}–{formatTime(slot.endTime)}
                         </p>
                         <p
                           className={`mt-0.5 text-xs font-medium ${
-                            isBooked ? 'text-slate-400' : 'text-[#047857]'
+                            isBooked ? 'text-slate-500' : 'text-[#047857]'
                           }`}
                         >
                           {isBooked ? 'Booked' : 'Available'}
                         </p>
+                        {isBooked && bookedAppt?.studentName && (
+                          <p className="mt-1 truncate text-xs text-slate-600">
+                            <span className="font-medium text-[#0B1F38]">
+                              {bookedAppt.studentName}
+                            </span>
+                            {bookedAppt.studentEmail ? ` (${bookedAppt.studentEmail})` : ''}
+                          </p>
+                        )}
                       </div>
 
                       {!isBooked && (
@@ -913,7 +1058,7 @@ export default function InstructorPage() {
                           type="button"
                           onClick={() => handleDeleteSlot(slot)}
                           disabled={isDeleting}
-                          className="rounded-lg bg-[#DC2626] px-4 py-2 text-xs font-medium text-white hover:bg-[#B91C1C] disabled:opacity-60"
+                          className="shrink-0 rounded-lg bg-[#DC2626] px-4 py-2 text-xs font-medium text-white hover:bg-[#B91C1C] disabled:opacity-60"
                         >
                           {isDeleting ? 'Deleting...' : 'Delete'}
                         </button>
@@ -922,6 +1067,12 @@ export default function InstructorPage() {
                   )
                 })}
             </section>
+
+            <MyStudentsCard
+              assignments={assignments}
+              loading={loading}
+              error={assignmentsError}
+            />
 
             <button
               type="button"

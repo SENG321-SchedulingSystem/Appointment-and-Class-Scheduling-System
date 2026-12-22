@@ -2,7 +2,7 @@
   "name": "scheduling-backend",
   "version": "0.1.0",
   "private": true,
-  "description": "Node.js / Express REST API for the Appointment and Class Scheduling System (openapi.yaml v0.3.0)",
+  "description": "Node.js / Express REST API for the Appointment and Class Scheduling System (openapi.yaml v0.4.0)",
   "main": "src/server.js",
   "engines": {
     "node": ">=22.9"
@@ -12,6 +12,7 @@
     "dev": "node --env-file-if-exists=.env --watch src/server.js",
     "emulator": "npx --yes firebase-tools emulators:start --only firestore --project demo-scheduling",
     "test": "jest",
+    "test:integration": "jest --config jest.integration.config.js",
     "seed": "node --env-file-if-exists=.env scripts/seed.js"
   },
   "license": "MIT",
@@ -27,6 +28,7 @@
   },
   "jest": {
     "testEnvironment": "node",
+    "testPathIgnorePatterns": ["/node_modules/", "/tests/integration/"],
     "collectCoverage": true,
     "collectCoverageFrom": ["src/**/*.js", "!src/server.js"],
     "coverageThreshold": {

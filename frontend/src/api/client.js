@@ -2,7 +2,14 @@
 // The base URL comes from VITE_API_BASE_URL, so switching between the Prism
 // mock and the real backend needs no code changes.
 
-export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000').replace(/\/+$/, '')
+// Drops trailing "/" in linear time (a /\/+$/ regex can backtrack).
+function stripTrailingSlashes(value) {
+  let end = value.length
+  while (end > 0 && value[end - 1] === '/') end -= 1
+  return value.slice(0, end)
+}
+
+export const API_BASE_URL = stripTrailingSlashes(import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000')
 
 // Thrown for every non-2xx answer. Screens should branch on `status` and
 // `code` (e.g. 409 / EMAIL_ALREADY_EXISTS), never on the `detail` text.
@@ -62,6 +69,10 @@ export const api = {
   assignStudent: (token, studentId, instructorId) =>
     apiRequest('/assignments', { method: 'POST', token, body: { studentId, instructorId } }),
 
+  // US-07. Instructor: own students. Admin: every pairing. Student: 403.
+  // Each item: { studentId, studentName, studentEmail, instructorId, instructorName, instructorEmail }.
+  listAssignments: (token) => apiRequest('/assignments', { token }),
+
   // Instructor: own slots (AVAILABLE + BOOKED). Student: assigned instructor's
   // future AVAILABLE slots; 403 INSTRUCTOR_NOT_ASSIGNED if nobody is assigned.
   listAvailability: (token, { from, to, instructorId } = {}) =>
@@ -75,4 +86,10 @@ export const api = {
   // Returns 201 with the created appointment; 409 if the slot was already booked.
   bookAppointment: (token, availabilityId) =>
     apiRequest('/appointments', { method: 'POST', token, body: { availabilityId } }),
+
+  // US-06. Student: own appointments. Instructor: appointments on own slots. Admin: 403.
+  // Optional ISO-8601 bounds: from <= slot startTime, slot endTime <= to; invalid -> 400.
+  // Each item: { id, availabilityId, studentId, status, instructorId, instructorName,
+  //   studentName, studentEmail, startTime, endTime }, ordered by startTime.
+  listAppointments: (token, { from, to } = {}) => apiRequest('/appointments', { token, query: { from, to } }),
 }

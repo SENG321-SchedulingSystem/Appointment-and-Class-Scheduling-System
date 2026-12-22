@@ -9,6 +9,12 @@ SENG 321 Term Project: A centralized appointment and class scheduling system wit
 
 > **Note:** The backend runs on Render's free tier and spins down after 15 minutes of inactivity. The first request after an idle period may take up to 50 seconds to wake the service up. Visiting the API base URL directly returns a standard JSON `404` (`ROUTE_NOT_FOUND`), as only defined API endpoints are served.
 
+## Code Quality (SonarQube Cloud)
+
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=SENG321-SchedulingSystem_Appointment-and-Class-Scheduling-System&metric=alert_status)](https://sonarcloud.io/project/overview?id=SENG321-SchedulingSystem_Appointment-and-Class-Scheduling-System)
+
+- **Public Quality Dashboard:** [SonarQube Cloud Overview](https://sonarcloud.io/project/overview?id=SENG321-SchedulingSystem_Appointment-and-Class-Scheduling-System)
+
 ## System Vision
 To provide a scalable and reliable scheduling infrastructure that eliminates loss of time and operational communication overhead, centralizes private lesson scheduling processes by offering secure role management (Admin, Instructor, Student) and a seamless calendar experience in its initial release.
 
@@ -44,6 +50,20 @@ docker compose up --build
 
 > **Note:** The local Firestore emulator runs without a persistent volume, so data is cleared on `docker compose down` and demo accounts are automatically re-seeded on the next startup.
 
+## Running Tests
+
+Run `npm ci` in the related folder first.
+
+| Suite | Folder | Command |
+| :--- | :--- | :--- |
+| Backend unit tests (Jest) | `backend/` | `npm test` |
+| Backend integration tests (Firestore Emulator) | `backend/` | `npm run test:integration` |
+| Frontend unit tests (Vitest) | `frontend/` | `npm test` |
+| End-to-end tests (Playwright) | `e2e/` | `npm test` |
+
+* **Integration tests:** start the emulator with `npm run emulator` and set `FIRESTORE_EMULATOR_HOST=localhost:8080` first.
+* **End-to-end tests:** start the system with `docker compose up --build` and run `npx playwright install chromium` once. Details: [e2e/README.md](e2e/README.md)
+
 ## Documentation
 
 | Artifact | Link |
@@ -58,8 +78,11 @@ docker compose up --build
 | API Contract | [openapi.yaml](openapi.yaml) |
 | API Integration Strategy | [docs/API_Integration_Strategy.md](docs/API_Integration_Strategy.md) |
 | QA & Test Strategy | [docs/QA_Strategy.md](docs/QA_Strategy.md) |
-| Sprint 3 Test Report | [docs/Test_Report.md](docs/Test_Report.md) |
-| Sprint 3 Test Evidence | [docs/test-evidence/README.md](docs/test-evidence/README.md) |
+| Test Report | [docs/Test_Report.md](docs/Test_Report.md) |
+| Test Evidence | [docs/test-evidence/README.md](docs/test-evidence/README.md) |
+| End-to-End Tests (Playwright) | [e2e/README.md](e2e/README.md) |
+| SonarQube & Technical Debt Report | [docs/SonarQube_Technical_Debt_Report.md](docs/SonarQube_Technical_Debt_Report.md) |
+| Live Demo Scenario | [docs/Demo_Scenario.md](docs/Demo_Scenario.md) |
 | UML Sequence & Domain Diagrams | [docs/UML_Diagrams.md](docs/UML_Diagrams.md) |
 | Backend API (setup & run) | [backend/README.md](backend/README.md) |
 | Software Requirements Specification | [docs/SRS.md](docs/SRS.md) |
@@ -70,9 +93,11 @@ docker compose up --build
 | Git Workflow & Release Process | [docs/Git_Workflow.md](docs/Git_Workflow.md) |
 | Sprint 2 Release Notes | [docs/Sprint_2_Release_Notes.md](docs/Sprint_2_Release_Notes.md) |
 | Sprint 3 Release Notes | [docs/Sprint_3_Release_Notes.md](docs/Sprint_3_Release_Notes.md) |
+| Sprint 4 Release Notes | [docs/Sprint_4_Release_Notes.md](docs/Sprint_4_Release_Notes.md) |
 | Sprint 1 Retrospective | [docs/sprint-1-retrospective.md](docs/sprint-1-retrospective.md) |
 | Sprint 2 Retrospective | [docs/sprint-2-retrospective.md](docs/sprint-2-retrospective.md) |
 | Sprint 3 Retrospective | [docs/sprint-3-retrospective.md](docs/sprint-3-retrospective.md) |
+| Sprint 4 Retrospective | [docs/sprint-4-retrospective.md](docs/sprint-4-retrospective.md) |
 
 ## Team Roles
 For the detailed responsibility distribution, see the [RACI Matrix](docs/RACI_Matrix.md).
@@ -94,7 +119,7 @@ Full branching, review and release rules: [Git Workflow](docs/Git_Workflow.md)
 ## Team Rules
 * **Issue First:** Every change starts with a GitHub Issue, and the PR references it.
 * **Pull Requests:** Direct pushes to main and develop are blocked.
-* **Merge Requirements:** Every PR needs at least **1 peer review** and **green CI checks** (OpenAPI lint and Markdown/YAML validation) before merging.
+* **Merge Requirements:** Every PR needs at least **1 peer review** and **green CI checks** before merging. The backend tests, the frontend lint and build, and the OpenAPI lint are required by the branch rules. SonarQube Cloud, Playwright E2E, the Docker Compose smoke test and Markdown/YAML validation also run when they apply to the change.
 
 ## License
 This project is licensed under the [MIT License](LICENSE). The rationale is given in the [Project Proposal](docs/project-proposal.md).
@@ -114,7 +139,19 @@ This project is licensed under the [MIT License](LICENSE). The rationale is give
 * **Release Tag:** [sprint-3](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-3)
 * **Release Notes:** [Sprint 3 Release Notes](docs/Sprint_3_Release_Notes.md)
 * **Retrospective:** [Sprint 3 Retrospective](docs/sprint-3-retrospective.md)
-* **Test Report:** [Sprint 3 Test Report](docs/Test_Report.md)
+* **Test Report:** [Sprint 3 Test Report](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/blob/sprint-3/docs/Test_Report.md)
+* **Live Deployment:** [Web App](https://seng321-scheduling.vercel.app) and [Backend API](https://appointment-and-class-scheduling-system.onrender.com)
+* **CI Pipeline:** [GitHub Actions](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/actions)
+* **Project Board (Issues):** [SENG 321 Project Board](https://github.com/orgs/SENG321-SchedulingSystem/projects/2)
+
+## Sprint 4 (Final) Submission
+* **Release Tag:** [sprint-4](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-4)
+* **Release Notes:** [Sprint 4 Release Notes](docs/Sprint_4_Release_Notes.md)
+* **Retrospective:** [Sprint 4 Retrospective](docs/sprint-4-retrospective.md)
+* **Test Report:** [Final Test Report](docs/Test_Report.md)
+* **SonarQube & Technical Debt Report:** [SonarQube & Technical Debt Report](docs/SonarQube_Technical_Debt_Report.md)
+* **Live Demo Scenario:** [Demo Scenario](docs/Demo_Scenario.md)
+* **Individual Contributions:** [CONTRIBUTIONS.md](CONTRIBUTIONS.md)
 * **Live Deployment:** [Web App](https://seng321-scheduling.vercel.app) and [Backend API](https://appointment-and-class-scheduling-system.onrender.com)
 * **CI Pipeline:** [GitHub Actions](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/actions)
 * **Project Board (Issues):** [SENG 321 Project Board](https://github.com/orgs/SENG321-SchedulingSystem/projects/2)

@@ -1,4 +1,4 @@
-name: Sprint 3 CI - Backend Tests & Frontend Build
+name: CI - Backend Tests & Frontend Build
 
 on:
   push:

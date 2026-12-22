@@ -20,4 +20,9 @@ describe('loadConfig', () => {
     expect(cfg.port).toBe(8080);
     expect(cfg.firebase.emulatorHost).toBe('firebase:8080');
   });
+
+  test('trims CORS origins and drops trailing slashes and empty entries', () => {
+    const cfg = loadConfig({ CORS_ORIGINS: ' https://app.example.com/// , http://localhost:5173,, / ' });
+    expect(cfg.corsOrigins).toEqual(['https://app.example.com', 'http://localhost:5173']);
+  });
 });

@@ -4,13 +4,226 @@
 **Project Name:** Appointment and Class Scheduling System  
 **Academic Semester:** Fall 2026  
 **Institution:** Ankara Science University — Department of Computer Engineering  
-**Releases:** [`sprint-1`](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-1) | [`sprint-2`](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-2) | [`sprint-3`](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-3)  
+**Releases:** [`sprint-1`](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-1) | [`sprint-2`](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-2) | [`sprint-3`](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-3) | [`sprint-4`](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-4)  
 
-This document serves as the formal individual contributions record for **Team 4**, documenting each member's student information, assigned engineering roles, completed deliverables, and verifiable audit trails across GitHub Issues, Pull Requests, Commits, and Peer Reviews across **Sprint 1**, **Sprint 2**, and **Sprint 3**.
+This document serves as the formal individual contributions record for **Team 4**, documenting each member's student information, assigned engineering roles, completed deliverables, and verifiable audit trails across GitHub Issues, Pull Requests, Commits, and Peer Reviews across **Sprint 1**, **Sprint 2**, **Sprint 3**, and **Sprint 4**.
 
 ---
 
-# Part 0: Sprint 3 Individual Contributions (MVP, CI/CD & Test Automation)
+# Part 0: Sprint 4 Individual Contributions (Final Submission)
+
+## Sprint 4 Member Contribution Profiles
+
+### 1. Ayşe Nida Yalçınkaya
+- **Student ID:** 230204063
+- **GitHub Username:** [@anykaya06-cloud](https://github.com/anykaya06-cloud)
+- **Assigned Role (Sprint 4):** Scrum Master & Agile Process Coach
+- **Primary Responsibilities:**
+  - Planned Sprint 4 in [Issue #160](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/160) (agenda, task order, internal target date before the December 27 deadline) and posted the async stand-ups #1, #2 and #3 there.
+  - Maintained the GitHub Project board: created the Sprint 4 milestone, completed the missing Sprint 1 (12 issues) and Sprint 2 (17 issues) milestones, and added a Priority field for the user stories and a board view for each sprint.
+  - Authored the Sprint 4 RACI matrix in [`docs/RACI_Matrix.md`](docs/RACI_Matrix.md) for all 17 final deliverables.
+  - Updated the [`README.md`](README.md): instructions for running all four test suites, the current CI checks, links to the Sprint 4 documents, and the Sprint 4 (Final) Submission section.
+  - Wrote the Sprint 4 retrospective ([`docs/sprint-4-retrospective.md`](docs/sprint-4-retrospective.md)): deliverables, sprint numbers, impediments, and the status of the Sprint 3 action items.
+  - Updated the UI/UX Specification ([`docs/UI_UX_Specification.md`](docs/UI_UX_Specification.md)) to `openapi.yaml` v0.4.0 with the "My Appointments" and "My Students" cards, their empty and error states, and screenshots.
+  - Fixed the last three SonarQube Cloud findings (rule S9383, unhandled promise) in `LoginPage.jsx`, `AdminLayout.jsx` and `PageLayout.jsx`.
+  - Reported a defect while reviewing PR #206: after a re-assignment, the student page showed the name of the previous instructor. It was fixed with two regression tests before the merge.
+- **Assigned & Authored Issues (Sprint 4):**
+  - [Issue #160](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/160): `[Scrum] Sprint 4 Planning (Final Submission)` (Author & Assignee)
+  - [Issue #161](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/161): `[Scrum] Update RACI Matrix for Sprint 4` (Author & Assignee)
+  - [Issue #213](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/213): `[Task]: Fix remaining SonarQube Cloud findings in the frontend` (Author & Assignee)
+  - [Issue #215](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/215): `[Task]: Update UI/UX Specification for US-06 and US-07` (Author & Assignee)
+  - [Issue #217](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/217): `[Scrum] Sprint 4 Retrospective and README update` (Author & Assignee)
+  - [Issue #219](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/219): `[Task]: Add Sprint 4 section to CONTRIBUTIONS.md` (Author & Assignee)
+  - [Issue #246](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/246): `[Task]: Final corrections in README, UI/UX Specification, RACI Matrix and CONTRIBUTIONS.md` (Author & Assignee)
+- **Pull Requests (Sprint 4):**
+  - [PR #162](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/162): `docs(raci): add Sprint 4 RACI matrix (#161)` (Merged)
+  - [PR #214](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/214): `fix(frontend): resolve remaining SonarQube Cloud findings (#213)` (Merged)
+  - [PR #216](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/216): `docs(ui-spec): add US-06 and US-07 screens (#215)` (Merged)
+  - [PR #218](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/218): `docs(readme): add test commands and Sprint 4 document links (#217)` (Merged)
+  - [PR #220](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/220): `docs(contributions): add Sprint 4 profile for Ayşe Nida Yalçınkaya (#219)` (Merged)
+  - [PR #233](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/233): `docs(retro): add Sprint 4 retrospective and final submission section (#217)` (Merged)
+  - [PR #247](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/247): `docs: final corrections in README, UI/UX Specification, RACI Matrix and CONTRIBUTIONS.md (#246)` (Merged)
+- **Peer Review Activity (Sprint 4):** Formally reviewed and approved 17 pull requests across requirements, architecture, DevOps, frontend, QA and documentation: PR #168 (product backlog), PR #171 (`openapi.yaml` v0.4.0), PR #172 (architecture alignment), PR #174 (Sprint 2 release notes), PR #178 (SonarQube Cloud in CI), PR #188 (Vitest unit tests), PR #190 (emulator integration tests), PR #206 (US-06 and US-07 screens), PR #208 (US-06 and US-07 end-to-end tests), PR #210 (final test report), PR #212 (`QA_Strategy.md` update), PR #224 (contribution profile of Eren Okat), PR #232 (Sprint 4 release notes), PR #239 (acceptance result of US-06 and US-07 in the test report), PR #245 (contribution profile update of Eren Okat), PR #249 (Demo Scenario, SRS, `REQUIREMENTS.md` and system boundary alignment) and PR #254 (CI workflow name and `Git_Workflow.md` update).
+
+### 2. Miraç Burak Esentürk
+- **Student ID:** 230205001
+- **GitHub Username:** [@mburakesenturk](https://github.com/mburakesenturk)
+- **Assigned Role (Sprint 4):** Product Owner & Frontend Developer (`US-06` / `US-07` UI, Vitest Suites, SRS/Backlog/Demo Scenario & Final Release UAT)
+- **Primary Responsibilities:**
+  - Refined and synchronized the Product Backlog ([`docs/product-backlog.md`](docs/product-backlog.md), Issue `#167` / PR `#168`, Issue `#203` / PR `#204`, PR `#222`) and updated the Software Requirements Specification ([`docs/SRS.md`](docs/SRS.md)) to `openapi.yaml` (`v0.4.0`), adding `FR-10` (`US-06` `GET /appointments`) and `FR-11` (`US-07` `GET /assignments`), documenting the engineering rationale for deferring lesson credits to Future Work, and marking all 7 user stories (`US-01`–`US-07`, 29/29 SP) as `Done` with formal release acceptance sign-off for `v1.1.0` (`sprint-4`).
+  - Authored the Sprint 4 Live Jury Demo Scenario ([`docs/Demo_Scenario.md`](docs/Demo_Scenario.md), Issue `#175` / PR `#176`, updated in PR `#222`) covering production (Vercel/Render) and local Docker environments, seed accounts, end-to-end live walkthrough (`US-01`–`US-07`) including two-window concurrent booking conflict (`409 SLOT_UNAVAILABLE`), Docker Compose fault-injection & zero-data-loss recovery (`docker compose start backend` and idempotent `backend-seed`), 6-member speaker flow, and jury Q&A defense notes; updated `US-06`/`US-07` steps after PR `#206` to run directly through the live React UI.
+  - Implemented **US-06 (Task 6.3)** and **US-07 (Task 7.3)** frontend visibility features (Issue `#205` / PR `#206`):
+    - **`frontend/src/pages/StudentPage.jsx`:** Integrated `GET /appointments`, added the **My Appointments** card (desktop and mobile with status badges, counts, empty and error states), rendered non-interactive own-booked slot indicators on the student calendar while keeping it visible when open slots are empty, refreshed appointments immediately after booking, and fixed the post-reassignment stale instructor name defect reported in peer review along with two regression tests.
+    - **`frontend/src/pages/InstructorPage.jsx`:** Integrated `GET /appointments` and `GET /assignments`, displayed booking student name and email on `BOOKED` slots (desktop tooltips and mobile cards), added the **My Students** assigned-student list (desktop and mobile with count badge, loading, empty, and error states), and synchronized appointment refreshes on `409` delete conflicts.
+  - Built Vitest + React Testing Library unit test suites (`frontend/src/pages/StudentPage.test.jsx` and `frontend/src/pages/InstructorPage.test.jsx`), bringing frontend tests to **111/111 passing** with **92.15% overall line coverage** (`InstructorPage.jsx` 92.74%, `StudentPage.jsx` 91.42%), and resolved SonarQube Cloud floating-promise findings in the updated pages (**Quality Gate Passed, A ratings**).
+  - Executed live production **User Acceptance Testing (UAT)** for `US-06` and `US-07` on `https://seng321-scheduling.vercel.app` (verifying `/health/ready`, empty/populated **My Students**, empty/populated **My Appointments**, own-booked calendar indicator, `F5` persistence, instructor `Booked` student details, and post-reassignment instructor card behavior), documented 6 live-environment evidence screenshots, and issued formal Product Owner final release acceptance sign-off (`v1.1.0` / `sprint-4`) in [Issue #221](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/221).
+- **Assigned & Authored Issues (Sprint 4):**
+  - [Issue #167](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/167): `[Product Backlog]: Mark US-01..US-05 as Done and add Sprint 4 final scope` (Author & Assignee)
+  - [Issue #175](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/175): `[Docs]: Write step-by-step live jury demo scenario (docs/Demo_Scenario.md)` (Author & Assignee)
+  - [Issue #203](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/203): `Docs: Update product-backlog.md for completed Task (#180, #171)` (Author & Assignee)
+  - [Issue #205](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/205): `feat(frontend): implement US-06 appointment visibility and US-07 assigned students UI (Tasks 6.3 & 7.3)` (Author & Assignee)
+  - [Issue #221](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/221): `Sprint 4: User Story Acceptance Testing (US-06, US-07) & Final Release Sign-Off` (Author & Assignee)
+  - [Issue #248](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/248): `Docs: Align Demo Scenario, SRS, REQUIREMENTS, and system-boundary with v0.4.0` (Author & Assignee)
+  - [Issue #251](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/251): `Docs: Update CONTRIBUTIONS.md with Issue #248, PR #249, and PR #222 status` (Author & Assignee)
+- **Pull Requests (Sprint 4):**
+  - [PR #168](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/168): `docs: update product-backlog.md for Sprint 4 final scope (#167)` (Merged)
+  - [PR #176](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/176): `docs: add Sprint 4 live jury demo scenario` (Merged)
+  - [PR #204](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/204): `docs: sync US-06 and US-07 completed tasks (6.1, 6.2, 7.1, 7.2) in product backlog (#203)` (Merged)
+  - [PR #206](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/206): `feat(frontend): implement US-06 appointment visibility and US-07 My Students UI (#205)` (Merged)
+  - [PR #222](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/222): `docs: finalize Sprint 4 product backlog (US-06/US-07 Done), Demo Scenario UI flows, and PO contributions (#221)` (Merged)
+  - [PR #249](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/249): `docs: align Demo Scenario, SRS, REQUIREMENTS, and system-boundary with v0.4.0` (Merged)
+  - [PR #250](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/250): `docs(contributions): add #248, PR #249, and mark PR #222 merged` (Merged)
+- **Peer Review Activity (Sprint 4):** Formally reviewed and approved [PR #186](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/186) and [PR #202](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/202) (and executed merge on PR #202). Also conducted Sprint 4 backlog/contract alignment checks and issued formal Product Owner live production UAT and final release acceptance sign-off across `US-01`–`US-07` (`#221`).
+
+### 3. Eren Okat
+- **Student ID:** 230204008
+- **GitHub Username:** [@erenokt3](https://github.com/erenokt3)
+- **Assigned Role (Sprint 4):** Lead Software Architect & Technical Lead
+- **Primary Responsibilities:**
+  - Upgraded the API contract [`openapi.yaml`](openapi.yaml) from `v0.3.0` to `v0.4.0` ([Issue #169](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/169) / [PR #171](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/171)): added `GET /appointments` (`US-06`, role-scoped for `STUDENT` and `INSTRUCTOR`) and `GET /assignments` (`US-07`, role-scoped for `INSTRUCTOR` and `ADMIN`), defined `AppointmentDetail` and `AssignmentDetail` schemas, added missing `400` error codes (`PAST_START_TIME`, `INVALID_TIME_RANGE`, `SLOT_OVERLAP`, `ROLE_MISMATCH`, `VALIDATION_ERROR`), and added the Render production URL under `servers`.
+  - Aligned the architecture and design documentation with the deployed `v0.4.0` codebase ([Issue #170](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/170) / [PR #172](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/172)):
+    - Updated [`docs/Architecture.md`](docs/Architecture.md) to remove the unused Ajv validator and Prism references from the runtime architecture and document the actual layered backend structure.
+    - Updated [`docs/Deployment_Architecture.md`](docs/Deployment_Architecture.md) to reflect the live Vercel + Render + Cloud Firestore topology instead of the initial Firebase Hosting / Cloud Run draft.
+    - Updated [`docs/UML_Diagrams.md`](docs/UML_Diagrams.md) to remove the Sprint 2 title tag, align sequence/domain diagrams with `v0.4.0`, and resolve outdated open points (`SLOT_IN_PAST` to `PAST_START_TIME`).
+    - Consolidated the five-collection Firestore schema (`users`, `userEmails`, `assignments`, `availabilities`, `appointments`) and standardized the Prism mock server port to `4010` across documentation.
+  - Led technical code reviews across Sprint 4 backend, quality, QA, and documentation PRs, including the `US-06`/`US-07` backend implementation, SonarQube Cloud fixes and technical debt report, and final documentation updates.
+- **Assigned & Authored Issues (Sprint 4):**
+  - [Issue #169](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/169): `[API Contract]: Upgrade openapi.yaml to v0.4.0 (US-06, US-07, 400 error codes, Render URL)` (Author & Assignee)
+  - [Issue #170](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/170): `[Architecture]: Align C4, Deployment, UML, DB schema, and Prism port with v0.4.0` (Author & Assignee)
+  - [Issue #223](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/223): `[Task]: Add Eren Okat Sprint 4 profile to CONTRIBUTIONS.md` (Author & Assignee)
+  - [Issue #244](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/244): `[Task]: Fix Sprint 2 PR #84 status and update Sprint 4 reviews in CONTRIBUTIONS.md` (Author & Assignee)
+- **Pull Requests (Sprint 4):**
+  - [PR #171](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/171): `docs(openapi): upgrade contract to v0.4.0 with GET /appointments and GET /assignments (#169)` (Merged)
+  - [PR #172](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/172): `docs(architecture): align C4, Deployment, UML, DB schema, and Prism port with v0.4.0 (#170)` (Merged)
+  - [PR #224](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/224): `docs(contributions): add Sprint 4 profile for Eren Okat (#223)` (Merged)
+  - [PR #245](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/245): `docs(contributions): mark Sprint 2 PR #84 as merged and update Sprint 4 reviews (#244)` (Merged)
+- **Peer Review Activity (Sprint 4):** Formally reviewed and approved 19 pull requests across architecture, backend, security, quality, QA, and documentation: PR #162 (Sprint 4 RACI matrix), PR #164 (Playwright E2E tests), PR #166 (frontend `npm audit` fixes), PR #180 (`GET /appointments` and `GET /assignments` backend), PR #182 (SonarQube Cloud findings fixes), PR #194 (live response time measurements), PR #196 (360 px Lighthouse audit and `<main>` root cause), PR #198 (SonarQube & Technical Debt Report), PR #214 (remaining frontend SonarQube fixes), PR #216 (`UI_UX_Specification.md` update for US-06/US-07), PR #218 (`README.md` test commands and Sprint 4 links), PR #220 (`CONTRIBUTIONS.md` Sprint 4 section), PR #226 (Furkan's Sprint 4 profile), PR #233 (Sprint 4 retrospective and README final submission section), PR #235 (`API_Integration_Strategy.md` contract review log update), PR #237 (`SonarQube_Technical_Debt_Report.md` update), PR #241 (backend `npm audit` fixes), PR #243 (`UML_Diagrams.md` booking decision order), and PR #247 (final corrections in the README, UI/UX Specification and RACI Matrix).
+
+### 4. Furkan Çelebi
+- **Student ID:** 230204301
+- **GitHub Username:** [@furkancelebi06](https://github.com/furkancelebi06)
+- **Assigned Role (Sprint 4):** Implementation & Integration Engineer (Backend for `US-06` / `US-07`, SonarQube Fixes & Technical-Debt Report)
+- **Primary Responsibilities:**
+  - Implemented the two read-only endpoints from the `openapi.yaml` `v0.4.0` contract (Issue #179 / PR #180), without changing `POST /appointments` or its booking transaction:
+    - **`GET /appointments` (`US-06`, `FR-10`):** students get only their own bookings, instructors get only bookings on their own slots, and `ADMIN` gets `403`. Optional `from` / `to` filters (ISO-8601 with offsets; a malformed or repeated value returns `400 VALIDATION_ERROR`) and results sorted by `startTime`. Each item is an `AppointmentDetail` with the instructor's and student's names and emails.
+    - **`GET /assignments` (`US-07`, `FR-11`):** instructors get only their own students, `ADMIN` gets every active pairing, and `STUDENT` gets `403`. Each item is an `AssignmentDetail`, sorted by instructor name and then student name.
+    - Added `appointmentRepository.listByAvailabilityIds` (Firestore `in` queries in chunks of 30, Firestore's limit), `assignmentRepository.list` / `listByInstructorId`, a shared `services/userLookup.js` that loads each referenced user once and never returns password hashes, and `validateAppointmentQuery` sharing the `from` / `to` check with `GET /availability`.
+    - Added `api.listAppointments` and `api.listAssignments` to `frontend/src/api/client.js`, which Miraç's Screen 3 and Screen 4 panels use (PR #206).
+    - Backend suite at 15 suites and 190 passing tests after the change, with 100% line coverage on the new services and repositories (`listAppointments.test.js`, `listAssignments.test.js` and the repository tests cover `200`, `400`, `401` and `403`).
+  - Fixed all 8 open SonarQube Cloud findings in `backend/src` and `frontend/src` (Issue #181 / PR #182) without changing business logic or the contract:
+    - **2 bugs** (floating promises, `javascript:S9383`) in `InstructorPage.jsx` and `AssignStudentPage.jsx`.
+    - **1 vulnerability** (CORS injection, `jssecurity:S8348`): `Access-Control-Allow-Origin` is now read from the configured allowlist instead of echoing the request's `Origin`.
+    - **5 code smells** (super-linear regex, `javascript:S8786`): replaced with linear helpers (`stripTrailingSlashes`, `isEmail`). Checked the new email check against the old regex with a 200k random-input comparison (0 mismatches) and moved the frontend check into a shared `frontend/src/utils/email.js` that follows the same rule as the backend.
+    - Added 5 tests (email edge cases and `CORS_ORIGINS` parsing), bringing the backend to 195 passing tests.
+  - Wrote the **SonarQube Fixes & Technical-Debt Report** ([`docs/SonarQube_Technical_Debt_Report.md`](docs/SonarQube_Technical_Debt_Report.md), Issue #197 / PR #198): analysis scope and Quality Gate setup, the `develop` baseline, how each finding was fixed, before/after metrics (findings 8 → 0, technical debt 1h 40min → 0min, ratings C/B/A → A/A/A, 100% coverage on new code) and the remaining technical debt with follow-ups. All numbers come from the SonarQube Cloud Web API.
+  - Resolved the frontend `npm audit` findings (Issue #165 / PR #166): updated `cross-spawn` (critical) and `minimatch` (low) in `frontend/package-lock.json`, leaving `npm audit` at 0 vulnerabilities. Both are dev dependencies, so the production bundle was unaffected.
+- **Assigned & Authored Issues (Sprint 4):**
+  - [Issue #165](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/165): `chore(frontend): resolve npm audit vulnerabilities` (Author & Assignee)
+  - [Issue #179](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/179): `[Backend]: Implement GET /appointments (US-06) and GET /assignments (US-07) with client.js methods` (Author & Assignee)
+  - [Issue #181](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/181): `[Code Quality]: Fix SonarQube Cloud findings in backend/src and frontend/src` (Author & Assignee)
+  - [Issue #197](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/197): `[Task]: docs(quality): add SonarQube & Technical Debt Report for Sprint 4` (Author & Assignee)
+  - [Issue #225](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/225): `[Task]: Add Furkan Çelebi Sprint 4 profile to CONTRIBUTIONS.md` (Author & Assignee)
+  - [Issue #234](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/234): `[Task]: Mark the remaining contract review log items as resolved in API_Integration_Strategy.md` (Author & Assignee)
+  - [Issue #236](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/236): `[Task]: Update the SonarQube & Technical Debt Report with PR #202 and PR #214` (Author & Assignee)
+  - [Issue #240](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/240): `[Task]: Apply non-breaking npm audit fixes in the backend` (Author & Assignee)
+  - [Issue #242](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/242): `[Task]: Add the past start time check to the booking decision order in UML_Diagrams.md` (Author & Assignee)
+- **Pull Requests (Sprint 4):**
+  - [PR #166](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/166): `chore(frontend): resolve npm audit vulnerabilities (#165)` (Merged)
+  - [PR #180](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/180): `feat(api): implement GET /appointments (US-06) and GET /assignments (US-07) (#179)` (Merged)
+  - [PR #182](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/182): `fix(quality): resolve SonarQube Cloud findings in backend and frontend` (Merged)
+  - [PR #198](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/198): `docs(quality): add SonarQube & Technical Debt Report for Sprint 4 (#197)` (Merged)
+  - [PR #226](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/226): `docs(contributions): add Sprint 4 profile for Furkan Çelebi (#225)` (Merged)
+  - [PR #235](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/235): `docs(api): mark remaining contract review log items as resolved in v0.4.0 (#234)` (Merged)
+  - [PR #237](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/237): `docs(sonar): update the technical debt report with PR #202, PR #214 and current metrics (#236)` (Merged)
+  - [PR #241](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/241): `chore(deps): apply non-breaking npm audit fixes in backend (#240)` (Merged)
+  - [PR #243](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/243): `docs(uml): add the past start time check to the booking decision order (#242)` (Merged)
+- **Peer Review Activity (Sprint 4):** Formally reviewed and approved 4 pull requests across CI/DevOps and documentation: PR #184 (SonarQube Cloud coverage exclusion until Vitest LCOV is added), PR #200 (Docker base images moved to AWS ECR Public), PR #222 (Sprint 4 product backlog, SRS, Demo Scenario and Product Owner final release sign-off) and PR #228 (NFR and quality measures update). For PR #222, checked the Demo Scenario UI labels against the frontend code and the test figures against `docs/Test_Report.md`.
+
+### 5. Merve Öksüz
+- **Student ID:** 230204051
+- **GitHub Username:** [@MRVMerve](https://github.com/MRVMerve)
+- **Assigned Role (Sprint 4):** QA & Test Automation Engineer (Playwright E2E, Vitest and Emulator Integration Tests, Live Measurements, Final Test Report & Quality Gate)
+- **Primary Responsibilities:**
+  - Wrote the Playwright end-to-end tests for the MVP flows (Issue #163 / PR #164) and extended them to the two new endpoints, `GET /appointments` (US-06) and `GET /assignments` (US-07) (Issue #207 / PR #208, 18 new tests in `e2e/tests/04-appointments-and-students.spec.js`). The full suite has 38 tests in 4 spec files; the Playwright E2E check passed on PR #208.
+  - Added the first frontend unit tests: Vitest with React Testing Library and an LCOV report (Issue #187 / PR #188). The frontend now has 10 test files and 111 passing tests with 92.15% line coverage.
+  - Added Jest integration tests that run the real Express application against the Firestore Emulator, so the booking transaction and the Firestore queries are tested too (Issue #189 / PR #190): 3 suites and 38 tests.
+  - Measured the deployed system with a read-only script that only sends `GET` requests and one login, with credentials read from environment variables only (Issue #193 / PR #194), and reported the results as measured, including the start-up time of the idle free-tier backend and the requests that did not meet the 200 ms target.
+  - Ran Lighthouse at 360 px and documented the root cause of the `<main>` landmark finding (Issue #195 / PR #196); the Student and Instructor pages score 100 for accessibility.
+  - Wrote the final Sprint 4 Integration and E2E Test Report ([`docs/Test_Report.md`](docs/Test_Report.md), Issue #209 / PR #210): backend 195 tests with 94.93% line coverage, the emulator, Vitest and Playwright results, the live measurements, `npm audit` for the frontend (0 vulnerabilities), and the release gate (QM-08 and QM-09 both 0). After the Scrum Master's reviews, corrected the report where a statement could not be proven (the audit status, the QM-08 definition and the CI re-run history).
+  - Extended the traceability table of [`docs/QA_Strategy.md`](docs/QA_Strategy.md) to US-06 and US-07 and moved it to contract `v0.4.0` (Issue #211 / PR #212): 58 of 58 scenarios are verified, 57 by an automated test and 1 manually, and 44 of 44 status codes of `openapi.yaml` have a test scenario (QM-06).
+  - Updated [`docs/NFR_Quality_Measures.md`](docs/NFR_Quality_Measures.md) to the final Sprint 4 state: test tools, role rules of the two new endpoints, US-06 and US-07 in the story-to-NFR table, and the scope notes (Issue #227 / PR #228).
+- **Assigned & Authored Issues (Sprint 4):**
+  - [Issue #163](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/163): `[Task]: test(e2e): add Playwright end-to-end tests for the MVP flows` (Author & Assignee)
+  - [Issue #187](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/187): `[Task]: test(frontend): add Vitest unit tests with LCOV coverage` (Author & Assignee)
+  - [Issue #189](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/189): `[Task]: test(backend): add Firestore Emulator integration tests` (Author & Assignee)
+  - [Issue #193](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/193): `[Task]: test(live): measure live system response times (Vercel/Render)` (Author & Assignee)
+  - [Issue #195](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/195): `[Task]: test(a11y): Lighthouse 360 px mobile run and root cause of the "main landmark" finding` (Author & Assignee)
+  - [Issue #207](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/207): `[Task]: test(e2e): cover US-06 and US-07 flows` (Author & Assignee)
+  - [Issue #209](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/209): `[Task]: docs(qa): final Sprint 4 integration and E2E test report` (Author & Assignee)
+  - [Issue #211](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/211): `docs(qa): extend QA_Strategy traceability table to US-06 and US-07` (Author & Assignee)
+  - [Issue #227](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/227): `docs(qa): Update NFR and Quality Measures document for Sprint 4` (Author & Assignee)
+  - [Issue #229](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/229): `docs(contributions): add Sprint 4 profile for Merve Öksüz` (Author & Assignee)
+  - [Issue #238](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/238): `docs(qa): add US-06 and US-07 acceptance result to the Test Report` (Author & Assignee)
+- **Pull Requests (Sprint 4):**
+  - [PR #164](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/164): `test(e2e): add Playwright end-to-end tests for the MVP flows (#163)` (Merged)
+  - [PR #188](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/188): `test(frontend): add Vitest unit tests with LCOV coverage (#187)` (Merged)
+  - [PR #190](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/190): `test(backend): add Firestore Emulator integration tests (#189)` (Merged)
+  - [PR #194](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/194): `test(live): add read-only live system response time measurement (#193)` (Merged)
+  - [PR #196](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/196): `docs(a11y): add 360 px Lighthouse results and root cause of the main landmark finding (#195)` (Merged)
+  - [PR #208](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/208): `test(e2e): cover US-06 and US-07 flows (#207)` (Merged)
+  - [PR #210](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/210): `docs(qa): add final Sprint 4 integration and E2E test report (#209)` (Merged)
+  - [PR #212](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/212): `docs(qa): extend QA_Strategy traceability table to US-06 and US-07 (#211)` (Merged)
+  - [PR #228](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/228): `docs(qa): update NFR and quality measures for Sprint 4 (#227)` (Merged)
+  - [PR #230](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/230): `docs(contributions): add Sprint 4 profile for Merve Öksüz (#229)` (Merged)
+  - [PR #239](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/239): `docs(qa): add US-06 and US-07 acceptance result to the Test Report (#238)` (Merged)
+- **Peer Review Activity (Sprint 4):** Formally reviewed and approved 3 pull requests: PR #192 (Docker Compose recovery and idempotent seed evidence), PR #202 (frontend Vitest coverage in SonarQube Cloud) and PR #206 (US-06 and US-07 UI and tests).
+
+### 6. Şükrü Kağan Demir
+- **Student ID:** 230201027
+- **GitHub Username:** [@kagandemir03](https://github.com/kagandemir03)
+- **Assigned Role (Sprint 4):** DevOps & CI/CD Infrastructure Engineer (SonarQube Cloud, Playwright E2E CI, Docker Hardening & Final Release)
+- **Primary Responsibilities:**
+  - Integrated SonarQube Cloud static code analysis into GitHub Actions (`.github/workflows/sonarcloud.yml`, `sonar-project.properties`) with backend Jest LCOV coverage ingestion (Issue #177 / PR #178), configured `develop` as a long-lived branch and temporarily scoped frontend coverage exclusions until Vitest LCOV was ready (Issue #183 / PR #184), and subsequently wired frontend Vitest LCOV reporting (`frontend/coverage/lcov.info`) into SonarQube Cloud with zero scanner warnings (Issue #201 / PR #202).
+  - Automated end-to-end verification in CI by creating the Playwright E2E GitHub Actions workflow (`.github/workflows/e2e.yml`) executing against the isolated full-stack Docker Compose environment on pull requests and pushes (Issue #185 / PR #186).
+  - Executed and archived clean-environment Docker Compose fault-recovery (`stop`/`start` backend without data loss) and idempotent `backend-seed` verification logs in [`docs/test-evidence/docker-recovery-log.txt`](docs/test-evidence/docker-recovery-log.txt) (Issue #191 / PR #192).
+  - Resolved recurring CI `401 Unauthorized` / `429 Too Many Requests` Docker Hub pull failures by migrating all three container base images (`backend/Dockerfile`, `frontend/Dockerfile`, `docker/firebase-emulator/Dockerfile`) to official AWS ECR Public images (`public.ecr.aws/docker/library/node:22-alpine` and `public.ecr.aws/nginx/nginx-unprivileged:1.27-alpine`) (Issue #199 / PR #200).
+  - Cleaned up Sprint 2 release notes metadata (Issue #173 / PR #174), authored the Sprint 4 Final Delivery Release Notes ([`docs/Sprint_4_Release_Notes.md`](docs/Sprint_4_Release_Notes.md)), synchronized Docker base image documentation in `docs/Architecture.md` and `backend/README.md` with AWS ECR Public, and managed repository hygiene ahead of the final `sprint-4` (`develop` -> `main`) release (Issue #231).
+- **Assigned & Authored Issues (Sprint 4):**
+  - [Issue #173](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/173): `[Docs]: Remove "Template" label from Sprint 2 Release Notes title` (Author & Assignee)
+  - [Issue #177](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/177): `[CI/CD]: Integrate SonarQube Cloud static code analysis and Jest coverage reporting` (Author & Assignee)
+  - [Issue #183](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/183): `[CI/CD]: Exclude frontend/src from SonarCloud coverage until Vitest LCOV is added` (Author & Assignee)
+  - [Issue #185](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/185): `[CI/CD]: Add Playwright E2E GitHub Actions workflow against Docker Compose stack` (Author & Assignee)
+  - [Issue #191](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/191): `docs: verify and archive Sprint 4 Docker Compose recovery and idempotent seed evidence` (Author & Assignee)
+  - [Issue #199](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/199): `[Bug]: Playwright E2E and Docker workflows fail with Docker Hub 429/401 rate-limit errors` (Author & Assignee)
+  - [Issue #201](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/201): `ci(sonar): integrate frontend Vitest LCOV coverage into SonarQube Cloud` (Author & Assignee)
+  - [Issue #231](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/231): `docs: add Sprint 4 Release Notes, Kağan Sprint 4 profile, and sync ECR Public image refs` (Author & Assignee)
+  - [Issue #252](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/issues/252): `ci(docs): generalize ci.yml workflow name and add frontend coverage to Git_Workflow.md` (Author & Assignee)
+- **Pull Requests (Sprint 4):**
+  - [PR #174](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/174): `docs(release): remove Template label from Sprint 2 release notes title` (Merged)
+  - [PR #178](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/178): `ci(sonar): integrate SonarQube Cloud static analysis with backend coverage` (Merged)
+  - [PR #184](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/184): `ci(sonar): exclude frontend/src from coverage until Vitest LCOV is added` (Merged)
+  - [PR #186](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/186): `ci(e2e): add Playwright E2E workflow against Docker Compose stack` (Merged)
+  - [PR #192](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/192): `docs: add Sprint 4 Docker Compose recovery and idempotent seed evidence` (Merged)
+  - [PR #200](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/200): `ci(docker): switch base images to official AWS ECR Public (#199)` (Merged)
+  - [PR #202](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/202): `ci(sonar): integrate frontend Vitest LCOV coverage into SonarQube Cloud (#201)` (Merged)
+  - [PR #232](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/232): `docs: add Sprint 4 Release Notes, Kağan Sprint 4 profile, and sync ECR Public image refs (#231)` (Merged)
+  - [PR #254](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/254): `ci(docs): generalize ci.yml workflow name and add frontend coverage to Git_Workflow.md (#252)` (Merged)
+- **Peer Review Activity (Sprint 4):** Formally reviewed and approved 4 pull requests across documentation and backlog governance: PR #176 (`docs/Demo_Scenario.md`), PR #204 (`docs/product-backlog.md` US-06/US-07 task sync), PR #230 (`CONTRIBUTIONS.md` Sprint 4 profile for Merve Öksüz) and PR #250 (`CONTRIBUTIONS.md` update for Miraç Burak Esentürk).
+
+## Sprint 4 Contribution Summary Matrix
+
+| Member | Student ID | Sprint 4 Role | Pull Requests Authored (Merged) | Issues Authored / Assigned | Key Sprint 4 Deliverables |
+|:---|:---:|:---|:---:|:---:|:---|
+| **Miraç Burak Esentürk** | 230205001 | Product Owner & Frontend | #168, #176, #204, #206, #222, #249, #250 | #167, #175, #203, #205, #221, #248, #251 | US-06 and US-07 screens with Vitest tests, `docs/product-backlog.md`, `docs/SRS.md`, `docs/Demo_Scenario.md`, live UAT of US-06 and US-07 |
+| **Eren Okat** | 230204008 | Lead Software Architect | #171, #172, #224, #245 | #169, #170, #223, #244 | `openapi.yaml` (v0.4.0), `docs/Architecture.md`, `docs/Deployment_Architecture.md`, `docs/UML_Diagrams.md` and database schema alignment |
+| **Furkan Çelebi** | 230204301 | Implementation & Integration | #166, #180, #182, #198, #226, #235, #237, #241, #243 | #165, #179, #181, #197, #225, #234, #236, #240, #242 | `GET /appointments` and `GET /assignments`, SonarQube Cloud fixes, `docs/SonarQube_Technical_Debt_Report.md`, `npm audit` fixes |
+| **Ayşe Nida Yalçınkaya** | 230204063 | Scrum Master & UI/UX | #162, #214, #216, #218, #220, #233, #247 | #160, #161, #213, #215, #217, #219, #246 | Sprint 4 planning, stand-ups and RACI matrix, `docs/UI_UX_Specification.md`, last three SonarQube Cloud fixes, `README.md`, `sprint-4-retrospective.md` |
+| **Merve Öksüz** | 230204051 | QA & Test Automation | #164, #188, #190, #194, #196, #208, #210, #212, #228, #230, #239 | #163, #187, #189, #193, #195, #207, #209, #211, #227, #229, #238 | Playwright E2E, Vitest and Firestore Emulator integration tests, live measurements, final `docs/Test_Report.md`, `docs/QA_Strategy.md`, `docs/NFR_Quality_Measures.md` |
+| **Şükrü Kağan Demir** | 230201027 | DevOps & CI/CD | #174, #178, #184, #186, #192, #200, #202, #232, #254 | #173, #177, #183, #185, #191, #199, #201, #231, #252 | SonarQube Cloud in CI, Playwright E2E workflow, Docker recovery evidence, AWS ECR Public base images, `docs/Sprint_4_Release_Notes.md` |
+
+---
+
+# Part 1: Sprint 3 Individual Contributions (MVP, CI/CD & Test Automation)
 
 ## Sprint 3 Member Contribution Profiles
 
@@ -183,9 +396,20 @@ This document serves as the formal individual contributions record for **Team 4*
   - [PR #138](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/138): `docs(qa): add Sprint 3 test evidence folder (#137)` (Merged)
 - **Peer Review Activity (Sprint 3):** Formally reviewed and approved PR #90 (`feat(frontend): Add React + Vite + Tailwind skeleton`), PR #130 (`docs(contributions): add Sprint 3 DevOps profile and reconcile Sprint 1-2 PR records`), PR #135 (`docs(openapi): clarify 403 anti-enumeration behavior on GET /availability (#133)`), PR #140 (`fix: add <main> and <h1> to mobile views (#134)`) and PR #141 (`docs: add Sprint 3 contribution profile for Miraç Burak Esentürk`).
 
+## Sprint 3 Contribution Summary Matrix
+
+| Member | Student ID | Sprint 3 Role | Pull Requests Authored (Merged) | Issues Authored / Assigned | Key Sprint 3 Deliverables |
+|:---|:---:|:---|:---:|:---:|:---|
+| **Miraç Burak Esentürk** | 230205001 | Product Owner & Frontend (Screens 3–4) | #109, #118, #140, #141 | #107, #108, #134, #139 | Screen 3 (`InstructorPage.jsx`), Screen 4 (`StudentPage.jsx`), mobile landmark fix, live UAT and sign-off of US-01..US-05 |
+| **Eren Okat** | 230204008 | Tech Lead & Booking Engine | #98, #102, #113, #128, #135, #149<br/>*(also opened #95 with Furkan's work)* | #21, #23, #112, #127, #148 | US-03 availability endpoints, US-05 booking transaction and concurrency tests, CI timestamp fix, `403` anti-enumeration decision in `openapi.yaml` |
+| **Furkan Çelebi** | 230204301 | Implementation & Integration (Backend Core) | #93, #95, #97, #101, #103, #151<br/>*(#95 replaced #94)* | #19, #20, #22, #150 | US-01 login and user management, US-02 assignments, US-04 student availability, seed script, CORS and frontend API client |
+| **Ayşe Nida Yalçınkaya** | 230204063 | Scrum Master & Frontend (Screens 1–2) | #88, #90, #104, #106, #115, #120, #124, #126, #146, #147, #153 | #86, #87, #89, #100, #105, #114, #119, #123, #125, #144, #145, #152 | Frontend skeleton, Screen 1 (Login), Screen 2 (Admin), Sprint 3 planning and RACI matrix, `sprint-3-retrospective.md` |
+| **Merve Öksüz** | 230204051 | QA & Test Automation | #92, #132, #136, #138, #143 | #91, #131, #133, #134, #137, #142 | 50% Jest coverage threshold, Sprint 3 `docs/Test_Report.md`, `docs/test-evidence/`, performance, concurrency and accessibility measurements |
+| **Şükrü Kağan Demir** | 230201027 | DevOps & CI/CD | #96, #111, #116, #121, #130, #154, #156, #157, #159 | #99, #110, #117, #122, #129, #155, #158 | `ci.yml`, `docker-compose.yml`, frontend Dockerfile, live deployment (Vercel, Render, Cloud Firestore), `docs/Sprint_3_Release_Notes.md`, Release `sprint-3` |
+
 ---
 
-# Part 1: Sprint 2 Individual Contributions (Requirements & Architecture)
+# Part 2: Sprint 2 Individual Contributions (Requirements & Architecture)
 
 ## Sprint 2 Member Contribution Profiles
 
@@ -229,7 +453,6 @@ This document serves as the formal individual contributions record for **Team 4*
   - [PR #63](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/63): `API Contract: Add user listing, slot deletion, and instructor self-query (v0.3.0)`
   - [PR #69](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/69): `Architecture: Upgrade Node.js runtime target to Node 22 LTS (docs/Architecture.md)`
   - [PR #82](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/82): `Architecture: Align API Contract reference (v0.3.0) and C4 Component routes (docs/Architecture.md)`
-- **Pull Requests (Authored, in Review):**
   - [PR #84](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/84): `Docs: Add Sprint 2 Individual Contributions & Traceability Report (CONTRIBUTIONS.md)`
 - **Peer Review Activity (Sprint 2):** Formally reviewed and approved PR #54, #57, #65, #67.
 
@@ -327,7 +550,7 @@ This document serves as the formal individual contributions record for **Team 4*
 | Member | Student ID | Sprint 2 Role | Pull Requests Authored (Merged) | Issues Authored / Assigned | Key Sprint 2 Deliverables |
 |:---|:---:|:---|:---:|:---:|:---|
 | **Miraç Burak Esentürk** | 230205001 | Product Owner & Requirements | #61 | #60 | `docs/SRS.md` (FR-00..FR-09), `docs/product-backlog.md` |
-| **Eren Okat** | 230204008 | Lead Software Architect | #51, #59, #63, #69, #82<br/>*(In review: #84)* | #52, #58, #62, #68, #81, #83 | `docs/Architecture.md` (C4 L1-L3, ADR 1-4, Concurrency Flow), `openapi.yaml` (v0.3.0), Node 22 Upgrade |
+| **Eren Okat** | 230204008 | Lead Software Architect | #51, #59, #63, #69, #82, #84 | #52, #58, #62, #68, #81, #83 | `docs/Architecture.md` (C4 L1-L3, ADR 1-4, Concurrency Flow), `openapi.yaml` (v0.3.0), Node 22 Upgrade |
 | **Furkan Çelebi** | 230204301 | Implementation & Integration | #67 | #66 | `docs/UML_Diagrams.md`, `backend/` (Express 5 + Firebase Admin, Node 22, 32 Tests, Dockerfile) |
 | **Ayşe Nida Yalçınkaya** | 230204063 | Scrum Master & UI/UX | #54, #71, #73, #76 | #50, #53, #55, #72, #74 | `docs/RACI_Matrix.md`, `docs/UI_UX_Specification.md`, 13 Figma Assets (`docs/ui/`), `sprint-2-retrospective.md`, `README.md` Map |
 | **Merve Öksüz** | 230204051 | QA & Test Automation | #65, #78, #80 | #64, #77, #79 | `docs/NFR_Quality_Measures.md`, `docs/QA_Strategy.md` (v0.3.0 Traceability Matrix) |
@@ -335,7 +558,7 @@ This document serves as the formal individual contributions record for **Team 4*
 
 ---
 
-# Part 2: Sprint 1 Individual Contributions Archive
+# Part 3: Sprint 1 Individual Contributions Archive
 
 ## Sprint 1 Member Contribution Profiles
 

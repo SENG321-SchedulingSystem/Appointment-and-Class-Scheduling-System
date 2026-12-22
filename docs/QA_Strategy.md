@@ -1,4 +1,4 @@
-# Quality Assurance and Testing Strategy - Sprint 2
+# Quality Assurance and Testing Strategy - Sprint 4
 
 ## Role Owner: Merve Öksüz (Quality Assurance & Test Automation Engineer)
 
@@ -11,9 +11,9 @@ A user story is considered "Ready" for implementation and testing only if it mee
 - The story is small enough to be completed within a single sprint.
 
 ## 2. QA Strategy & Testing Framework
-- **Testing Levels:** Unit testing, Integration testing (including concurrency tests), and API contract validation.
+- **Testing Levels:** Unit testing, Integration testing (including concurrency tests), API contract validation, and end-to-end (E2E) testing of the user interface.
 - **Coverage Goal:** Maintain a mandatory minimum of **50% unit-test coverage** across all modules.
-- **Test Tools:** Jest, configured in the CI/CD pipeline via GitHub Actions.
+- **Test Tools:** Jest and Supertest for the backend unit tests, which run in the CI/CD pipeline via GitHub Actions; Jest with the Firestore Emulator for the backend integration tests (`npm run test:integration`); Vitest and React Testing Library for the frontend unit tests; Playwright for the E2E tests in `e2e/`, which run in their own GitHub Actions workflow. The results are reported in [`Test_Report.md`](Test_Report.md).
 - **Defect Tracking:** GitHub Issues with a bug report template and labels. Every defect found during testing is reported as an issue.
 - **Contract Rule:** All test scenarios are derived from the status codes defined in `openapi.yaml`. A scenario is added to the table only after the code exists in the merged contract.
 - **Non-Functional Verification:** Performance, concurrency, security and accessibility targets are defined in [`NFR_Quality_Measures.md`](NFR_Quality_Measures.md) and verified with the measures listed there.
@@ -26,7 +26,7 @@ A user story is considered "Ready" for implementation and testing only if it mee
 - **409 Conflict:** The resource already exists or is already taken (occupied time slot, duplicate email, deleting an already booked slot).
 
 ## 4. Story-to-Test Traceability
-Stories refer to the backlog issues (US-01 = #19 ... US-05 = #23). Endpoints and status codes follow the API contract in `openapi.yaml` (v0.3.0). Login (`POST /auth/login`) is traced to US-01, user listing (`GET /users`) to US-02, and slot deletion to US-03, as in the product backlog.
+Stories refer to the backlog issues (US-01 = #19 ... US-05 = #23). US-06 and US-07 were added in Sprint 4; their backlog issues are #205 and #221. Endpoints and status codes follow the API contract in `openapi.yaml` (v0.4.0). Login (`POST /auth/login`) is traced to US-01, user listing (`GET /users`) to US-02, slot deletion to US-03, listing of appointments (`GET /appointments`) to US-06 and listing of assignments (`GET /assignments`) to US-07, as in the product backlog.
 
 | Story | Scenario | Endpoint | Expected |
 |-------|----------|----------|----------|
@@ -77,6 +77,17 @@ Stories refer to the backlog issues (US-01 = #19 ... US-05 = #23). Endpoints and
 | US-05 (#23) | Missing availabilityId | POST /appointments | 400 |
 | US-05 (#23) | Book a slot of an instructor not assigned to the student | POST /appointments | 403 (code: INSTRUCTOR_NOT_ASSIGNED) |
 | US-05 (#23) | Nonexistent availabilityId | POST /appointments | 404 (code: SLOT_NOT_FOUND) |
+| US-06 | Student lists own appointments with the instructor details, ordered by start time | GET /appointments | 200 |
+| US-06 | Instructor lists the booked slots with the student details | GET /appointments | 200 |
+| US-06 | Student without a booking | GET /appointments | 200 + [] |
+| US-06 | from/to filters limit the list | GET /appointments | 200, only appointments inside the range |
+| US-06 | Invalid from/to date-time format | GET /appointments | 400 (code: VALIDATION_ERROR) |
+| US-06 | List appointments without a token | GET /appointments | 401 (code: UNAUTHORIZED) |
+| US-06 | Administrator lists appointments | GET /appointments | 403 (code: FORBIDDEN) |
+| US-07 | Instructor lists only their own students | GET /assignments | 200 |
+| US-07 | Administrator lists the pairings of all instructors | GET /assignments | 200 |
+| US-07 | List assignments without a token | GET /assignments | 401 (code: UNAUTHORIZED) |
+| US-07 | Student lists assignments | GET /assignments | 403 (code: FORBIDDEN) |
 
 ## 5. Contract Coverage
-Every status code defined in `openapi.yaml` (v0.3.0) has at least one scenario in the table above (measure QM-06 in [`NFR_Quality_Measures.md`](NFR_Quality_Measures.md)). When the contract changes, this table is updated in the same sprint, and a scenario is added only after its status code exists in the merged contract.
+Every status code defined in `openapi.yaml` (v0.4.0) has at least one scenario in the table above (measure QM-06 in [`NFR_Quality_Measures.md`](NFR_Quality_Measures.md)). When the contract changes, this table is updated in the same sprint, and a scenario is added only after its status code exists in the merged contract.

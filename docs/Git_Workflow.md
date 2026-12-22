@@ -19,9 +19,13 @@ Direct pushes and force pushes (`git push --force`) to `main` and `develop` are 
 1. **Issue Traceability:** Every task starts with a structured GitHub Issue linked to the **Appointment Scheduling System Project Board**. PR descriptions must reference the task using `Resolves #<issue-number>` or `Closes #<issue-number>`.
 2. **Mandatory Peer Review:** At least **1 approving review** from a team member other than the PR author is required before merging.
 3. **Automated CI Quality Gates (Node.js 22 LTS):** All GitHub Actions checks must pass with a green status (`✓`):
-   * `openapi-lint.yml`: Validates `openapi.yaml` (`v0.3.0`) contract syntax and schema rules.
+* `openapi-lint.yml`: Validates `openapi.yaml` (`v0.4.0`) contract syntax and schema rules.
    * `docs-validation.yml`: Validates Markdown structural/accessibility rules (`.markdownlint.json`) and YAML integrity across `.github/`, `openapi.yaml`, and `docker-compose*.yml`.
-4. **Language & Contract Alignment:** All repository documentation, commit messages, and PR descriptions must be written in English and remain synchronized with `openapi.yaml` (`v0.3.0`) and **ADR-02 (Node.js 22 LTS)**.
+   * `ci.yml`: Runs the backend Jest test suite (with 50% coverage threshold) and frontend ESLint + Vite production build.
+   * `docker-verify.yml`: Verifies Docker image builds and container startup configuration.
+   * `sonarcloud.yml`: Runs SonarQube Cloud static code analysis (SAST & code quality) with backend Jest and frontend Vitest LCOV coverage reporting.
+   * `e2e.yml`: Runs the Playwright end-to-end browser test suite (`e2e/`) against the isolated Docker Compose stack (Firestore Emulator, seeded backend, and frontend).
+4. **Language & Contract Alignment:** All repository documentation, commit messages, and PR descriptions must be written in English and remain synchronized with `openapi.yaml` (`v0.4.0`) and **ADR-02 (Node.js 22 LTS)**.
 
 ## 3. Commit Message Convention
 

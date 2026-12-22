@@ -8,7 +8,7 @@ export default function PageLayout({ title, children }) {
 
   function handleLogout() {
     logout()
-    navigate('/login', { replace: true })
+    void navigate('/login', { replace: true })
   }
 
   return (

@@ -48,17 +48,21 @@ function createMemoryAvailabilityRepository() {
       return slots.map((s) => ({ ...s }));
     },
 
-    async findOverlapping(instructorId, startTime, endTime) {
+    async createIfNoOverlap({ instructorId, startTime, endTime }) {
       const newStartMs = Date.parse(startTime);
       const newEndMs = Date.parse(endTime);
-
-      return [...availabilities.values()]
-        .filter((s) => s.instructorId === instructorId)
-        .filter((s) => Date.parse(s.startTime) < newEndMs && Date.parse(s.endTime) > newStartMs)
-        .map((s) => ({ ...s }));
+      const overlaps = [...availabilities.values()].some(
+        (s) =>
+          s.instructorId === instructorId &&
+          Date.parse(s.startTime) < newEndMs &&
+          Date.parse(s.endTime) > newStartMs,
+      );
+      return overlaps ? null : this.create({ instructorId, startTime, endTime });
     },
 
-    async deleteById(id) {
+    async deleteIfAllowed(id, assertDeletable) {
+      const slot = availabilities.get(id);
+      assertDeletable(slot ? { ...slot } : null);
       availabilities.delete(id);
     },
   };

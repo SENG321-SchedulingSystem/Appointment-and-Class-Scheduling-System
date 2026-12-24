@@ -2,8 +2,8 @@
 
 **Project:** Appointment and Class Scheduling System
 **Role Owner:** Merve Öksüz (QA & Test Automation Engineer)
-**Report Date:** 2026-12-19
-**Tested Version:** `develop` branch at commit `6ee4f4c` (merge of [PR #208](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/208)), which includes the US-06 and US-07 screens of [PR #206](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/206). Measurements that were taken in Sprint 3 and not repeated (sections 6.1, 6.2, 9.2 and parts of 9) keep their Sprint 3 date and their Sprint 3 commit (`bd02c3d`, backend and frontend code identical to `e69a5bc`).
+**Report Date:** 2026-12-19 (backend results updated on 2026-12-24)
+**Tested Version:** `develop` branch at commit `6ee4f4c` (merge of [PR #208](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/208)), which includes the US-06 and US-07 screens of [PR #206](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/206). The backend unit tests, the backend coverage and the emulator integration tests were run again on 2026-12-24 on `develop` at `ebbe2d1`, after the concurrency fix of [PR #262](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/262) (sections 3, 3.2 and 4). The frontend, end-to-end and Lighthouse results were not repeated; they are from `6ee4f4c`, before the small frontend changes of [PR #214](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/pull/214). Measurements that were taken in Sprint 3 and not repeated (sections 6.1, 6.2, 9.2 and parts of 9) keep their Sprint 3 date and their Sprint 3 commit (`bd02c3d`, backend and frontend code identical to `e69a5bc`).
 **API Contract Reference:** `openapi.yaml` (v0.4.0)
 **Related Documents:** [`QA_Strategy.md`](QA_Strategy.md), [`NFR_Quality_Measures.md`](NFR_Quality_Measures.md), [`Architecture.md`](Architecture.md), [`test-evidence/`](test-evidence/README.md)
 
@@ -17,9 +17,9 @@ This report documents the automated test results (backend unit tests, emulator i
 |---|---|
 | Backend Jest test suites | 15 passed, 15 total |
 | Backend Jest tests | 195 passed, 195 total (0 failed) |
-| Backend coverage (statements / branches / functions / lines) | 94.69% / 88.23% / 94.4% / 94.93% |
+| Backend coverage (statements / branches / functions / lines) | 94.79% / 88.38% / 94.59% / 95.02% |
 | Coverage threshold of the backend (all four metrics) | 50%, enforced by Jest and by CI |
-| Emulator integration tests (Jest, Firestore Emulator) | 3 suites, 38 tests passed (local run; no GitHub workflow runs them, section 3.2) |
+| Emulator integration tests (Jest, Firestore Emulator) | 4 suites, 40 tests passed (local run, run with `--testTimeout=120000`; no GitHub workflow runs them, section 3.2) |
 | Frontend unit tests (Vitest) | 10 test files, 111 tests passed (0 failed) |
 | Frontend coverage (statements / branches / functions / lines) | 90.94% / 83.45% / 94% / 92.15% (section 5.1) |
 | End-to-end tests (Playwright) | 38 tests in 4 spec files passed locally; the Playwright E2E check passed on PR #208 (section 5.2) |
@@ -54,7 +54,7 @@ This report documents the automated test results (backend unit tests, emulator i
 
 ## 3. Backend Unit and Integration Tests (Jest)
 
-The backend unit suite has 15 test files. All 195 tests passed in the local run on `develop` at `6ee4f4c` (2026-12-18, about 5.8 seconds); the backend job of the CI workflow passed on PR #208. Sprint 3 had 13 test files and 157 tests; the two new files cover US-06 and US-07.
+The backend unit suite has 15 test files. All 195 tests passed in the local run on `develop` at `ebbe2d1` (2026-12-24, about 15.6 seconds); the backend job of the CI workflow passed on PR #208. Sprint 3 had 13 test files and 157 tests; the two new files cover US-06 and US-07.
 
 | Test file | Area covered |
 |---|---|
@@ -116,25 +116,26 @@ The unit tests above use in-memory repositories. The integration tests in `backe
 | Test file | Area covered |
 |---|---|
 | `bookingFlow.int.test.js` | Booking flow of the administrator, the instructor and the student |
+| `concurrentAvailability.int.test.js` | Parallel requests on availability slots: deleting a slot while a student books it, and creating the same slot several times at once (US-03) |
 | `concurrentBooking.int.test.js` | Concurrent booking of one slot |
 | `listRbac.int.test.js` | Role-based results of `GET /appointments` and `GET /assignments` (US-06, US-07), including a student who is re-assigned to another instructor |
 
-Result of the local run on 2026-12-18: 3 test suites passed and 38 tests passed, in 14.4 seconds. Jest prints "Force exiting Jest" at the end; this is intended, because the configuration sets `forceExit` so that an open Firestore connection cannot keep the process alive. No GitHub workflow runs these tests, so this result comes from the local run only.
+Result of the local run on 2026-12-24 (`develop` at `ebbe2d1`), run with `--testTimeout=120000`: 4 test suites passed and 40 tests passed, in 67.3 seconds. Jest prints "Force exiting Jest" at the end; this is intended, because the configuration sets `forceExit` so that an open Firestore connection cannot keep the process alive. No GitHub workflow runs these tests, so this result comes from the local run only.
 
 ---
 
 ## 4. Code Coverage
 
-The values in this section are from the local run of `npm test` in `backend/` on 2026-12-18. Jest is configured in `backend/package.json` (`collectCoverage: true`). Coverage is collected from `src/**/*.js`, so untested source files also count. `src/server.js` is excluded because it only starts the HTTP server (entry point). The global threshold is 50% for statements, branches, functions and lines; `npm test` fails if any value drops below it.
+The values in this section are from the local run of `npm test` in `backend/` on 2026-12-24 (`develop` at `ebbe2d1`). Jest is configured in `backend/package.json` (`collectCoverage: true`). Coverage is collected from `src/**/*.js`, so untested source files also count. `src/server.js` is excluded because it only starts the HTTP server (entry point). The global threshold is 50% for statements, branches, functions and lines; `npm test` fails if any value drops below it.
 
 ### 4.1 Overall result
 
 | Metric | Result | Threshold |
 |---|---|---|
-| Statements | 94.69% | 50% |
-| Branches | 88.23% | 50% |
-| Functions | 94.4% | 50% |
-| Lines | 94.93% | 50% |
+| Statements | 94.79% | 50% |
+| Branches | 88.38% | 50% |
+| Functions | 94.59% | 50% |
+| Lines | 95.02% | 50% |
 
 ### 4.2 Result by module
 
@@ -150,11 +151,11 @@ The values in this section are from the local run of `npm test` in `backend/` on
 | `src/middleware/auth.js` | 95.65% | 93.33% | 100% | 100% |
 | `src/middleware/cors.js` | 100% | 100% | 100% | 100% |
 | `src/middleware/errorHandler.js` | 72.72% | 50% | 100% | 72.72% |
-| `src/repositories` (directory total) | 100% | 88.23% | 100% | 100% |
+| `src/repositories` (directory total) | 100% | 89.09% | 100% | 100% |
 | `src/routes` (directory total) | 93.22% | 100% | 92.85% | 93.1% |
 | `src/routes/api.routes.js` | 100% | 100% | 100% | 100% |
 | `src/routes/health.routes.js` | 66.66% | 100% | 50% | 66.66% |
-| `src/services` (directory total) | 99.36% | 91.35% | 100% | 99.27% |
+| `src/services` (directory total) | 99.35% | 91.35% | 100% | 99.27% |
 | `src/validation/validators.js` | 96.96% | 94.11% | 100% | 100% |
 
 ### 4.3 Observations
@@ -343,7 +344,7 @@ The repository has these GitHub Actions workflows:
 | NFR-U1 / QM-07 | Accessibility (Lighthouse 90 or higher, 0 critical axe violations) | Verified at desktop width and at 360 px (Lighthouse score 100 on the Student and Instructor pages in Sprint 4) | See section 9.1 |
 | NFR-U2 | Responsive design at 360, 768 and 1280 px | Verified | Chrome DevTools device mode: on the Student and Instructor screens (local) and the login page at 360, 768 and 1280 px, and on the admin screen `/admin/pairings` at 768 and 1280 px, `document.documentElement.scrollWidth` equals `innerWidth`, so there is no horizontal overflow. The Student screen at 360 px was also checked visually. At 360 px the admin layout (fixed 256 px side menu) needs about 520 px, so the browser shrinks the page; the NFR requires 360 px only for the student and instructor screens |
 | NFR-U3 | Conflict message on the booking screen | Verified | The message in `StudentPage.jsx` is "This slot has just been taken by another student. The calendar has been refreshed.", the text specified for screen 4c in `UI_UX_Specification.md` (section 6). Difference to the Figma image `docs/ui/4c-slot-taken.png`: the image shows the instructor name ("Dr. Jane Smith") next to the banner, while the implemented screen shows "Your assigned instructor" without a name |
-| NFR-M2 / QM-05 | Coverage of at least 50% | Verified | Backend: 94.69% statements, enforced in CI (section 4). Frontend: 90.94% statements, reported but without a threshold (section 5.1) |
+| NFR-M2 / QM-05 | Coverage of at least 50% | Verified | Backend: 94.79% statements, enforced in CI (section 4). Frontend: 90.94% statements, reported but without a threshold (section 5.1) |
 | NFR-R2 | No `500` for expected failures | Verified | Test audit: every endpoint (`/auth/login`, `GET` and `POST /users`, `/assignments`, `GET`, `POST` and `DELETE /availability`, `/appointments`) has tests for its expected `4xx` responses (400, 401, 403, 404, 409), and no test expects a `500`. The only `500` in the code is the fallback `INTERNAL_ERROR` for unexpected errors (`errorHandler.js`) |
 | NFR-M1 / QM-04 | `openapi.yaml` passes Redocly lint with 0 errors | Verified | Workflow "OpenAPI Lint Check" succeeded in runs #106 (PR #128, merged into `develop`) and #107 (PR #130) on 2026-12-05, and on PR #135 |
 | NFR-M3 | Full system starts with one `docker compose up` | Verified | Workflow "Docker Compose Smoke Test" starts the full stack on a clean runner (`docker compose up --build -d --wait`), checks `/health`, `/health/ready` and the frontend, and verifies the demo seed. It succeeded in run #5 (PR #130, 2026-12-05) and run #4 (PR #115, 2026-12-01) |
@@ -472,6 +473,14 @@ Notes for the release decision. Some items below are closed or completed and som
 ---
 
 ## 12. Revision Notes
+
+**Update of 2026-12-24.** The backend results were measured again after the concurrency fix of PR #262 (Issue #261).
+
+| Change | Where |
+|---|---|
+| Tested version note extended: backend re-run on `ebbe2d1`, frontend, end-to-end and Lighthouse results unchanged (`6ee4f4c`) | Header |
+| Backend unit tests re-run (195 tests) and coverage updated (94.79% statements) | Sections 3 and 4 |
+| Emulator integration tests now 4 suites and 40 tests (new file `concurrentAvailability.int.test.js`) | Section 3.2 |
 
 **Version of 2026-12-19 (Sprint 4, final).** This version replaces the Sprint 3 report of 2026-12-07 and keeps its measurements where they were not repeated.
 

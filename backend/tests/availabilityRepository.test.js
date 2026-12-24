@@ -8,6 +8,13 @@ function fakeFirestore() {
 
   return {
     store,
+    // Runs the callback directly; real transaction behaviour is covered by tests/integration.
+    runTransaction: (fn) =>
+      fn({
+        get: (refOrQuery) => refOrQuery.get(),
+        set: (ref, data) => ref.set(data),
+        delete: (ref) => ref.delete(),
+      }),
     collection: (col) => ({
       doc: (id) => {
         const docId = id || `gen_${++seq}`;
@@ -130,46 +137,47 @@ describe('Firestore availabilityRepository', () => {
     expect(inRange[0].startTime).toBe(futureIso(1, 10));
   });
 
-  test('findOverlapping intervals for instructor', async () => {
-    const db = fakeFirestore();
-    const repo = createAvailabilityRepository(db);
+  test('createIfNoOverlap rejects overlapping intervals of the same instructor only', async () => {
+    const repo = createAvailabilityRepository(fakeFirestore());
+    const tryCreate = (instructorId, start, end) =>
+      repo.createIfNoOverlap({ instructorId, startTime: start, endTime: end });
 
-    await repo.create({
-      instructorId: 'inst_1',
-      startTime: futureIso(0, 10),
-      endTime: futureIso(0, 12),
-    });
+    const first = await tryCreate('inst_1', futureIso(0, 10), futureIso(0, 12));
+    expect(first).toMatchObject({ instructorId: 'inst_1', status: 'AVAILABLE' });
+    expect(await repo.findById(first.id)).toEqual(first);
 
-    // Completely before: 08:00 - 10:00 (no overlap)
-    expect(await repo.findOverlapping('inst_1', futureIso(0, 8), futureIso(0, 10))).toHaveLength(0);
+    // Overlapping start, overlapping end, completely inside
+    expect(await tryCreate('inst_1', futureIso(0, 9), futureIso(0, 11))).toBeNull();
+    expect(await tryCreate('inst_1', futureIso(0, 11), futureIso(0, 13))).toBeNull();
+    expect(await tryCreate('inst_1', futureIso(0, 10, 30), futureIso(0, 11, 30))).toBeNull();
+    expect(await repo.findByInstructorId('inst_1')).toHaveLength(1);
 
-    // Completely after: 12:00 - 14:00 (no overlap)
-    expect(await repo.findOverlapping('inst_1', futureIso(0, 12), futureIso(0, 14))).toHaveLength(0);
-
-    // Overlapping start: 09:00 - 11:00
-    expect(await repo.findOverlapping('inst_1', futureIso(0, 9), futureIso(0, 11))).toHaveLength(1);
-
-    // Overlapping end: 11:00 - 13:00
-    expect(await repo.findOverlapping('inst_1', futureIso(0, 11), futureIso(0, 13))).toHaveLength(1);
-
-    // Completely inside: 10:30 - 11:30
-    expect(await repo.findOverlapping('inst_1', futureIso(0, 10, 30), futureIso(0, 11, 30))).toHaveLength(1);
-
-    // Different instructor (inst_2) has no overlap
-    expect(await repo.findOverlapping('inst_2', futureIso(0, 10), futureIso(0, 12))).toHaveLength(0);
+    // Back-to-back slots and another instructor do not overlap
+    expect(await tryCreate('inst_1', futureIso(0, 8), futureIso(0, 10))).not.toBeNull();
+    expect(await tryCreate('inst_1', futureIso(0, 12), futureIso(0, 14))).not.toBeNull();
+    expect(await tryCreate('inst_2', futureIso(0, 10), futureIso(0, 12))).not.toBeNull();
   });
 
-  test('deleteById removes document', async () => {
-    const db = fakeFirestore();
-    const repo = createAvailabilityRepository(db);
-
+  test('deleteIfAllowed removes the document, or keeps it when the check throws', async () => {
+    const repo = createAvailabilityRepository(fakeFirestore());
     const slot = await repo.create({
       instructorId: 'inst_1',
       startTime: futureIso(0, 10),
       endTime: futureIso(0, 11),
     });
 
-    await repo.deleteById(slot.id);
+    const refuse = () => {
+      throw new Error('not allowed');
+    };
+    await expect(repo.deleteIfAllowed(slot.id, refuse)).rejects.toThrow('not allowed');
+    expect(await repo.findById(slot.id)).toEqual(slot);
+
+    const check = jest.fn();
+    await repo.deleteIfAllowed(slot.id, check);
+    expect(check).toHaveBeenCalledWith(slot);
     expect(await repo.findById(slot.id)).toBeNull();
+
+    await repo.deleteIfAllowed(slot.id, check);
+    expect(check).toHaveBeenLastCalledWith(null);
   });
 });

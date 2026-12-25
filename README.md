@@ -146,6 +146,7 @@ This project is licensed under the [MIT License](LICENSE). The rationale is give
 
 ## Sprint 4 (Final) Submission
 * **Release Tag:** [sprint-4](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/sprint-4)
+* **Patch Release:** [v1.1.1](https://github.com/SENG321-SchedulingSystem/Appointment-and-Class-Scheduling-System/releases/tag/v1.1.1)
 * **Release Notes:** [Sprint 4 Release Notes](docs/Sprint_4_Release_Notes.md)
 * **Retrospective:** [Sprint 4 Retrospective](docs/sprint-4-retrospective.md)
 * **Test Report:** [Final Test Report](docs/Test_Report.md)

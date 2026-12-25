@@ -3,6 +3,8 @@
 // AvailRepo (docs/UML_Diagrams.md §3, §5.2): Firestore access for `availabilities`.
 // Documents store { id, instructorId, startTime, endTime, status, createdAt }.
 // Timestamps are stored as ISO-8601 UTC strings per SRS §3.3 (FR-05, FR-06).
+// Concurrency control: createIfNoOverlap and deleteIfAllowed check and write inside
+// one Firestore transaction, so a parallel request cannot get in between.
 
 const { FieldValue } = require('firebase-admin/firestore');
 const { getDb } = require('../config/firebase');
@@ -19,28 +21,40 @@ function toAvailability(doc) {
   };
 }
 
+// Two intervals overlap when a.start < b.end and a.end > b.start.
+function overlapping(snap, startTime, endTime) {
+  const newStartMs = Date.parse(startTime);
+  const newEndMs = Date.parse(endTime);
+  return snap.docs
+    .map(toAvailability)
+    .filter((s) => Date.parse(s.startTime) < newEndMs && Date.parse(s.endTime) > newStartMs);
+}
+
 function createAvailabilityRepository(db = getDb) {
   const firestore = () => (typeof db === 'function' ? db() : db);
   const availabilities = () => firestore().collection(AVAILABILITIES);
+  const byInstructor = (instructorId) => availabilities().where('instructorId', '==', instructorId);
 
   return {
     async create({ id, instructorId, startTime, endTime, status = 'AVAILABLE' }) {
       const ref = id ? availabilities().doc(id) : availabilities().doc();
-      const payload = {
-        instructorId,
-        startTime,
-        endTime,
-        status,
-        createdAt: FieldValue.serverTimestamp(),
-      };
-      await ref.set(payload);
-      return {
-        id: ref.id,
-        instructorId,
-        startTime,
-        endTime,
-        status,
-      };
+      const slot = { instructorId, startTime, endTime, status };
+      await ref.set({ ...slot, createdAt: FieldValue.serverTimestamp() });
+      return { id: ref.id, ...slot };
+    },
+
+    // Creates an AVAILABLE slot, or returns null when it overlaps an existing slot
+    // of the instructor (docs/UML_Diagrams.md §3).
+    async createIfNoOverlap({ instructorId, startTime, endTime }) {
+      return firestore().runTransaction(async (transaction) => {
+        const snap = await transaction.get(byInstructor(instructorId));
+        if (overlapping(snap, startTime, endTime).length > 0) return null;
+
+        const ref = availabilities().doc();
+        const slot = { instructorId, startTime, endTime, status: 'AVAILABLE' };
+        transaction.set(ref, { ...slot, createdAt: FieldValue.serverTimestamp() });
+        return { id: ref.id, ...slot };
+      });
     },
 
     async findById(id) {
@@ -49,7 +63,7 @@ function createAvailabilityRepository(db = getDb) {
     },
 
     async findByInstructorId(instructorId, { from, to, status } = {}) {
-      const snap = await availabilities().where('instructorId', '==', instructorId).get();
+      const snap = await byInstructor(instructorId).get();
       let slots = snap.docs.map(toAvailability);
 
       if (status) {
@@ -68,18 +82,15 @@ function createAvailabilityRepository(db = getDb) {
       return slots;
     },
 
-    async findOverlapping(instructorId, startTime, endTime) {
-      const newStartMs = Date.parse(startTime);
-      const newEndMs = Date.parse(endTime);
-      const snap = await availabilities().where('instructorId', '==', instructorId).get();
-
-      return snap.docs
-        .map(toAvailability)
-        .filter((s) => Date.parse(s.startTime) < newEndMs && Date.parse(s.endTime) > newStartMs);
-    },
-
-    async deleteById(id) {
-      await availabilities().doc(id).delete();
+    // Deletes the slot unless `assertDeletable(slot)` throws. It receives null when
+    // the slot does not exist. Firestore may run it again when the transaction retries.
+    async deleteIfAllowed(id, assertDeletable) {
+      await firestore().runTransaction(async (transaction) => {
+        const ref = availabilities().doc(id);
+        const doc = await transaction.get(ref);
+        assertDeletable(doc.exists ? toAvailability(doc) : null);
+        transaction.delete(ref);
+      });
     },
   };
 }

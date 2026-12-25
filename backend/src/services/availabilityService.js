@@ -31,17 +31,15 @@ function createAvailabilityService({ availabilityRepo, assignmentRepo }) {
         throw ApiError.badRequest('endTime must be after startTime', 'INVALID_TIME_RANGE');
       }
 
-      const overlapping = await availabilityRepo.findOverlapping(instructorId, body.startTime, body.endTime);
-      if (overlapping.length > 0) {
-        throw ApiError.badRequest('Slot overlaps an existing slot of the instructor', 'SLOT_OVERLAP');
-      }
-
-      return availabilityRepo.create({
+      const slot = await availabilityRepo.createIfNoOverlap({
         instructorId,
         startTime: body.startTime,
         endTime: body.endTime,
-        status: 'AVAILABLE',
       });
+      if (!slot) {
+        throw ApiError.badRequest('Slot overlaps an existing slot of the instructor', 'SLOT_OVERLAP');
+      }
+      return slot;
     },
 
     async listInstructorSlots(instructorId, query = {}) {
@@ -91,29 +89,28 @@ function createAvailabilityService({ availabilityRepo, assignmentRepo }) {
         throw ApiError.badRequest(errors.join(' '));
       }
 
-      const slot = await availabilityRepo.findById(slotId);
-      if (!slot) {
-        throw ApiError.notFound(
-          'The requested availability slot does not exist in the system.',
-          'SLOT_NOT_FOUND',
-        );
-      }
+      await availabilityRepo.deleteIfAllowed(slotId, (slot) => {
+        if (!slot) {
+          throw ApiError.notFound(
+            'The requested availability slot does not exist in the system.',
+            'SLOT_NOT_FOUND',
+          );
+        }
 
-      if (slot.instructorId !== callerInstructorId) {
-        throw ApiError.forbidden(
-          'You do not have permission to delete this availability slot.',
-          'FORBIDDEN',
-        );
-      }
+        if (slot.instructorId !== callerInstructorId) {
+          throw ApiError.forbidden(
+            'You do not have permission to delete this availability slot.',
+            'FORBIDDEN',
+          );
+        }
 
-      if (slot.status !== 'AVAILABLE') {
-        throw ApiError.conflict(
-          'SLOT_ALREADY_BOOKED',
-          'Cannot delete availability slot because an appointment has already been booked for this slot.',
-        );
-      }
-
-      await availabilityRepo.deleteById(slotId);
+        if (slot.status !== 'AVAILABLE') {
+          throw ApiError.conflict(
+            'SLOT_ALREADY_BOOKED',
+            'Cannot delete availability slot because an appointment has already been booked for this slot.',
+          );
+        }
+      });
     },
   };
 }

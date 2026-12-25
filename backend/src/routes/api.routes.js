@@ -2,8 +2,7 @@
 
 // Routes for every operation in openapi.yaml v0.4.0.
 // Authentication and role guards enforce the authorization matrix in
-// docs/UML_Diagrams.md §4.1. Operations whose business logic is not written
-// yet answer 501 after passing their guards.
+// docs/UML_Diagrams.md §4.1.
 
 const { Router } = require('express');
 const { authenticate, requireRole } = require('../middleware/auth');
